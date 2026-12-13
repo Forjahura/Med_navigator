@@ -1,0 +1,124 @@
+[
+  {
+    "id": "pharmacy",
+    "name": "Фармация",
+    "job": "Провизор",
+    "from": "2023-09-01",
+    "until": "2026-09-01",
+    "order": "206н",
+    "reference": "Раздел I, «Фармация», стр. 49 PDF",
+    "url": "https://edu.rosminzdrav.ru/fileadmin/user_upload/documents/mz/2025/Prikaz_Minzdrava_Rossii_ot_02_05_2023_N_206n_red_ot_29_08_.pdf#page=49",
+    "paths": [
+      [{ "type": "degree", "names": ["Фармация"] }]
+    ],
+    "note": "Пример для замещения должности после 1 января 2016 года. Повышение квалификации требуется не реже раза в пять лет."
+  },
+  {
+    "id": "pharmacy",
+    "name": "Фармация",
+    "job": "Провизор",
+    "from": "2026-09-01",
+    "until": "2032-09-01",
+    "order": "436н",
+    "reference": "Раздел I, позиция 108, стр. 143 PDF",
+    "url": "https://edu.rosminzdrav.ru/fileadmin/user_upload/documents/mz/2026/436n_14.05.2026_kvalifikacionnye_trebovanija__2_.pdf#page=143",
+    "paths": [
+      [{ "type": "degree", "names": ["Фармация"], "after": "2016-01-01" }]
+    ],
+    "note": "Специалитет нужно окончить после 1 января 2016 года. Повышение квалификации по фармации требуется не реже раза в пять лет."
+  },
+  {
+    "id": "pharmacy-spo",
+    "name": "Фармация",
+    "job": "Фармацевт",
+    "from": "2023-09-01",
+    "until": "2026-09-01",
+    "order": "83н",
+    "reference": "Приложение, «Фармация», стр. 13 PDF",
+    "url": "https://edu.rosminzdrav.ru/fileadmin/user_upload/documents/mz/2016/83n_podpisanniy.pdf#page=13",
+    "paths": [
+      [{ "type": "college", "names": ["Фармация"] }]
+    ],
+    "note": "Для фармацевта со средним профессиональным образованием требуется повышение квалификации не реже раза в пять лет."
+  },
+  {
+    "id": "pharmacy-spo",
+    "name": "Фармация",
+    "job": "Фармацевт",
+    "from": "2026-09-01",
+    "until": "2032-09-01",
+    "order": "436н",
+    "reference": "Раздел II, позиция 33, стр. 175 PDF",
+    "url": "https://edu.rosminzdrav.ru/fileadmin/user_upload/documents/mz/2026/436n_14.05.2026_kvalifikacionnye_trebovanija__2_.pdf#page=175",
+    "paths": [
+      [{ "type": "college", "names": ["Фармация"] }]
+    ],
+    "note": "Для фармацевта требуется повышение квалификации по фармации не реже раза в пять лет. У руководителей есть отдельные требования к стажу."
+  },
+  {
+    "id": "nursing",
+    "name": "Сестринское дело",
+    "job": "Медицинская сестра общей практики (медицинский брат общей практики)",
+    "from": "2023-09-01",
+    "until": "2026-09-01",
+    "order": "206н",
+    "reference": "Раздел I, «Сестринское дело», стр. 38 PDF",
+    "url": "https://edu.rosminzdrav.ru/fileadmin/user_upload/documents/mz/2025/Prikaz_Minzdrava_Rossii_ot_02_05_2023_N_206n_red_ot_29_08_.pdf#page=38",
+    "paths": [
+      [{ "type": "bachelor", "names": ["Сестринское дело"] }],
+      [{ "type": "degree", "names": ["Сестринское дело"] }]
+    ],
+    "note": "Для этого варианта подходят бакалавриат или специалитет. Повышение квалификации требуется не реже раза в пять лет."
+  },
+  {
+    "id": "nursing",
+    "name": "Сестринское дело",
+    "job": "Медицинская сестра общей практики (медицинский брат общей практики)",
+    "from": "2026-09-01",
+    "until": "2032-09-01",
+    "order": "436н",
+    "reference": "Раздел I, позиция 85, стр. 115 PDF",
+    "url": "https://edu.rosminzdrav.ru/fileadmin/user_upload/documents/mz/2026/436n_14.05.2026_kvalifikacionnye_trebovanija__2_.pdf#page=115",
+    "paths": [
+      [{ "type": "bachelor", "names": ["Сестринское дело"] }],
+      [{ "type": "degree", "names": ["Сестринское дело"] }]
+    ],
+    "note": "Подходят бакалавриат или специалитет. Повышение квалификации по сестринскому делу требуется не реже раза в пять лет."
+  },
+  {
+    "id": "nursing-spo",
+    "name": "Сестринское дело",
+    "job": "Медицинская сестра",
+    "from": "2023-09-01",
+    "until": "2026-09-01",
+    "order": "83н",
+    "reference": "Приложение, «Сестринское дело», стр. 10 PDF",
+    "url": "https://edu.rosminzdrav.ru/fileadmin/user_upload/documents/mz/2016/83n_podpisanniy.pdf#page=10",
+    "paths": [
+      [{ "type": "college", "names": ["Сестринское дело"] }],
+      [
+        { "type": "college", "names": ["Лечебное дело", "Акушерское дело"] },
+        { "type": "retraining", "names": ["Сестринское дело"] }
+      ]
+    ],
+    "note": "После СПО по лечебному или акушерскому делу нужна переподготовка. Повышение квалификации требуется не реже раза в пять лет."
+  },
+  {
+    "id": "nursing-spo",
+    "name": "Сестринское дело",
+    "job": "Медицинская сестра (медицинский брат)",
+    "from": "2026-09-01",
+    "until": "2032-09-01",
+    "order": "436н",
+    "reference": "Раздел II, позиция 25, стр. 170 PDF",
+    "url": "https://edu.rosminzdrav.ru/fileadmin/user_upload/documents/mz/2026/436n_14.05.2026_kvalifikacionnye_trebovanija__2_.pdf#page=170",
+    "paths": [
+      [{ "type": "college", "names": ["Сестринское дело"] }],
+      [
+        { "type": "college", "names": ["Лечебное дело", "Акушерское дело"] },
+        { "type": "retraining", "names": ["Сестринское дело"] }
+      ]
+    ],
+    "note": "После СПО по лечебному или акушерскому делу нужна переподготовка. Повышение квалификации по сестринскому делу требуется не реже раза в пять лет."
+  }
+]
