@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Кандидаты в правила по фрагментам, версия 0.1",
+  "description": "Отчёт команды draft. Цитаты, их принадлежность исходным блокам, число условий и максимальную глубину дерева (8) проверяет приложение. blocks_processed учитывает полученные ответы до проверки извлечения. Источник и его реквизиты предоставлены пользователем.",
+  "type": "object",
+  "required": ["schema_version", "status", "source", "coverage", "changes", "candidates", "issues", "audit"],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "status": {"enum": ["unresolved", "failed"]},
+    "source": {"oneOf": [{"const": {}}, {"$ref": "#/$defs/source"}]},
+    "coverage": {
+      "type": "object",
+      "required": ["scope", "document_complete", "verified_rules", "blocks_total", "blocks_processed"],
+      "properties": {
+        "scope": {"const": "fragments"},
+        "document_complete": {"const": false},
+        "verified_rules": {"const": []},
+        "blocks_total": {"type": "integer", "minimum": 0, "maximum": 12},
+        "blocks_processed": {"type": "integer", "minimum": 0, "maximum": 12}
+      },
+      "additionalProperties": false
+    },
+    "changes": {"const": []},
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["block_id", "page", "target", "quote", "requirements"],
+        "properties": {
+          "block_id": {"$ref": "#/$defs/blockId"},
+          "page": {"type": "integer", "minimum": 1, "maximum": 100000},
+          "target": {
+            "anyOf": [{"type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 20000}, {"type": "null"}]
+          },
+          "quote": {"type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 20000},
+          "requirements": {"$ref": "#/$defs/condition"}
+        },
+        "additionalProperties": false
+      },
+      "maxItems": 960
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": ["code", "message"],
+            "properties": {
+              "code": {"enum": ["invalid_input", "input_read_failed"]},
+              "message": {"type": "string", "minLength": 1, "pattern": "\\S"}
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": ["block_id", "page", "code", "message"],
+            "properties": {
+              "block_id": {"$ref": "#/$defs/blockId"},
+              "page": {"type": "integer", "minimum": 1, "maximum": 100000},
+              "code": {"enum": ["deepseek_error", "verification_failed", "partial_coverage"]},
+              "message": {"type": "string", "minLength": 1, "pattern": "\\S"}
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": ["block_id", "page", "code", "quote", "message"],
+            "properties": {
+              "block_id": {"$ref": "#/$defs/blockId"},
+              "page": {"type": "integer", "minimum": 1, "maximum": 100000},
+              "code": {"const": "needs_context"},
+              "quote": {"type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 20000},
+              "message": {"type": "string", "minLength": 1, "pattern": "\\S"}
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "audit": {
+      "type": "object",
+      "required": ["model", "extractor", "usage"],
+      "properties": {
+        "model": {"type": "string", "minLength": 1, "pattern": "\\S"},
+        "extractor": {"enum": ["generic-fragments.v1", "generic-fragments.v2"]},
+        "usage": {
+          "type": "object",
+          "properties": {
+            "attempts": {"type": "integer", "minimum": 0},
+            "prompt_tokens": {"type": "integer", "minimum": 0},
+            "completion_tokens": {"type": "integer", "minimum": 0},
+            "total_tokens": {"type": "integer", "minimum": 0},
+            "prompt_cache_hit_tokens": {"type": "integer", "minimum": 0},
+            "prompt_cache_miss_tokens": {"type": "integer", "minimum": 0}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {"properties": {"source": {"const": {}}}},
+      "then": {
+        "properties": {
+          "status": {"const": "failed"},
+          "issues": {
+            "contains": {"properties": {"code": {"enum": ["invalid_input", "input_read_failed"]}}},
+            "maxItems": 1
+          },
+          "candidates": {"const": []},
+          "coverage": {"properties": {"blocks_total": {"const": 0}, "blocks_processed": {"const": 0}}},
+          "audit": {"properties": {"usage": {"const": {}}}}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"source": {"$ref": "#/$defs/source"}}},
+      "then": {
+        "properties": {
+          "coverage": {"properties": {"blocks_total": {"type": "integer", "minimum": 1, "maximum": 12}}},
+          "issues": {
+            "not": {"contains": {"properties": {"code": {"enum": ["invalid_input", "input_read_failed"]}}}}
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"status": {"const": "unresolved"}}},
+      "then": {
+        "properties": {
+          "source": {"$ref": "#/$defs/source"},
+          "coverage": {"properties": {"blocks_processed": {"type": "integer", "minimum": 1, "maximum": 12}}},
+          "issues": {"not": {"contains": {"properties": {"code": {"enum": ["deepseek_error"]}}}}}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"status": {"const": "failed"}, "source": {"$ref": "#/$defs/source"}}},
+      "then": {
+        "properties": {"issues": {"contains": {"properties": {"code": {"enum": ["deepseek_error"]}}}, "maxContains": 1}}
+      }
+    }
+  ],
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["url", "number", "provenance", "fragments_sha256"],
+      "properties": {
+        "url": {
+          "type": "string",
+          "maxLength": 2048,
+          "pattern": "^[Hh][Tt][Tt][Pp][Ss]://(?:[pP][uU][bB][lL][iI][cC][aA][tT][iI][oO][nN]\\.[pP][rR][aA][vV][oO]\\.[gG][oO][vV]\\.[rR][uU]|[eE][dD][uU]\\.[rR][oO][sS][mM][iI][nN][zZ][dD][rR][aA][vV]\\.[rR][uU]|[mM][iI][nN][zZ][dD][rR][aA][vV]\\.[gG][oO][vV]\\.[rR][uU])/(?![?#]|$)",
+          "not": {"pattern": "[\\s\\\\\\x00-\\x1f\\x7f]"}
+        },
+        "number": {"type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 80},
+        "provenance": {"const": "user_supplied"},
+        "fragments_sha256": {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "blockId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "not": {"pattern": "[\\x00-\\x2c/\\x3a-\\x40\\x5b-\\x5e\\x60\\x7b-\\x7f]|\\s"},
+      "$comment": "Загрузчик дополнительно проверяет символы Unicode по Python [\\w.-]."
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["kind", "quote"],
+          "properties": {
+            "kind": {
+              "enum": [
+                "education",
+                "specialty",
+                "training",
+                "experience",
+                "position",
+                "organization",
+                "accreditation",
+                "date",
+                "exception",
+                "other"
+              ]
+            },
+            "quote": {"type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 20000}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["op", "items"],
+          "properties": {
+            "op": {"enum": ["all", "any"]},
+            "items": {"type": "array", "items": {"$ref": "#/$defs/condition"}, "minItems": 2, "maxItems": 80}
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

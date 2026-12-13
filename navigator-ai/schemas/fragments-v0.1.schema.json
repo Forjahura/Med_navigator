@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Фрагменты федерального приказа, версия 0.1",
+  "description": "Вход команды draft и результат prepare. Загрузчик также проверяет UTF-8 (допустим BOM), размер файла до 1 МиБ, отсутствие повторяющихся JSON-ключей, уникальность id по всем блокам и не более 80 000 символов текста суммарно.",
+  "type": "object",
+  "required": ["source", "blocks"],
+  "properties": {
+    "source": {
+      "type": "object",
+      "required": ["url", "number"],
+      "properties": {
+        "url": {
+          "type": "string",
+          "maxLength": 2048,
+          "pattern": "^[Hh][Tt][Tt][Pp][Ss]://(?:[pP][uU][bB][lL][iI][cC][aA][tT][iI][oO][nN]\\.[pP][rR][aA][vV][oO]\\.[gG][oO][vV]\\.[rR][uU]|[eE][dD][uU]\\.[rR][oO][sS][mM][iI][nN][zZ][dD][rR][aA][vV]\\.[rR][uU]|[mM][iI][nN][zZ][dD][rR][aA][vV]\\.[gG][oO][vV]\\.[rR][uU])/(?![?#]|$)",
+          "not": {"pattern": "[\\s\\\\\\x00-\\x1f\\x7f]"}
+        },
+        "number": {"type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 80}
+      },
+      "additionalProperties": false
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "page", "text"],
+        "properties": {
+          "id": {"$ref": "#/$defs/blockId"},
+          "page": {"type": "integer", "minimum": 1, "maximum": 100000},
+          "text": {"type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 20000}
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 12,
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "blockId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "not": {"pattern": "[\\x00-\\x2c/\\x3a-\\x40\\x5b-\\x5e\\x60\\x7b-\\x7f]|\\s"},
+      "$comment": "Загрузчик дополнительно проверяет символы Unicode по Python [\\w.-]."
+    }
+  }
+}
