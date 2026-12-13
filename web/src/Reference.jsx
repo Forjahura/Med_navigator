@@ -1,4 +1,3 @@
-import {useState} from 'react'
 import {ArrowUpRight, FileText, Info, ArrowRight, Plus, Minus, Check, ScanText, ChevronDown} from 'lucide-react'
 import {DateControl, NoDates, Source, Select} from './Common'
 import {atDate, compare, rules} from './routes'
@@ -15,12 +14,11 @@ function Analysis({pair, data}) {
       <small>Сохранённый пример</small><ChevronDown size={19}/></summary>
     <p><strong>Сохранённый запуск DeepSeek.</strong> Модель извлекла перечень специальностей из заранее размеченной ячейки приказа № 436н. Программа сверила цитату, дату вступления в силу и прежние условия из выгрузки.</p>
     <p><strong>Добавлено {preview.added.length}.</strong> {preview.added.join(', ')}.</p>
-    <p><strong>Автообновление приостановлено.</strong> Проверено одно условие. Полнота разбора всего приказа пока не подтверждена. Для демонстрации используется отдельно подготовленный набор правил.</p>
+    <p><strong>Изменения не применены автоматически.</strong> Проверено одно условие. Полнота разбора всего приказа пока не подтверждена. Для демонстрации используется отдельно подготовленный набор правил.</p>
   </details>
 }
 
-export function Comparison({open}) {
-  const [pair, update]=useState(cases[0])
+export function Comparison({open, pair=cases[0], update}) {
   const data=compare(pair.id,pair.left,pair.right)
   const clinical=atDate(cases[0].right).filter(rule=>rule.paths.some(p=>p.some(c=>c.type==='training')&&p.some(c=>c.type==='retraining')))
   return <div className="compare">
