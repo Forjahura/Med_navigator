@@ -1,9 +1,10 @@
-import {Plane, HeartPulse, Stethoscope, Brain, Flower2, Activity, Pill, PillBottle, Hospital,
-  PersonStanding, ClipboardPlus, Dna, ArrowUpRight, ChevronDown, CalendarDays, CircleCheck,
+import {Apple, Droplets, Plane, HeartPulse, Stethoscope, Brain, Flower2, Activity, Pill, PillBottle, Hospital,
+  PersonStanding, ClipboardPlus, Dna, ArrowUpRight, ChevronDown, CircleCheck,
   CircleHelp, Clock3, GraduationCap, ListChecks, BookOpen} from 'lucide-react'
-import {status, today} from './routes'
+import {rules, status} from './routes'
 
 const art = {
+  dietetics: [Apple, 'mint'], nephrology: [Droplets, 'sky'],
   cardiology: [HeartPulse, 'coral'], neurology: [Brain, 'purple'], aviation: [Plane, 'sky'],
   therapy: [Stethoscope, 'mint'], gastro: [Activity, 'orange'], allergy: [Flower2, 'purple'],
   geriatrics: [PersonStanding, 'sky'], endocrinology: [Dna, 'mint'], pharmacy: [PillBottle, 'purple'],
@@ -11,7 +12,7 @@ const art = {
 }
 
 export function Mark({id}) {
-  const [Icon, tint] = art[id]
+  const [Icon, tint] = art[id] ?? [Stethoscope, 'mint']
   return <span aria-hidden="true" className={'specialty ' + tint}><Icon size={28} strokeWidth={1.8}/></span>
 }
 
@@ -27,23 +28,19 @@ export function Source({rule}) {
   </a>
 }
 
-export function Select({label, value, onChange, children, disabled=false, invalid=false}) {
+export function Select({label, value, onChange, children, invalid=false}) {
   return <span className="select">
-    <select aria-label={label} aria-invalid={invalid || undefined} value={value} onChange={e => onChange(e.target.value)} disabled={disabled}>
+    <select aria-label={label} aria-invalid={invalid || undefined} value={value} onChange={e => onChange(e.target.value)}>
       {children}
     </select><ChevronDown size={17} aria-hidden="true"/>
   </span>
 }
 
-export function DateControl({date, setDate, label='На дату'}) {
-  return <label className="date">{label}
-    <span><CalendarDays size={16}/><input aria-label={label} type="date" min="2023-09-01" max="2032-08-31"
-      value={date} onChange={e=>setDate(e.target.value)} /></span>
-  </label>
-}
+const goals = [...rules].sort((a,b)=>a.name.localeCompare(b.name,'ru'))
 
-export function NoDates({reset}) {
-  return <div className="panel blank"><CalendarDays/><h3>Нет правил на эту дату</h3>
-    <p>Выберите дату с 01.09.2023 по 31.08.2032. Для других дат в демо нет данных.</p>
-    <button className="text-button" onClick={()=>reset(today())}>Вернуться к сегодняшней дате</button></div>
+export function GoalSelect({allowEmpty, ...props}) {
+  return <Select {...props}>
+    {allowEmpty && <option value="">Выберите специальность или должность</option>}
+    {goals.map(r=><option key={r.id} value={r.id}>{r.name} · {r.job}</option>)}
+  </Select>
 }

@@ -1,8 +1,8 @@
 import {useState} from 'react'
 import {ArrowRight, Check, ChevronDown, GraduationCap, Info, Plus, RotateCcw, Signpost,
   Sparkles, Target, Trash2} from 'lucide-react'
-import {DateControl, Select} from './Common'
-import {atDate, optionsFor, types, today} from './routes'
+import {GoalSelect, Select} from './Common'
+import {optionsFor, rules, types, today} from './routes'
 import {baseTypes, blank, changeType, clinicalDegree, entered, exampleFor, hasDate, recordTypes, validate} from './journey'
 
 const modes = [
@@ -15,8 +15,6 @@ function ErrorText({message}) {
 }
 
 function ModeChoice({model, update, error}) {
-  const rules = atDate(model.date)
-  const options = rules.length ? rules : atDate(today())
   return <section className="choices" aria-labelledby="question">
     <h2 id="question">С чего начнём?</h2>
     <div role="radiogroup" aria-labelledby="question" className="mode-options">
@@ -31,18 +29,14 @@ function ModeChoice({model, update, error}) {
     </div>
     {model.mode==='target' && <div className="field goal-field" data-field="goal">
       Моя цель
-      <Select label="Моя цель" value={model.goal} onChange={goal=>update({goal})} invalid={!!error}>
-        <option value="">Выберите специальность или должность</option>
-        {options.sort((a,b)=>a.name.localeCompare(b.name,'ru')).map(r=>
-          <option key={r.id} value={r.id}>{r.name} · {r.job}</option>)}
-      </Select>
-      {model.goal && <small>{options.find(r=>r.id===model.goal)?.job}</small>}
+      <GoalSelect allowEmpty label="Моя цель" value={model.goal} onChange={goal=>update({goal})} invalid={!!error}/>
+      {model.goal && <small>{rules.find(r=>r.id===model.goal)?.job}</small>}
       <ErrorText message={error}/>
     </div>}
   </section>
 }
 
-function Fact({fact:f, index:i, choices, edit, remove, errors, date}) {
+function Fact({fact:f, index:i, choices, edit, remove, errors}) {
   const study = !['equivalent','experience'].includes(f.type)
   const typeLabel = i ? 'Вид подготовки' : 'Уровень образования'
   const nameLabel = f.type==='experience'?'Специальность по стажу':'Специальность'
@@ -68,13 +62,13 @@ function Fact({fact:f, index:i, choices, edit, remove, errors, date}) {
       {i>0 && <button className="icon trash" aria-label={'Удалить запись '+i} onClick={remove}><Trash2 size={17}/></button>}
     </div>
     {f.type==='equivalent' && <small>Укажите профиль, по которому высшее и дополнительное профессиональное образование соответствуют требованиям.</small>}
-    {hasDate(f) && (date>='2026-09-01' || f.date) &&
+    {hasDate(f) &&
       <label className="field extra-input" data-field={'date'+i}>Дата окончания специалитета
         <input type="date" max={today()} value={f.date || ''} onChange={e=>edit({...f,date:e.target.value})}/>
         <ErrorText message={errors['date'+i]}/>
         {!f.date && <small>Без даты мы покажем, какое условие нужно проверить.</small>}
       </label>}
-    {f.type==='experience' && <label className="field extra-input" data-field={'months'+i}>Стаж на дату проверки, месяцев
+    {f.type==='experience' && <label className="field extra-input" data-field={'months'+i}>Стаж по специальности, месяцев
       <input type="number" min="0" max="1200" placeholder="Например, 48" value={f.months ?? ''}
         onChange={e=>edit({...f,months:e.target.value===''?undefined:Number(e.target.value)})}/>
       <ErrorText message={errors['months'+i]}/>
@@ -102,7 +96,7 @@ function AddRecord({facts, choices, add}) {
 
 export default function Profile({model, change, build}) {
   const [tried, setTried]=useState(false)
-  const {facts,mode,date,goal}=model
+  const {facts,mode,goal}=model
   const update = patch=>change({...model,...patch})
   const hasFacts = !!entered(facts).length || facts.length>1
   const errors = tried ? validate(model) : {}
@@ -133,7 +127,7 @@ export default function Profile({model, change, build}) {
         </button>
       </div>
       {mode==='target' && !hasFacts && <p className="optional">Можно оставить анкету пустой и посмотреть все требования к цели.</p>}
-      {facts.map((fact,i)=><Fact key={i} index={i} {...{date,fact,errors}}
+      {facts.map((fact,i)=><Fact key={i} index={i} {...{fact,errors}}
         choices={!i?baseTypes:choices.includes(fact.type)?choices:[...choices,fact.type]}
         edit={next=>update({facts:facts.map((old,j)=>j===i?next:old)})}
         remove={()=>update({facts:facts.filter((_,j)=>j!==i)})}/>)}
@@ -142,13 +136,10 @@ export default function Profile({model, change, build}) {
       {facts.some(f=>f.type==='experience') && !facts.some(f=>f.type==='equivalent') &&
         <p className="optional">Чтобы учесть стаж, в разделе «Ещё» добавьте профильное высшее образование и ДПО.</p>}
       <AddRecord {...{facts,choices}} add={type=>update({facts:[...facts,{type,name:''}]})}/>
-      <div className="row form-bottom">
-        <div data-field="date"><DateControl date={date} label="Требования на" setDate={value=>update({date:value})}/>
-          <ErrorText message={errors.date}/>
-        </div>
+      <div className="form-bottom">
         <button className="primary build" onClick={submit}>{mode==='target'?'Показать маршрут':'Построить карту'}<ArrowRight size={19}/></button>
       </div>
     </section>
-    <p className="scope"><Info size={16}/>В демоверсии 12 направлений. Условия допуска к работе проверяются отдельно.</p>
+    <p className="scope"><Info size={16}/>Показана часть специальностей. Условия допуска к работе проверяются отдельно.</p>
   </div>
 }

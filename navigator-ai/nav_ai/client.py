@@ -1,16 +1,20 @@
 """Small HTTPS client for the official DeepSeek Chat Completions API."""
 from __future__ import annotations
 
+import getpass
 import http.client
 import json
-import math
+import os
 import re
 import ssl
+import sys
 import time
 from collections.abc import Callable
 from typing import TypeVar
 
+from .documents import read_object
 
+DEFAULT_MODEL = "deepseek-flash"
 _HOST = "api.deepseek.com"
 _MAX_RESPONSE_BYTES = 2 * 1024 * 1024
 _MODEL_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}")
@@ -30,35 +34,20 @@ class DeepSeekError(RuntimeError):
         self.usage: dict[str, int] = {}
 
 
-def _unique_pairs(pairs: list[tuple[str, object]]) -> dict:
-    obj = {}
-    for key, value in pairs:
-        if key in obj:
-            raise ValueError("duplicate key")
-        obj[key] = value
-    return obj
-
-
-def _finite_float(value: str) -> float:
-    number = float(value)
-    if not math.isfinite(number):
-        raise ValueError("nonfinite number")
-    return number
-
-
 def _decode_object(value: str | bytes) -> dict:
     try:
-        if isinstance(value, bytes):
-            value = value.decode("utf-8")
-        obj = json.loads(value, object_pairs_hook=_unique_pairs, parse_float=_finite_float,
-                         parse_constant=_finite_float)
-        if isinstance(obj, dict):
-            # Reject escaped lone surrogates before downstream UTF-8 output.
-            json.dumps(obj, ensure_ascii=False, allow_nan=False).encode("utf-8")
-            return obj
+        return read_object(value)
     except (ValueError, RecursionError):
-        pass
-    raise DeepSeekError("DeepSeek вернул некорректный объект JSON.", retryable=True)
+        raise DeepSeekError("DeepSeek вернул некорректный объект JSON.", retryable=True) from None
+
+
+def client_from_env() -> DeepSeekClient:
+    key = os.environ.get("DEEPSEEK_API_KEY")
+    if not key and sys.stdin.isatty():
+        key = getpass.getpass("Ключ DeepSeek (скрытый ввод): ")
+    if not key:
+        raise ValueError("Укажите DEEPSEEK_API_KEY в окружении процесса.")
+    return DeepSeekClient(key, os.environ.get("DEEPSEEK_MODEL", DEFAULT_MODEL))
 
 
 def _token_usage(envelope: dict, totals: dict) -> None:

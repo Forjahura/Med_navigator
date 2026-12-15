@@ -1,12 +1,12 @@
-import {atDate, basic, isDate, optionsFor, rules, shortDate, status, today, types} from './routes.js'
+import {basic, isDate, optionsFor, rules, shortDate, status, today, types} from './routes.js'
 
-export const blank = () => ({mode:'education', goal:'', date:today(), facts:[{type:'degree', name:''}]})
+export const blank = () => ({mode:'education', goal:'', facts:[{type:'degree', name:''}]})
 export const example = [
   {type:'degree', name:'Лечебное дело'},
   {type:'residency', name:'Терапия'},
 ]
 export function exampleFor({mode,goal}) {
-  if(mode==='education') return example
+  if(mode==='education') return [example[0], {type:'residency', name:'Гастроэнтерология'}]
   switch(goal) {
     case 'nursing': return [{type:'bachelor', name:'Сестринское дело'}]
     case 'nursing-spo': return [{type:'college', name:'Лечебное дело'}]
@@ -26,8 +26,8 @@ export const knowsGoal = id => rules.some(r=>r.id===id)
 // Only the screen and optional public specialty code appear in the URL.
 export function screenFor(hash) {
   const [page, id] = hash.replace(/^#\/?/, '').split('/')
-  if (['compare','library','saved'].includes(page)) return {page}
-  if (['map','goal','saved-map','compare-map'].includes(page)) {
+  if (['library','saved'].includes(page)) return {page}
+  if (['map','goal','saved-map'].includes(page)) {
     if (knowsGoal(id)) return {page:'graph', origin:page, id}
     if (page==='map') return {page:'graph', origin:page}
   }
@@ -41,7 +41,7 @@ export function changeType(fact, type) {
 }
 
 export function validate(model) {
-  const {mode, goal, facts, date} = model
+  const {mode, goal, facts} = model
   const issues = {}
   if (mode==='target' && !knowsGoal(goal)) issues.goal='Выберите специальность или должность.'
   if(!facts.length) issues.name0='Добавьте образование.'
@@ -58,7 +58,6 @@ export function validate(model) {
       issues['date'+i]='Проверьте дату окончания. Если вы ещё учитесь, отметьте это в анкете.'
     }
   }
-  if(!atDate(date).length) issues.date='Выберите дату с 01.09.2023 по 31.08.2032.'
   return issues
 }
 
@@ -117,12 +116,12 @@ export function readModel(raw) {
   try {
     const model = JSON.parse(raw)
     if (!['target','education'].includes(model.mode) || !Array.isArray(model.facts) ||
-        !baseTypes.includes(model.facts[0]?.type) || typeof model.date!=='string' ||
+        !baseTypes.includes(model.facts[0]?.type) ||
         (model.goal!=='' && !knowsGoal(model.goal))) return blank()
     for (const f of model.facts) {
       if ((f.inProgress!==undefined && typeof f.inProgress!=='boolean') || !recordTypes.includes(f.type) || (f.name!=='' && !optionsFor(f.type).includes(f.name)) ||
           (f.date && typeof f.date!=='string') || (f.months!==undefined && typeof f.months!=='number')) return blank()
     }
-    return model
+    return {mode:model.mode, goal:model.goal, facts:model.facts}
   } catch { return blank() }
 }

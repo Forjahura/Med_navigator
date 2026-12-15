@@ -6,18 +6,16 @@ import {
 } from '../src/journey.js'
 import {routesFor} from '../src/routes.js'
 
-const before = '2026-08-31'
-const after = '2026-09-01'
 const pharmacy = {type: 'degree', name: 'Фармация'}
 const medicine = {type: 'college', name: 'Лечебное дело'}
 const neuro = [{type: 'degree', name: 'Педиатрия'}, {type: 'residency', name: 'Неврология'}]
 
 function form(fields = {}) {
-  return {...blank(), date: after, ...fields}
+  return {...blank(), ...fields}
 }
 
-function graph(facts, date = after, query = '') {
-  return branches(routesFor(entered(facts), date), query)
+function graph(facts, query = '') {
+  return branches(routesFor(entered(facts)), query)
 }
 
 function onlyRule(groups, id) {
@@ -44,7 +42,7 @@ test('Для поиска по цели достаточно цели. Пуст�
   assert.ok(validate({...model, goal: 'unknown'}).goal)
   model.goal = 'cardiology'
   assert.deepEqual(validate(model), {})
-  const rule = routesFor(entered(model.facts), model.date).find(r => r.id === model.goal)
+  const rule = routesFor(entered(model.facts)).find(r => r.id === model.goal)
   assert.equal(rule.related, false)
   assert.ok(rule.paths.length > 1)
   model.facts = [...example, {type: 'retraining', name: ''}]
@@ -52,12 +50,6 @@ test('Для поиска по цели достаточно цели. Пуст�
 })
 
 test('Анкета локализует ошибки даты и стажа у конкретной записи', () => {
-  for (const date of ['', '2023-08-31', '2032-09-01', '2025-02-29']) {
-    assert.deepEqual(Object.keys(validate(form({date, facts: example}))), ['date'])
-  }
-  for (const date of ['2023-09-01', '2024-02-29', '2032-08-31']) {
-    assert.deepEqual(validate(form({date, facts: example})), {})
-  }
   const experience = months => validate(form({
     facts: [...example, {type: 'experience', name: 'Терапия', months}],
   }))
@@ -69,32 +61,33 @@ test('Анкета локализует ошибки даты и стажа у �
 })
 
 test('Переходы по ссылке сохраняют исходный экран и публичный идентификатор', () => {
-  for (const page of ['compare', 'library', 'saved']) {
+  for (const page of ['library', 'saved']) {
     assert.deepEqual(screenFor('#/' + page), {page})
   }
-  for (const origin of ['map', 'goal', 'saved-map', 'compare-map']) {
+  for (const origin of ['map', 'goal', 'saved-map']) {
     const target = {page: 'graph', origin, id: 'pharmacy-spo'}
     assert.deepEqual(screenFor('#/' + origin + '/pharmacy-spo'), target)
     assert.deepEqual(screenFor('#' + origin + '/pharmacy-spo'), target)
   }
   assert.deepEqual(screenFor('#/map'), {page: 'graph', origin: 'map'})
-  for (const hash of ['', '#/', '#/missing', '#/goal', '#/saved-map/none', '#/compare-map/none']) {
+  for (const hash of ['', '#/', '#/missing', '#/goal', '#/saved-map/none', '#/compare-map/aviation', '#/compare']) {
     assert.deepEqual(screenFor(hash), {page: 'find'})
   }
 })
 
-test('Восстановление сессии сохраняет цель, дату, незавершённое обучение и нулевой стаж', () => {
-  const model = form({mode: 'target', goal: 'aviation', date: before, facts: [
+test('Восстановление сессии сохраняет цель, незавершённое обучение и нулевой стаж', () => {
+  const model = form({mode: 'target', goal: 'aviation', facts: [
     neuro[0], {...neuro[1], inProgress: true}, {type: 'experience', name: 'Терапия', months: 0},
   ]})
   assert.deepEqual(readModel(JSON.stringify(model)), model)
+  assert.deepEqual(readModel(JSON.stringify({...model,date:'2023-09-01'})), model)
   assert.deepEqual(readModel(JSON.stringify(form())), form())
 })
 
 test('Повреждённая или устаревшая сессия безопасно возвращает в пустую анкету', () => {
   for (const raw of [null, '', '{', 'null', '[]']) assert.deepEqual(readModel(raw), blank())
   for (const fields of [
-    {mode: 'other'}, {date: 2020}, {goal: 'removed-specialty'}, {facts: []},
+    {mode: 'other'}, {goal: 'removed-specialty'}, {facts: []},
     {facts: [{...neuro[0], inProgress: 'false'}]},
     {facts: [neuro[1]]}, {facts: [{type: 'degree', name: 'Несуществующая специальность'}]},
     {facts: [...example, {type: 'obsolete', name: ''}]},
@@ -115,27 +108,48 @@ test('При смене вида подготовки сохраняется т�
   assert.equal(clinicalDegree(pharmacy), false)
 })
 
-test('Смена даты перемещает авиационную медицину в другую ветвь карты ровно один раз', () => {
-  const old = onlyRule(graph(neuro, before), 'aviation')
-  const current = onlyRule(graph(neuro, after), 'aviation')
-  assert.equal(old.code, 'study')
-  assert.equal(current.code, 'retrain')
-  assert.equal(current.paths[0].steps[1].fact.name, 'Неврология')
-  assert.equal(current.paths[0].steps.at(-1).state, 'missing')
-  for (const day of [before, after]) {
-    assert.equal(onlyRule(graph(example, day), 'aviation').code, 'retrain')
+test('Диплом открывает все прямые пути, ординатура добавляет переподготовку без дублей', () => {
+  const degree = {type:'degree', name:'Лечебное дело'}
+  const gastro = {type:'residency', name:'Гастроэнтерология'}
+  const ids = groups => groups.flatMap(g=>g.rules.map(r=>r.id)).sort()
+  const fromDegree = graph([degree])
+  assert.equal(ids(fromDegree).length, 10)
+  for (const facts of [[degree, gastro], [gastro, degree]]) {
+    const all = graph(facts)
+    assert.deepEqual(ids(all), ids(fromDegree))
+    assert.equal(onlyRule(all, 'gastro').code, 'ready')
+    assert.equal(onlyRule(all, 'cardiology').code, 'study')
+    const diploma = branches(routesFor(facts, degree))
+    const advanced = branches(routesFor(facts, gastro))
+    assert.deepEqual(ids(diploma), ids(fromDegree))
+    assert.deepEqual(ids(advanced), ['allergy','dietetics','gastro','nephrology'])
+    for (const id of ['allergy','dietetics','nephrology']) {
+      assert.equal(onlyRule(all, id).code, 'retrain')
+      assert.equal(onlyRule(advanced, id).paths[0].steps[1].fact, gastro)
+      assert.equal(onlyRule(diploma, id).code, 'study')
+      assert.ok(onlyRule(diploma, id).paths.some(p=>p.code==='retrain'))
+    }
   }
 })
 
+test('Выбранная ординатура не заменяет диплом или завершение обучения', () => {
+  const gastro = {type:'residency', name:'Гастроэнтерология'}
+  assert.deepEqual(branches(routesFor([gastro],gastro)), [])
+  const pending = {...gastro, inProgress:true}
+  assert.deepEqual(branches(routesFor([neuro[0], pending], pending)), [])
+  const facts = [...example, gastro]
+  assert.equal(onlyRule(branches(routesFor(facts,gastro)), 'dietetics').paths[0].steps[1].fact, gastro)
+  assert.equal(onlyRule(graph(facts), 'cardiology').code, 'retrain')
+})
+
 test('Поиск по должности учитывает регистр и пробелы, без совпадений возвращает пустую карту', () => {
-  const groups = graph(example, after, '  ВРАЧ-КАРДИОЛОГ  ')
+  const groups = graph(example, '  ВРАЧ-КАРДИОЛОГ  ')
   const rule = onlyRule(groups, 'cardiology')
   assert.equal(groups.flatMap(g => g.rules).length, 1)
   assert.equal(groups[0].code, 'retrain')
   assert.equal(groups[0].label, nextStep(rule.paths[0]))
   assert.equal(variant(rule.paths[0]), 'Переподготовка')
-  assert.deepEqual(graph(example, after, 'Провизор'), [])
-  assert.deepEqual(graph(example, ''), [])
+  assert.deepEqual(graph(example, 'Провизор'), [])
 })
 
 test('Для одноимённых дипломов СПО и бакалавриата карта показывает разные должности', () => {
@@ -151,12 +165,11 @@ test('Для одноимённых дипломов СПО и бакалавр�
   }
 })
 
-test('Карта отличает дату диплома провизора от даты проверки и от СПО фармацевта', () => {
+test('Карта отличает дату диплома провизора от СПО фармацевта', () => {
   const college = {...pharmacy, type: 'college'}
   assert.ok(hasDate(pharmacy))
   assert.equal(hasDate({...pharmacy, inProgress: true}), false)
   assert.equal(hasDate(college), false)
-  assert.equal(onlyRule(graph([pharmacy], before), 'pharmacy').code, 'ready')
   assert.equal(onlyRule(graph([pharmacy]), 'pharmacy').code, 'check')
   assert.equal(onlyRule(graph([{...pharmacy, inProgress: true}]), 'pharmacy').code, 'pending')
   const excluded = {...pharmacy, date: '2016-01-01'}
@@ -188,13 +201,24 @@ test('Подпись узла отличает условия, которые в
   assert.match(pathSummary(onlyRule(graph(example), 'therapy').paths[0], false), /выполнены/)
 })
 
-test('Демонстрационная анкета соответствует выбранной цели при обоих приказах', () => {
-  for (const date of [before, after]) {
-    for (const {id:goal} of routesFor([],date)) {
-      const fields = form({mode:'target', date, goal})
-      const facts = exampleFor(fields)
-      assert.deepEqual(validate({...fields, facts}), {})
-      assert.ok(onlyRule(graph(facts,date),goal).related)
-    }
+test('Демонстрационная анкета соответствует каждой действующей цели', () => {
+  for (const {id:goal} of routesFor([])) {
+    const fields = form({mode:'target', goal})
+    const facts = exampleFor(fields)
+    assert.deepEqual(validate({...fields, facts}), {})
+    assert.ok(onlyRule(graph(facts),goal).related)
+  }
+})
+
+test('Фильтр по диплому сохраняет уже пройденную переподготовку и различает даты дубликатов', () => {
+  const degree = {type:'degree', name:'Лечебное дело'}
+  const facts = [degree, {type:'residency', name:'Гастроэнтерология'}, {type:'retraining', name:'Диетология'}]
+  assert.equal(onlyRule(branches(routesFor(facts, {...degree})), 'dietetics').code, 'ready')
+  const newer = {...pharmacy, date:'2019-06-30'}
+  const older = {...pharmacy, date:'2014-06-30'}
+  for (const pair of [[older,newer], [newer,older]]) {
+    const result = onlyRule(branches(routesFor([degree, ...pair], pair[1])), 'pharmacy')
+    assert.equal(result.code, 'ready')
+    assert.equal(result.paths[0].steps[0].fact, newer)
   }
 })

@@ -1,59 +1,28 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import clinical from '../src/rules.json' with { type: 'json' }
-import care from '../src/care.json' with { type: 'json' }
-import aviation from '../../navigator-ai/examples/aviation.json' with { type: 'json' }
+import rules from '../src/rules.json' with { type: 'json' }
 
-const rules = [...clinical, ...care]
-const versions = Object.groupBy(rules, rule => rule.id)
-const change = '2026-09-01'
-const starts = ['2023-09-01', '2024-04-05', '2025-08-31', change]
-const positions = {
-  aviation: 1, cardiology: 27, therapy: 97, neurology: 51,
-  allergy: 3, gastro: 9, geriatrics: 12, endocrinology: 115,
-  pharmacy: 108, 'pharmacy-spo': 33, nursing: 85, 'nursing-spo': 25,
+const pdf = 'https://edu.rosminzdrav.ru/fileadmin/user_upload/documents/mz/2026/436n_14.05.2026_kvalifikacionnye_trebovanija__2_.pdf'
+// Позиция в разделе и физическая страница первого фрагмента в PDF Минздрава.
+const sources = {
+  aviation: [1, 3], cardiology: [27, 36], therapy: [97, 127], neurology: [51, 73],
+  allergy: [3, 5], gastro: [9, 18], geriatrics: [12, 21], endocrinology: [115, 154],
+  dietetics: [25, 34], nephrology: [55, 76], pharmacy: [108, 143], 'pharmacy-spo': [33, 175],
+  nursing: [85, 115], 'nursing-spo': [25, 170],
 }
+const byId = Object.fromEntries(rules.map(r => [r.id, r]))
+const doctors = rules.filter(r => r.job.startsWith('Врач'))
 
-function priorTraining(rule) {
-  const paths = rule.paths.filter(p => p.some(c => c.type === 'retraining') && p.some(c => c.type === 'degree'))
-  assert.equal(paths.length, 1, rule.id)
-  return paths[0].find(c => c.type === 'training').names
-}
-
-test('Каждая цель имеет одну версию на каждую дату без пробелов или пересечений', () => {
-  assert.deepEqual(Object.keys(versions).sort(), Object.keys(positions).sort())
-  for (const [id, series] of Object.entries(versions)) {
-    const ordered = series.toSorted((a, b) => a.from.localeCompare(b.from))
-    const expected = clinical.includes(ordered[0]) ? starts : [starts[0], change]
-    assert.deepEqual(ordered.map(r => r.from), expected, id)
-    assert.deepEqual(ordered.map(r => r.until), [...expected.slice(1), '2032-09-01'], id)
-    assert.equal(new Set(ordered.map(r => r.name)).size, 1, id)
-    for (const r of ordered) {
-      const historicalOrder = id.endsWith('-spo') ? '83н' : '206н'
-      assert.equal(r.order, r.from === change ? '436н' : historicalOrder, id)
-    }
-  }
-})
-
-test('Ссылки на основания указывают на страницу или на заголовок исходной редакции', () => {
+test('Для каждой цели опубликована только действующая редакция с точной ссылкой на приказ', () => {
+  assert.equal(rules.length, Object.keys(sources).length)
+  assert.deepEqual(Object.keys(byId).sort(), Object.keys(sources).sort())
   for (const r of rules) {
-    const url = new URL(r.url)
-    assert.equal(url.protocol, 'https:')
-    assert.ok(r.name.trim() && r.job.trim() && r.reference.trim())
-    if (r.order === '436н') {
-      assert.equal(url.href.split('#')[0], aviation.source.url)
-      const section = r.id.endsWith('-spo') ? 'II' : 'I'
-      assert.match(r.reference, new RegExp(`^Раздел ${section}, позиция ${positions[r.id]}\\b`))
-    }
-    if (url.hostname === 'www.garant.ru') {
-      assert.equal(r.from, '2023-09-01')
-      assert.equal(r.order, '206н')
-      assert.match(url.hash, /^#\d+$/)
-    } else {
-      assert.equal(url.hostname, 'edu.rosminzdrav.ru')
-      assert.match(url.hash, /^#page=[1-9]\d*$/)
-      assert.equal(url.hash, '#page=' + r.reference.match(/стр\. (\d+)/)[1])
-    }
+    const [position, page] = sources[r.id]
+    const section = r.id.endsWith('-spo') ? 'II' : 'I'
+    assert.deepEqual([r.order, r.from, r.until], ['436н', '2026-09-01', '2032-09-01'], r.id)
+    assert.equal(r.url, pdf + '#page=' + page)
+    assert.ok(r.reference.startsWith(`Раздел ${section}, позиция ${position} · стр. ${page}`))
+    assert.ok(r.name.trim() && r.job.trim())
   }
 })
 
@@ -63,98 +32,55 @@ test('Публичные данные не содержат полей и иде
   assert.doesNotMatch(data, /[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}/i)
 })
 
-test('Каждая альтернатива содержит только поддерживаемые условия без повторов', () => {
-  const types = new Set(['degree', 'bachelor', 'college', 'residency', 'internship', 'training',
-    'equivalent', 'experience', 'retraining'])
+test('Условия заполнены и не повторяются', () => {
   for (const r of rules) {
-    const label = `${r.id} ${r.from}`
-    assert.ok(r.paths.length, label)
-    assert.equal(new Set(r.paths.map(p => JSON.stringify(p))).size, r.paths.length, label)
+    assert.ok(r.paths.length, r.id)
+    assert.equal(new Set(r.paths.map(p => JSON.stringify(p))).size, r.paths.length, r.id)
     for (const path of r.paths) {
-      assert.ok(path.length, label)
+      assert.ok(path.length, r.id)
       for (const c of path) {
-        assert.ok(types.has(c.type), label)
         const keys = ['type', 'names']
         if (c.type === 'experience') keys.push('minYearsExclusive')
-        if (r.id === 'pharmacy' && r.order === '436н' && c.type === 'degree') keys.push('after')
-        assert.deepEqual(Object.keys(c).sort(), keys.sort(), label)
-        assert.ok(Array.isArray(c.names) && c.names.length, label)
-        assert.ok(c.names.every(n => n && n.trim() === n), label)
-        assert.equal(new Set(c.names).size, c.names.length, label)
-        if (c.type === 'retraining') assert.deepEqual(c.names, [r.name], label)
+        if (r.id === 'pharmacy' && c.type === 'degree') keys.push('after')
+        assert.deepEqual(Object.keys(c).sort(), keys.sort(), r.id)
+        assert.ok(c.names.length && c.names.every(n => n && n.trim() === n), r.id)
+        assert.equal(new Set(c.names).size, c.names.length, r.id)
+        if (c.type === 'retraining') assert.deepEqual(c.names, [r.name], r.id)
       }
     }
   }
 })
 
-test('Авиационная медицина согласована с эталонной ячейкой ИИ-модуля', () => {
-  const quoted = [...aviation.text.matchAll(/«([^»]+)»/g)].map(m => m[1])
-  const updated = quoted.slice(2, -1) // два базовых диплома и целевая переподготовка
-  assert.equal(aviation.baseline.length, 5)
-  assert.equal(updated.length, 11)
-  for (const r of versions.aviation) {
-    assert.equal(r.name, aviation.target)
-    const isNew = r.from === aviation.source.effective_date
-    assert.deepEqual(priorTraining(r), isNew ? updated : aviation.baseline)
-    if (isNew) assert.equal(r.url, aviation.source.url + '#page=' + aviation.source.page)
-  }
-})
+const shape = rule => rule.paths.map(path => path.map(c => c.type))
 
-test('№ 72н добавил гериатрию в три перечня, № 515н не изменил пути', () => {
-  for (const id of new Set(clinical.map(r => r.id))) {
-    const [original, amended, prolonged] = versions[id].toSorted((a, b) => a.from.localeCompare(b.from))
-    const expected = [...priorTraining(original)]
-    if (['cardiology', 'therapy', 'endocrinology'].includes(id)) expected.push('Гериатрия')
-    assert.deepEqual(priorTraining(amended), expected, id)
-    assert.deepEqual(prolonged.paths, amended.paths, id)
-  }
-})
-
-test('У врачей стаж свыше трёх лет относится только к отдельной ветви № 436н', () => {
+test('Требование к стажу более трёх лет относится только к третьей ветви у врачей', () => {
   const exclusions = { allergy: 'Дерматовенерология', neurology: 'Нейрохирургия' }
-  for (const r of clinical) {
-    const label = `${r.id} ${r.from}`
-    const first = ['aviation', 'cardiology', 'allergy', 'geriatrics'].includes(r.id) ? 'residency' : 'training'
-    const shapes = [['degree', first], ['degree', 'training', 'retraining']]
-    if (r.order === '436н') shapes.push(['equivalent', 'experience', 'retraining'])
-    assert.deepEqual(r.paths.map(p => p.map(c => c.type)), shapes, label)
-    for (const path of r.paths.slice(0, 2)) {
-      assert.deepEqual(path[0].names, ['Лечебное дело', 'Педиатрия'], label)
-    }
-    assert.deepEqual(r.paths[0][1].names, [r.name], label)
-    if (r.order !== '436н') continue
-    const [equivalent, experience] = r.paths[2]
-    assert.equal(experience.minYearsExclusive, 3, label)
-    const names = priorTraining(r)
-    if (exclusions[r.id]) assert.ok(names.includes(exclusions[r.id]), label)
-    assert.deepEqual(equivalent.names, names.filter(n => n !== exclusions[r.id]), label)
-    assert.deepEqual(experience.names, equivalent.names, label)
+  for (const r of doctors) {
+    const first = ['therapy', 'neurology', 'gastro', 'endocrinology'].includes(r.id) ? 'training' : 'residency'
+    assert.deepEqual(shape(r), [
+      ['degree', first], ['degree', 'training', 'retraining'], ['equivalent', 'experience', 'retraining'],
+    ], r.id)
+    const [direct, retraining, [equivalent, experience]] = r.paths
+    assert.deepEqual(direct[0].names, ['Лечебное дело', 'Педиатрия'])
+    assert.deepEqual(direct[1].names, [r.name])
+    assert.deepEqual(retraining[0], direct[0])
+    assert.equal(experience.minYearsExclusive, 3)
+    assert.deepEqual(equivalent.names, retraining[1].names.filter(n => n !== exclusions[r.id]))
+    assert.deepEqual(experience.names, equivalent.names)
   }
+})
+
+test('Гастроэнтерология открывает дополнительные варианты переподготовки', () => {
+  const choices = doctors.filter(r => r.paths[1][1].names.includes('Гастроэнтерология'))
+  assert.deepEqual(choices.map(r => r.id).sort(), ['allergy', 'dietetics', 'nephrology'])
 })
 
 test('У фармацевтов и сестринских специальностей СПО и высшее образование разделены', () => {
-  for (const r of care) {
-    const shapes = r.paths.map(p => p.map(c => c.type))
-    if (r.id === 'pharmacy') {
-      assert.deepEqual(shapes, [['degree']])
-      assert.equal(r.paths[0][0].after, r.order === '436н' ? '2016-01-01' : undefined)
-    }
-    if (r.id === 'pharmacy-spo') assert.deepEqual(shapes, [['college']])
-    if (r.id === 'nursing') assert.deepEqual(shapes, [['bachelor'], ['degree']])
-    if (r.id === 'nursing-spo') {
-      assert.deepEqual(shapes, [['college'], ['college', 'retraining']])
-      assert.deepEqual(r.paths[1][0].names, ['Лечебное дело', 'Акушерское дело'])
-    }
-    assert.deepEqual(r.paths[0][0].names, [r.name])
-  }
-})
-
-test('Сводка сохранённого запуска отражает только проверенную ветвь авиации', async () => {
-  const {default: summary} = await import('../src/preview.json', {with: {type: 'json'}})
-  const before = priorTraining(versions.aviation.find(r => r.until === change))
-  const after = priorTraining(versions.aviation.find(r => r.from === change))
-  assert.deepEqual(summary, {
-    status: 'unresolved', id: 'aviation', from: change, before: before.length, after: after.length,
-    added: after.filter(n => !before.includes(n)), verifiedRules: 1, documentComplete: false,
-  })
+  assert.deepEqual(shape(byId.pharmacy), [['degree']])
+  assert.equal(byId.pharmacy.paths[0][0].after, '2016-01-01')
+  assert.deepEqual(shape(byId['pharmacy-spo']), [['college']])
+  assert.deepEqual(shape(byId.nursing), [['bachelor'], ['degree']])
+  assert.deepEqual(shape(byId['nursing-spo']), [['college'], ['college', 'retraining']])
+  assert.deepEqual(byId['nursing-spo'].paths[1][0].names, ['Лечебное дело', 'Акушерское дело'])
+  for (const r of rules.filter(r => !doctors.includes(r))) assert.deepEqual(r.paths[0][0].names, [r.name])
 })

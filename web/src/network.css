@@ -142,8 +142,6 @@
   .destination .save{right:27px}
 }
 @media(max-width:480px){
-  .map-header .date{display:grid;gap:4px;font-size:11px}
-  .map-header .date input[type=date]{min-height:34px}
   .network.overview{padding:14px 10px 14px 20px}
   .network.paths{padding-inline:20px}
   .path-options{margin:0 2px}
@@ -173,3 +171,8 @@
   .destination-link{padding-block:7px}
   .leaves:not([hidden]){gap:7px}
 }
+.basis{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.basis button{font-size:13px;font-weight:560;line-height:1.4;text-align:left;min-height:40px;gap:7px;padding:9px 14px;background:white;color:#395566;border:1px solid var(--line);border-radius:12px}
+.basis button:is(:hover,[aria-pressed=true]){color:#00665d;background:#e0f6f3;border-color:#68bab1}
+.basis button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #16897f}
+.basis button svg{flex:none}

@@ -1,9 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { atDate, compare, evaluate, routesFor } from '../src/routes.js'
+import { activeRules, rules, routesFor } from '../src/routes.js'
 
-const before = '2026-08-31'
-const after = '2026-09-01'
 const medicine = { type: 'degree', name: 'Лечебное дело' }
 const pediatrics = { type: 'degree', name: 'Педиатрия' }
 const therapy = { type: 'residency', name: 'Терапия' }
@@ -12,53 +10,28 @@ const cardioCourse = { type: 'retraining', name: 'Кардиология' }
 const equivalence = { type: 'equivalent', name: 'Терапия' }
 const therapyWork = { type: 'experience', name: 'Терапия', months: 37 }
 
-function route(id, facts, date = after) {
-  const result = routesFor(facts, date).find(r => r.id === id)
-  assert.ok(result, `Нет маршрута ${id} на ${date}`)
+function route(id, facts) {
+  const result = routesFor(facts).find(r => r.id === id)
+  assert.ok(result, 'Нет маршрута '+id)
   return result
 }
 
-test('Список и отдельная цель одинаково отвергают неверную дату или редакцию', () => {
-  const rule = atDate(after).find(r => r.id === 'therapy')
-  for (const date of ['2027-02-29', '2026-09-31', '2026-10', '2026-1-2', '', undefined, null]) {
-    assert.deepEqual(atDate(date), [])
-    assert.deepEqual(routesFor([medicine], date), [])
-    assert.equal(evaluate(rule, [medicine], date), null, String(date))
-    assert.equal(compare('therapy', date, after), null)
+test('Срок действия включает день вступления в силу и исключает день отмены', () => {
+  const current = rules[0]
+  const old = {...current, from:'2023-09-01', until:current.from}
+  const future = {...current, from:current.until, until:'2035-09-01'}
+  for (const day of [current.from, '2026-12-15', '2032-08-31']) {
+    assert.deepEqual(activeRules([old, current, future], day), [current])
   }
-  assert.equal(evaluate(rule, [medicine], before), null)
-  assert.equal(evaluate(rule, [medicine], rule.until), null)
-  assert.equal(evaluate(undefined, [medicine], after), null)
-  assert.equal(compare('unknown', before, after), null)
-  assert.ok(atDate('2024-02-29').length)
-  assert.deepEqual(atDate('2023-08-31'), [])
-  assert.deepEqual(atDate('2032-09-01'), [])
+  for (const day of [old.from, current.until, '2027-02-29', '', undefined, null]) {
+    assert.deepEqual(activeRules([current], day), [])
+  }
 })
 
-test('Смена приказа открывает авиационную переподготовку после неврологии, терапия сохраняется', () => {
-  const facts = [pediatrics, neurology]
-  assert.equal(route('aviation', facts, before).code, 'study')
-  assert.equal(route('aviation', facts, after).code, 'retrain')
-  for (const date of [before, after]) {
-    assert.equal(route('aviation', [pediatrics, therapy], date).code, 'retrain')
-  }
-  const [old, current] = compare('aviation', before, after)
-  assert.equal(old.rule.order, '206н')
-  assert.equal(current.rule.order, '436н')
-  assert.deepEqual(old.unique, [])
-  assert.equal(current.unique.length, 6)
-  assert.ok(current.unique.includes('Неврология'))
-  assert.ok(!current.unique.includes('Терапия'))
-})
-
-test('Гериатрия подходит для переподготовки по кардиологии с 05.04.2024', () => {
-  const facts = [medicine, { type: 'residency', name: 'Гериатрия' }]
-  assert.equal(route('cardiology', facts, '2024-04-04').code, 'study')
-  assert.equal(route('cardiology', facts, '2024-04-05').code, 'retrain')
-  const [, revision] = compare('cardiology', '2024-04-04', '2024-04-05')
-  assert.deepEqual(revision.unique, ['Гериатрия'])
-  const extension = compare('cardiology', '2025-08-30', '2025-08-31')
-  assert.ok(extension.every(side => side.unique.length === 0))
+test('Интернатура и ординатура учитываются для подтверждённых врачебных маршрутов', () => {
+  assert.equal(route('aviation', [pediatrics, neurology]).code, 'retrain')
+  assert.equal(route('aviation', [pediatrics, therapy]).code, 'retrain')
+  assert.equal(route('cardiology', [medicine, {type:'residency', name:'Гериатрия'}]).code, 'retrain')
 })
 
 test('На пути через терапию достаточно одной переподготовки по кардиологии без стажа', () => {
@@ -84,9 +57,9 @@ test('Студент, ординатор и слушатель не получа
   assert.equal(route('therapy', [student, therapy]).code, 'pending')
   assert.equal(route('therapy', [medicine, { ...therapy, inProgress: true }]).code, 'pending')
   assert.equal(route('cardiology', [medicine, therapy, { ...cardioCourse, inProgress: true }]).code, 'pending')
-  const dated = [medicine, { ...therapy, date: after }]
-  assert.equal(route('therapy', dated, before).code, 'pending')
-  assert.equal(route('therapy', dated, after).code, 'ready')
+  const dated = [medicine, { ...therapy, date: '2999-01-01' }]
+  assert.equal(route('therapy', dated).code, 'pending')
+  assert.equal(route('therapy', [medicine, {...therapy, date:'2020-06-01'}]).code, 'ready')
   assert.equal(route('therapy', [student, medicine, therapy]).code, 'ready')
 })
 
@@ -138,7 +111,6 @@ test('Для альтернативы с ДПО 36 месяцев недоста
   }
   assert.equal(route('cardiology', [...facts, therapyWork]).code, 'ready')
   assert.equal(route('cardiology', [equivalence, therapyWork]).code, 'retrain')
-  assert.equal(route('cardiology', [...facts, therapyWork], before).code, 'other')
   assert.notEqual(route('cardiology', [medicine, therapyWork, cardioCourse]).code, 'ready')
 })
 
@@ -190,11 +162,10 @@ test('Для двух путей к неврологии используютс�
   assert.equal(route('neurology', other).related, false)
 })
 
-test('У провизора граница даты диплома 01.01.2016 исключена только в новой редакции', () => {
+test('У провизора граница даты диплома 01.01.2016 исключена', () => {
   const diploma = { type: 'degree', name: 'Фармация' }
   const cutoff = { ...diploma, date: '2016-01-01' }
   const later = { ...diploma, date: '2016-01-02' }
-  assert.equal(route('pharmacy', [cutoff], before).code, 'ready')
   const excluded = route('pharmacy', [cutoff])
   assert.equal(excluded.code, 'other')
   assert.equal(excluded.related, false)

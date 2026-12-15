@@ -1,0 +1,327 @@
+{
+  "experiment": "roles-20261214",
+  "dataset_sha256": "6007c1f6fa9eccbb4ca45c4239db930ad32ddf33b863722159bff5b844ada9d2",
+  "split": {
+    "train": 38,
+    "valid": 8,
+    "test": 10
+  },
+  "role_classification": {
+    "templates": {
+      "valid": {
+        "n": 8,
+        "correct": 8,
+        "review": 1
+      },
+      "test": {
+        "n": 10,
+        "correct": 8,
+        "review": 3
+      }
+    },
+    "tfidf_svc": {
+      "valid": {
+        "n": 8,
+        "correct": 5,
+        "review": 0
+      },
+      "test": {
+        "n": 10,
+        "correct": 7,
+        "review": 0
+      }
+    },
+    "qwen3_1.7b": {
+      "valid": {
+        "n": 8,
+        "correct": 0,
+        "review": 0
+      },
+      "test": {
+        "n": 10,
+        "correct": 1,
+        "review": 0
+      }
+    },
+    "qwen3_1.7b_qlora": {
+      "valid": {
+        "n": 8,
+        "correct": 0,
+        "review": 3
+      },
+      "test": {
+        "n": 10,
+        "correct": 2,
+        "review": 5
+      }
+    },
+    "qwen3_4b": {
+      "valid": {
+        "n": 8,
+        "correct": 3,
+        "review": 0
+      },
+      "test": {
+        "n": 10,
+        "correct": 1,
+        "review": 1
+      }
+    }
+  },
+  "archived_accepted_candidates_rechecked": {
+    "Qwen": {
+      "before": 3,
+      "after": 0
+    },
+    "DeepSeek": {
+      "before": 14,
+      "after": 13
+    }
+  },
+  "known_profiles_with_manual_links": {
+    "old_d": {
+      "n": 12,
+      "correct": 8,
+      "false_yes": 0,
+      "false_no": 0,
+      "unclear": 4,
+      "error": 0
+    },
+    "extracted": {
+      "n": 12,
+      "correct": 12,
+      "false_yes": 0,
+      "false_no": 0,
+      "unclear": 0,
+      "error": 0
+    },
+    "separate_controls": {
+      "n": 15,
+      "failed": 0
+    }
+  },
+  "lexical_page_audit": [
+    {
+      "document": "206n-2025",
+      "pages": 61,
+      "text_pages": 61,
+      "pages_with_bounds": 59,
+      "matches": 170,
+      "review": 42,
+      "roles": {
+        "order_period": 2,
+        "periodicity": 115,
+        "review": 20,
+        "experience": 9,
+        "qualification_date": 6,
+        "training_period": 4,
+        "appointment_date": 14
+      }
+    },
+    {
+      "document": "83n-2016",
+      "pages": 14,
+      "text_pages": 14,
+      "pages_with_bounds": 13,
+      "matches": 35,
+      "review": 0,
+      "roles": {
+        "periodicity": 35
+      }
+    },
+    {
+      "document": "707n-2020",
+      "pages": 52,
+      "text_pages": 52,
+      "pages_with_bounds": 50,
+      "matches": 107,
+      "review": 10,
+      "roles": {
+        "periodicity": 97,
+        "review": 10
+      }
+    }
+  ],
+  "predictions": [
+    {
+      "id": "707n-04-1",
+      "split": "test",
+      "expected": "residency",
+      "templates": "residency",
+      "tfidf_svc": "residency",
+      "qwen3_1.7b": "residency",
+      "qwen3_1.7b_qlora": "residency",
+      "qwen3_4b": "retraining"
+    },
+    {
+      "id": "707n-20-1",
+      "split": "test",
+      "expected": "training_period",
+      "templates": "training_period",
+      "tfidf_svc": "retraining",
+      "qwen3_1.7b": "experience",
+      "qwen3_1.7b_qlora": "review",
+      "qwen3_4b": "review"
+    },
+    {
+      "id": "707n-20-2",
+      "split": "test",
+      "expected": "retraining",
+      "templates": "retraining",
+      "tfidf_svc": "retraining",
+      "qwen3_1.7b": "experience",
+      "qwen3_1.7b_qlora": "residency",
+      "qwen3_4b": "training_period"
+    },
+    {
+      "id": "707n-35-1",
+      "split": "test",
+      "expected": "education",
+      "templates": "education",
+      "tfidf_svc": "education",
+      "qwen3_1.7b": "training_period",
+      "qwen3_1.7b_qlora": "training_period",
+      "qwen3_4b": "training_period"
+    },
+    {
+      "id": "707n-42-1",
+      "split": "test",
+      "expected": "review",
+      "templates": "review",
+      "tfidf_svc": "residency",
+      "qwen3_1.7b": "experience",
+      "qwen3_1.7b_qlora": "review",
+      "qwen3_4b": "residency"
+    },
+    {
+      "id": "707n-45-1",
+      "split": "test",
+      "expected": "periodicity",
+      "templates": "review",
+      "tfidf_svc": "periodicity",
+      "qwen3_1.7b": "experience",
+      "qwen3_1.7b_qlora": "experience",
+      "qwen3_4b": "experience"
+    },
+    {
+      "id": "707n-46-1",
+      "split": "test",
+      "expected": "retraining",
+      "templates": "retraining",
+      "tfidf_svc": "residency",
+      "qwen3_1.7b": "qualification_date",
+      "qwen3_1.7b_qlora": "review",
+      "qwen3_4b": "experience"
+    },
+    {
+      "id": "707n-47-1",
+      "split": "test",
+      "expected": "residency",
+      "templates": "residency",
+      "tfidf_svc": "residency",
+      "qwen3_1.7b": "qualification_date",
+      "qwen3_1.7b_qlora": "review",
+      "qwen3_4b": "education"
+    },
+    {
+      "id": "707n-51-1",
+      "split": "test",
+      "expected": "qualification_date",
+      "templates": "review",
+      "tfidf_svc": "qualification_date",
+      "qwen3_1.7b": "experience",
+      "qwen3_1.7b_qlora": "review",
+      "qwen3_4b": "training_period"
+    },
+    {
+      "id": "707n-51-2",
+      "split": "test",
+      "expected": "residency",
+      "templates": "residency",
+      "tfidf_svc": "residency",
+      "qwen3_1.7b": "experience",
+      "qwen3_1.7b_qlora": "experience",
+      "qwen3_4b": "residency"
+    },
+    {
+      "id": "83n-02-1",
+      "split": "valid",
+      "expected": "retraining",
+      "templates": "retraining",
+      "tfidf_svc": "retraining",
+      "qwen3_1.7b": "experience",
+      "qwen3_1.7b_qlora": "review",
+      "qwen3_4b": "experience"
+    },
+    {
+      "id": "83n-03-1",
+      "split": "valid",
+      "expected": "education",
+      "templates": "education",
+      "tfidf_svc": "education",
+      "qwen3_1.7b": "experience",
+      "qwen3_1.7b_qlora": "appointment_date",
+      "qwen3_4b": "education"
+    },
+    {
+      "id": "83n-04-1",
+      "split": "valid",
+      "expected": "education",
+      "templates": "education",
+      "tfidf_svc": "retraining",
+      "qwen3_1.7b": "experience",
+      "qwen3_1.7b_qlora": "review",
+      "qwen3_4b": "training_period"
+    },
+    {
+      "id": "83n-07-1",
+      "split": "valid",
+      "expected": "education",
+      "templates": "education",
+      "tfidf_svc": "education",
+      "qwen3_1.7b": "experience",
+      "qwen3_1.7b_qlora": "review",
+      "qwen3_4b": "training_period"
+    },
+    {
+      "id": "83n-09-1",
+      "split": "valid",
+      "expected": "retraining",
+      "templates": "retraining",
+      "tfidf_svc": "retraining",
+      "qwen3_1.7b": "experience",
+      "qwen3_1.7b_qlora": "experience",
+      "qwen3_4b": "retraining"
+    },
+    {
+      "id": "83n-10-1",
+      "split": "valid",
+      "expected": "review",
+      "templates": "review",
+      "tfidf_svc": "education",
+      "qwen3_1.7b": "experience",
+      "qwen3_1.7b_qlora": "appointment_date",
+      "qwen3_4b": "training_period"
+    },
+    {
+      "id": "83n-12-1",
+      "split": "valid",
+      "expected": "education",
+      "templates": "education",
+      "tfidf_svc": "retraining",
+      "qwen3_1.7b": "experience",
+      "qwen3_1.7b_qlora": "experience",
+      "qwen3_4b": "education"
+    },
+    {
+      "id": "83n-13-1",
+      "split": "valid",
+      "expected": "retraining",
+      "templates": "retraining",
+      "tfidf_svc": "retraining",
+      "qwen3_1.7b": "experience",
+      "qwen3_1.7b_qlora": "appointment_date",
+      "qwen3_4b": "residency"
+    }
+  ]
+}

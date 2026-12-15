@@ -2,10 +2,10 @@ import {useState} from 'react'
 import {ArrowLeft, Bookmark, Check, ChevronDown, ChevronRight, CircleAlert,
   GraduationCap, Info, Pencil, Search, X, ArrowRight, Signpost, CheckCheck,
   ListChecks, Clock3, CircleHelp} from 'lucide-react'
-import {types, shortDate} from './routes'
-import {Badge, DateControl, Mark, NoDates, Select, Source} from './Common'
+import {routesFor, types, shortDate} from './routes'
+import {Badge, GoalSelect, Mark, Source} from './Common'
 import {Network} from './Network'
-import {branches, entered, factText, nextStep, pathSummary, variant} from './journey'
+import {branches, factText, nextStep, pathSummary, variant} from './journey'
 
 function Save({rule, saved, toggle}) {
   const active = saved.includes(rule.id)
@@ -71,12 +71,21 @@ function Branch({group, expanded, collapse, ...props}) {
   </div>
 }
 
-function Overview({routes, facts, query, search, edit, open, saved, toggle}) {
+function Overview({routes, facts, basis, chooseBasis, query, search, edit, open, saved, toggle}) {
   const [hidden, hide]=useState([])
   const groups=branches(routes,query)
+  const qualifications = facts.filter(f => !f.inProgress && !['experience','retraining'].includes(f.type))
+  const filters = [...new Map(qualifications.map(f=>[f.type+':'+f.name, f])).values()]
   const excluded=routes.filter(r=>r.paths.some(p=>p.steps.some(s=>s.state==='ineligible')) && !r.related)
   const count=groups.reduce((sum,g)=>sum+g.rules.length,0)
   return <>
+    {filters.length > 1 && <div className="basis" role="group" aria-label="С какого образования начать">
+      {[null, ...filters].map(f => <button key={f ? f.type+f.name : 'all'} aria-pressed={basis===f}
+        onClick={()=>{chooseBasis(f); hide([]); search('')}}>
+        {basis===f && <Check size={16}/>}
+        {f ? types[f.type]+' · '+f.name : 'Все направления'}
+      </button>)}
+    </div>}
     <div className="row map-tools">
       <h2>Направления <span className="count" aria-live="polite">{count}</span></h2>
       <div className="searchbox"><Search size={17}/>
@@ -93,12 +102,12 @@ function Overview({routes, facts, query, search, edit, open, saved, toggle}) {
           {...{open,saved,toggle}}/>)}
       </div>
     </Network> :
-    <div className="blank panel"><Signpost/><h3>{query?'Ничего не найдено':'Для анкеты нет подходящих направлений'}</h3>
-      <p>{query?'Попробуйте другое название специальности или должности.':'В демо проверяется только часть специальностей. Можно изменить анкету или посмотреть требования по цели.'}</p>
-      <button className="text-button" onClick={query?()=>search(''):edit}>{query?'Сбросить поиск':'Изменить анкету'}</button>
+    <div className="blank panel"><Signpost/><h3>{query?'Ничего не найдено':basis?'По этому образованию нет подходящих направлений':'Для анкеты нет подходящих направлений'}</h3>
+      <p>{query?'Попробуйте другое название специальности или должности.':'В демонстрационной базе есть только часть специальностей.'}</p>
+      <button className="text-button" onClick={query?()=>search(''):basis?()=>chooseBasis(null):edit}>{query?'Сбросить поиск':basis?'Показать все направления':'Изменить анкету'}</button>
     </div>}
-    {!query && excluded.map(rule=><button key={rule.id} className="callout exclusion" onClick={()=>open(rule.id)}>
-      <Info size={18}/>{rule.name} · {rule.job}. Дата диплома не подходит под условие выбранной редакции. Посмотреть требования<ArrowRight size={16}/>
+    {!query && !basis && excluded.map(rule=><button key={rule.id} className="callout exclusion" onClick={()=>open(rule.id)}>
+      <Info size={18}/>{rule.name} · {rule.job}. Дата выдачи диплома не соответствует требованиям. Посмотреть условия<ArrowRight size={16}/>
     </button>)}
   </>
 }
@@ -142,11 +151,11 @@ function GoalGraph({rule, facts, edit, saved, toggle}) {
   </>
 }
 
-export function Saved({routes,saved,toggle,open,home,date,setDate}) {
+export function Saved({routes,saved,toggle,open,home}) {
   const list=routes.filter(r=>saved.includes(r.id))
   return <section className="favorites">
-    <div className="row map-tools"><h1>Сохранённые</h1><DateControl {...{date,setDate}}/></div>
-    {!routes.length?<NoDates reset={setDate}/> : list.length ?
+    <h1 className="map-tools">Сохранённые</h1>
+    {list.length ?
       <div className="saved-grid">{list.map(rule=><RuleButton key={rule.id} {...{rule,open,saved,toggle}}/>)}</div> :
       <div className="blank panel"><Bookmark/><h3>Здесь появятся сохранённые направления</h3>
         <p>На карте нажмите на закладку рядом с интересующей специальностью.</p>
@@ -155,36 +164,35 @@ export function Saved({routes,saved,toggle,open,home,date,setDate}) {
   </section>
 }
 
-const backLabel = {map:'К направлениям','saved-map':'К сохранённым','compare-map':'К сравнению'}
-export function Results({routes, model, date, setDate, saved, toggle, screen, navigate, edit, query, search}) {
+const backLabel = {map:'К направлениям','saved-map':'К сохранённым'}
+export function Results({facts, saved, toggle, screen, navigate, edit}) {
+  const [query, search]=useState('')
+  const [basis, chooseBasis]=useState(null)
+  const routes=routesFor(facts, basis)
   const {id,origin}=screen
-  const facts=entered(model.facts)
   const rule=routes.find(r=>r.id===id)
   const back=id && (origin!=='map' || facts.length>0) && backLabel[origin]
-  const previous = origin==='map'?'map':origin==='saved-map'?'saved':'compare'
+  const previous = origin==='map'?'map':'saved'
   return <section className="map-page">
     <div className="row map-header">
       <div className="map-back"><button className="text-button" onClick={back?()=>navigate(previous):edit}>
         <ArrowLeft size={17}/>{back || 'К анкете'}</button>
         {!back && <small aria-current="step">Шаг 2 из 2</small>}
       </div>
-      <DateControl {...{date,setDate}} label="Требования на"/>
     </div>
     <div className="row map-heading">
       <div>
         <h1>{id?'Пути к цели':'Карта маршрутов'}</h1>
-        <p>{!id?'Выберите направление на карте, чтобы увидеть варианты подготовки.':
+        <p>{!id ? (basis ? 'Показываем пути от выбранного образования. Учитываем все выполненные условия.' :
+          'Выберите направление, чтобы увидеть все пути к нему и оставшиеся этапы.') :
           rule?.paths.length>1?'Выберите вариант подготовки, чтобы посмотреть его этапы.':'Ниже показаны этапы подготовки к выбранной должности.'}</p>
       </div>
-      {id && routes.length>0 && <div className="field switch-goal">
-        <Select label="Выбрать другую цель" value={id} onChange={next=>navigate(origin+'/'+next)}>
-          {[...routes].sort((a,b)=>a.name.localeCompare(b.name,'ru')).map(r=>
-            <option key={r.id} value={r.id}>{r.name} · {r.job}</option>)}
-        </Select>
+      {id && <div className="field switch-goal">
+        <GoalSelect label="Выбрать другую цель" value={id} onChange={next=>navigate(origin+'/'+next)}/>
       </div>}
     </div>
-    {!routes.length?<NoDates reset={setDate}/> : rule ?
-      <GoalGraph key={rule.id+date} {...{rule,facts,edit,saved,toggle}}/> :
-      <Overview key={date} {...{routes,facts,query,search,edit,saved,toggle}} open={id=>navigate('map/'+id)}/>}
+    {rule ?
+      <GoalGraph key={rule.id} {...{rule,facts,edit,saved,toggle}}/> :
+      <Overview {...{routes,facts,basis,chooseBasis,query,search,edit,saved,toggle}} open={id=>navigate('map/'+id)}/>}
   </section>
 }

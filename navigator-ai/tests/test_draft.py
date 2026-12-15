@@ -84,7 +84,8 @@ class DraftTests(unittest.TestCase):
                 self.client.extract.return_value = (reply, {})
                 out = extract_draft(self.path, self.client)
                 self.assertEqual(out["candidates"], [])
-                self.assertEqual([x["code"] for x in out["issues"]], ["verification_failed"])
+                self.assertEqual([x["code"] for x in out["issues"]], ["verification_failed", "needs_context"])
+                self.assertEqual(out["issues"][1]["quote"], "более трёх лет")
                 self.assertEqual(out["status"], "unresolved")
 
     def test_evidence_from_another_page_is_rejected(self):
@@ -211,13 +212,14 @@ class DraftTests(unittest.TestCase):
         self.assertEqual(out["audit"]["usage"], {"attempts": 3})
         self.assertEqual(out["changes"], [])
 
-    def test_example_transcribed_from_reference(self):
-        examples = Path(__file__).resolve().parents[1] / "examples"
-        sample = json.loads((examples / "fragments.json").read_text())
-        aviation = json.loads((examples / "aviation.json").read_text())
-        self.assertEqual(sample["source"]["number"], aviation["source"]["number"])
-        self.assertEqual(sample["blocks"][0]["text"], aviation["text"])
-        self.assertEqual(sample["blocks"][0]["page"], aviation["source"]["page"])
+    def test_example_can_be_loaded_by_draft(self):
+        from nav_ai.documents import load_fragments
+
+        sample = Path(__file__).resolve().parents[1] / "examples" / "fragments.json"
+        source, blocks, _ = load_fragments(sample)
+        self.assertEqual(source["number"], "436н")
+        self.assertEqual(blocks[0]["page"], 3)
+        self.assertIn("Авиационная и космическая медицина", blocks[0]["text"])
 
 
 if __name__ == "__main__":

@@ -84,7 +84,7 @@
       "required": ["model", "extractor", "usage"],
       "properties": {
         "model": {"type": "string", "minLength": 1, "pattern": "\\S"},
-        "extractor": {"enum": ["generic-fragments.v1", "generic-fragments.v2"]},
+        "extractor": {"enum": ["generic-fragments.v1", "generic-fragments.v2", "generic-fragments.v3"]},
         "usage": {
           "type": "object",
           "properties": {

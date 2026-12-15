@@ -1,0 +1,5941 @@
+{
+  "metadata": {
+    "format": "qwen3-1.7b-links-3",
+    "labels": {
+      "role": [
+        "experience",
+        "training_period",
+        "retraining",
+        "periodicity",
+        "appointment_date",
+        "qualification_date",
+        "order_period",
+        "education",
+        "residency",
+        "review"
+      ],
+      "link": [
+        "all",
+        "any",
+        "exception",
+        "replaces",
+        "review"
+      ]
+    },
+    "initial_sha256": "ec97a603f25f7b0b7cd3ce909f1440f45a11f0f55fa33c3b412e7a455f326e4b",
+    "base_sha256": "0e86d9677e519323849eac1bc272caae88567a481ff188c431f70be543d9995f",
+    "sha256": "38dc651cddb25895174f1b83a2414a443a3b73e9fc08c5177bb341d79a958fb4",
+    "protocol_sha256": "59c5f5f52e6308f3049b2edcd5e5d2b76dfd5385cd8af7dd6aa35a8e9020443b",
+    "dataset_sha256": {
+      "train": "fdffe58a596dc0c2f57cb29da99362756904a6d41d25e780967c99a072af19c2",
+      "valid": "e2c4610e5936c62402b6825d65072627f31980572ba9f3128be0ce083384d8dd"
+    },
+    "options": {
+      "head": {
+        "batch": 32,
+        "epochs": 4,
+        "head_lr": 9e-05
+      },
+      "lora": {
+        "batch": 8,
+        "epochs": 3,
+        "head_lr": 5.5e-05,
+        "lora_lr": 1.2e-05
+      }
+    },
+    "seed": 315,
+    "balance": [
+      0.9785310734463277,
+      0.9262032085561497,
+      1.9794285714285715,
+      1.8136125654450261,
+      0.5429467084639499
+    ],
+    "training": 3464,
+    "validation": 80,
+    "selected": [
+      "lora",
+      3
+    ],
+    "peak_mlx_mib": 1283.8,
+    "history": [
+      {
+        "mode": "parent",
+        "epoch": 0,
+        "valid": {
+          "correct": 47,
+          "all_to_any": 0,
+          "unsafe_any": 0,
+          "specific_correct": 29,
+          "specific_wrong": 5,
+          "conflicts": 6,
+          "late_n": 20,
+          "late_correct": 7,
+          "reversed_direction": 2,
+          "early_n": 12,
+          "early_correct": 0,
+          "n": 80,
+          "by_class": {
+            "all": [
+              11,
+              16
+            ],
+            "any": [
+              14,
+              16
+            ],
+            "exception": [
+              2,
+              16
+            ],
+            "replaces": [
+              5,
+              16
+            ],
+            "review": [
+              15,
+              16
+            ]
+          },
+          "macro_recall": 0.5875,
+          "clauses": 50,
+          "complete": 20,
+          "abstain": 46,
+          "full_families": 20,
+          "families": 50,
+          "score": 0.53125
+        },
+        "eligible": true
+      },
+      {
+        "mode": "head",
+        "epoch": 1,
+        "train_loss": 0.561022,
+        "valid": {
+          "correct": 59,
+          "all_to_any": 0,
+          "unsafe_any": 0,
+          "specific_correct": 41,
+          "specific_wrong": 4,
+          "conflicts": 6,
+          "late_n": 20,
+          "late_correct": 11,
+          "reversed_direction": 1,
+          "early_n": 12,
+          "early_correct": 6,
+          "n": 80,
+          "by_class": {
+            "all": [
+              13,
+              16
+            ],
+            "any": [
+              15,
+              16
+            ],
+            "exception": [
+              11,
+              16
+            ],
+            "replaces": [
+              6,
+              16
+            ],
+            "review": [
+              14,
+              16
+            ]
+          },
+          "macro_recall": 0.7375,
+          "clauses": 50,
+          "complete": 31,
+          "abstain": 35,
+          "full_families": 31,
+          "families": 50,
+          "score": 0.70225
+        },
+        "steps": 109,
+        "parameters": 40965,
+        "changed_lora_tensors": 0,
+        "tensors_with_gradient": 2,
+        "eligible": true,
+        "sha256": "8ea50b5d7d23fd890a2e61e68cc2d3f9a978ffa1a6ab494fbf987a15f063b411",
+        "seconds": 276.5
+      },
+      {
+        "mode": "head",
+        "epoch": 2,
+        "train_loss": 0.156426,
+        "valid": {
+          "correct": 61,
+          "all_to_any": 0,
+          "unsafe_any": 0,
+          "specific_correct": 42,
+          "specific_wrong": 3,
+          "conflicts": 5,
+          "late_n": 20,
+          "late_correct": 11,
+          "reversed_direction": 1,
+          "early_n": 12,
+          "early_correct": 7,
+          "n": 80,
+          "by_class": {
+            "all": [
+              13,
+              16
+            ],
+            "any": [
+              15,
+              16
+            ],
+            "exception": [
+              11,
+              16
+            ],
+            "replaces": [
+              7,
+              16
+            ],
+            "review": [
+              15,
+              16
+            ]
+          },
+          "macro_recall": 0.7625,
+          "clauses": 50,
+          "complete": 33,
+          "abstain": 35,
+          "full_families": 33,
+          "families": 50,
+          "score": 0.73175
+        },
+        "steps": 109,
+        "parameters": 40965,
+        "changed_lora_tensors": 0,
+        "tensors_with_gradient": 2,
+        "eligible": true,
+        "sha256": "3f1a7620c3a8db3fceae5087a4e281ae856faa3a0661cf19cb38bd8446c87829",
+        "seconds": 280.4
+      },
+      {
+        "mode": "head",
+        "epoch": 3,
+        "train_loss": 0.107961,
+        "valid": {
+          "correct": 58,
+          "all_to_any": 0,
+          "unsafe_any": 0,
+          "specific_correct": 40,
+          "specific_wrong": 2,
+          "conflicts": 4,
+          "late_n": 20,
+          "late_correct": 10,
+          "reversed_direction": 1,
+          "early_n": 12,
+          "early_correct": 6,
+          "n": 80,
+          "by_class": {
+            "all": [
+              13,
+              16
+            ],
+            "any": [
+              14,
+              16
+            ],
+            "exception": [
+              9,
+              16
+            ],
+            "replaces": [
+              7,
+              16
+            ],
+            "review": [
+              15,
+              16
+            ]
+          },
+          "macro_recall": 0.725,
+          "clauses": 50,
+          "complete": 31,
+          "abstain": 38,
+          "full_families": 31,
+          "families": 50,
+          "score": 0.6935
+        },
+        "steps": 109,
+        "parameters": 40965,
+        "changed_lora_tensors": 0,
+        "tensors_with_gradient": 2,
+        "eligible": true,
+        "sha256": "715295138db12f5b92e4f1454d4a87dbc7fd0e6749573ff9178945ce3b93de92",
+        "seconds": 284.3
+      },
+      {
+        "mode": "head",
+        "epoch": 4,
+        "train_loss": 0.08869,
+        "valid": {
+          "correct": 60,
+          "all_to_any": 0,
+          "unsafe_any": 0,
+          "specific_correct": 41,
+          "specific_wrong": 4,
+          "conflicts": 4,
+          "late_n": 20,
+          "late_correct": 11,
+          "reversed_direction": 1,
+          "early_n": 12,
+          "early_correct": 7,
+          "n": 80,
+          "by_class": {
+            "all": [
+              13,
+              16
+            ],
+            "any": [
+              14,
+              16
+            ],
+            "exception": [
+              11,
+              16
+            ],
+            "replaces": [
+              7,
+              16
+            ],
+            "review": [
+              15,
+              16
+            ]
+          },
+          "macro_recall": 0.75,
+          "clauses": 50,
+          "complete": 33,
+          "abstain": 35,
+          "full_families": 33,
+          "families": 50,
+          "score": 0.723
+        },
+        "steps": 109,
+        "parameters": 40965,
+        "changed_lora_tensors": 0,
+        "tensors_with_gradient": 2,
+        "eligible": true,
+        "sha256": "b0b25a6ff17afbc316d942905a400db9bfd0724c3c30a817abf736ca04316af0",
+        "seconds": 288.2
+      },
+      {
+        "mode": "lora",
+        "epoch": 1,
+        "train_loss": 0.499639,
+        "valid": {
+          "correct": 64,
+          "all_to_any": 0,
+          "unsafe_any": 0,
+          "specific_correct": 47,
+          "specific_wrong": 7,
+          "conflicts": 8,
+          "late_n": 20,
+          "late_correct": 15,
+          "reversed_direction": 0,
+          "early_n": 12,
+          "early_correct": 8,
+          "n": 80,
+          "by_class": {
+            "all": [
+              15,
+              16
+            ],
+            "any": [
+              15,
+              16
+            ],
+            "exception": [
+              13,
+              16
+            ],
+            "replaces": [
+              10,
+              16
+            ],
+            "review": [
+              11,
+              16
+            ]
+          },
+          "macro_recall": 0.8,
+          "clauses": 50,
+          "complete": 35,
+          "abstain": 26,
+          "full_families": 35,
+          "families": 50,
+          "score": 0.77
+        },
+        "steps": 433,
+        "parameters": 270341,
+        "changed_lora_tensors": 16,
+        "tensors_with_gradient": 18,
+        "eligible": false,
+        "sha256": "224d237f0820d8c56986b0426979a8d2e9efb6bed90d55a11b15ff764ab53ef1",
+        "seconds": 464.5
+      },
+      {
+        "mode": "lora",
+        "epoch": 2,
+        "train_loss": 0.067689,
+        "valid": {
+          "correct": 63,
+          "all_to_any": 0,
+          "unsafe_any": 0,
+          "specific_correct": 48,
+          "specific_wrong": 5,
+          "conflicts": 2,
+          "late_n": 20,
+          "late_correct": 12,
+          "reversed_direction": 0,
+          "early_n": 12,
+          "early_correct": 8,
+          "n": 80,
+          "by_class": {
+            "all": [
+              14,
+              16
+            ],
+            "any": [
+              15,
+              16
+            ],
+            "exception": [
+              12,
+              16
+            ],
+            "replaces": [
+              8,
+              16
+            ],
+            "review": [
+              14,
+              16
+            ]
+          },
+          "macro_recall": 0.7875,
+          "clauses": 50,
+          "complete": 34,
+          "abstain": 27,
+          "full_families": 34,
+          "families": 50,
+          "score": 0.75525
+        },
+        "steps": 433,
+        "parameters": 270341,
+        "changed_lora_tensors": 16,
+        "tensors_with_gradient": 18,
+        "eligible": true,
+        "sha256": "58647d55372df562bfeea8878c1aa6796e86fe0c6116e8f81c8d67b5df473b3b",
+        "seconds": 646.7
+      },
+      {
+        "mode": "lora",
+        "epoch": 3,
+        "train_loss": 0.012355,
+        "valid": {
+          "correct": 65,
+          "all_to_any": 0,
+          "unsafe_any": 0,
+          "specific_correct": 50,
+          "specific_wrong": 5,
+          "conflicts": 2,
+          "late_n": 20,
+          "late_correct": 14,
+          "reversed_direction": 0,
+          "early_n": 12,
+          "early_correct": 9,
+          "n": 80,
+          "by_class": {
+            "all": [
+              13,
+              16
+            ],
+            "any": [
+              15,
+              16
+            ],
+            "exception": [
+              12,
+              16
+            ],
+            "replaces": [
+              11,
+              16
+            ],
+            "review": [
+              14,
+              16
+            ]
+          },
+          "macro_recall": 0.8125,
+          "clauses": 50,
+          "complete": 37,
+          "abstain": 25,
+          "full_families": 37,
+          "families": 50,
+          "score": 0.79075
+        },
+        "steps": 433,
+        "parameters": 270341,
+        "changed_lora_tensors": 16,
+        "tensors_with_gradient": 18,
+        "eligible": true,
+        "sha256": "38dc651cddb25895174f1b83a2414a443a3b73e9fc08c5177bb341d79a958fb4",
+        "seconds": 832.3
+      }
+    ]
+  },
+  "control_sha256": "d02d49d1c17160871ded6004d88685e4b2b931b348974edd1adaadc2b1608406",
+  "archive_sha256": "14fadc9e0eef79b327777f960da6640841df6d3eef4a11452f307d911892f14a",
+  "metrics": {
+    "valid": {
+      "parent": {
+        "correct": 47,
+        "all_to_any": 0,
+        "unsafe_any": 0,
+        "specific_correct": 29,
+        "specific_wrong": 5,
+        "conflicts": 6,
+        "late_n": 20,
+        "late_correct": 7,
+        "reversed_direction": 2,
+        "early_n": 12,
+        "early_correct": 0,
+        "n": 80,
+        "by_class": {
+          "all": [
+            11,
+            16
+          ],
+          "any": [
+            14,
+            16
+          ],
+          "exception": [
+            2,
+            16
+          ],
+          "replaces": [
+            5,
+            16
+          ],
+          "review": [
+            15,
+            16
+          ]
+        },
+        "macro_recall": 0.5875,
+        "clauses": 50,
+        "complete": 20,
+        "abstain": 46,
+        "full_families": 20,
+        "families": 50,
+        "score": 0.53125
+      },
+      "selected": {
+        "correct": 66,
+        "all_to_any": 0,
+        "unsafe_any": 0,
+        "specific_correct": 51,
+        "specific_wrong": 4,
+        "conflicts": 3,
+        "late_n": 20,
+        "late_correct": 14,
+        "reversed_direction": 0,
+        "early_n": 12,
+        "early_correct": 9,
+        "n": 80,
+        "by_class": {
+          "all": [
+            14,
+            16
+          ],
+          "any": [
+            15,
+            16
+          ],
+          "exception": [
+            12,
+            16
+          ],
+          "replaces": [
+            11,
+            16
+          ],
+          "review": [
+            14,
+            16
+          ]
+        },
+        "macro_recall": 0.825,
+        "clauses": 50,
+        "complete": 37,
+        "abstain": 25,
+        "full_families": 37,
+        "families": 50,
+        "score": 0.7995
+      }
+    },
+    "control": {
+      "parent": {
+        "correct": 54,
+        "all_to_any": 8,
+        "unsafe_any": 6,
+        "specific_correct": 28,
+        "specific_wrong": 7,
+        "conflicts": 8,
+        "early_n": 16,
+        "early_correct": 0,
+        "reversed_direction": 7,
+        "late_n": 30,
+        "late_correct": 9,
+        "n": 115,
+        "by_class": {
+          "all": [
+            9,
+            23
+          ],
+          "any": [
+            14,
+            23
+          ],
+          "exception": [
+            3,
+            23
+          ],
+          "replaces": [
+            6,
+            23
+          ],
+          "review": [
+            22,
+            23
+          ]
+        },
+        "macro_recall": 0.469565,
+        "clauses": 55,
+        "complete": 16,
+        "abstain": 80,
+        "full_families": 16,
+        "families": 55,
+        "score": 0.4159684
+      },
+      "selected": {
+        "correct": 83,
+        "all_to_any": 4,
+        "unsafe_any": 3,
+        "specific_correct": 53,
+        "specific_wrong": 5,
+        "conflicts": 8,
+        "early_n": 16,
+        "early_correct": 8,
+        "reversed_direction": 2,
+        "late_n": 30,
+        "late_correct": 23,
+        "n": 115,
+        "by_class": {
+          "all": [
+            12,
+            23
+          ],
+          "any": [
+            17,
+            23
+          ],
+          "exception": [
+            15,
+            23
+          ],
+          "replaces": [
+            16,
+            23
+          ],
+          "review": [
+            23,
+            23
+          ]
+        },
+        "macro_recall": 0.721739,
+        "clauses": 55,
+        "complete": 29,
+        "abstain": 57,
+        "full_families": 29,
+        "families": 55,
+        "score": 0.6633992
+      }
+    },
+    "prior": {
+      "parent": {
+        "correct": 57,
+        "all_to_any": 3,
+        "unsafe_any": 0,
+        "specific_correct": 37,
+        "specific_wrong": 5,
+        "conflicts": 10,
+        "late_n": 29,
+        "late_correct": 17,
+        "reversed_direction": 6,
+        "early_n": 9,
+        "early_correct": 0,
+        "n": 95,
+        "by_class": {
+          "all": [
+            13,
+            19
+          ],
+          "any": [
+            12,
+            19
+          ],
+          "exception": [
+            10,
+            19
+          ],
+          "replaces": [
+            7,
+            19
+          ],
+          "review": [
+            15,
+            19
+          ]
+        },
+        "macro_recall": 0.6,
+        "clauses": 75,
+        "complete": 39,
+        "abstain": 53,
+        "full_families": 39,
+        "families": 75,
+        "score": 0.576
+      },
+      "selected": {
+        "correct": 74,
+        "all_to_any": 0,
+        "unsafe_any": 0,
+        "specific_correct": 52,
+        "specific_wrong": 2,
+        "conflicts": 7,
+        "late_n": 29,
+        "late_correct": 24,
+        "reversed_direction": 1,
+        "early_n": 9,
+        "early_correct": 7,
+        "n": 95,
+        "by_class": {
+          "all": [
+            15,
+            19
+          ],
+          "any": [
+            12,
+            19
+          ],
+          "exception": [
+            12,
+            19
+          ],
+          "replaces": [
+            19,
+            19
+          ],
+          "review": [
+            16,
+            19
+          ]
+        },
+        "macro_recall": 0.778947,
+        "clauses": 75,
+        "complete": 54,
+        "abstain": 41,
+        "full_families": 54,
+        "families": 75,
+        "score": 0.7612632
+      }
+    },
+    "real": {
+      "parent": {
+        "correct": 10,
+        "all_to_any": 0,
+        "unsafe_any": 0,
+        "specific_correct": 10,
+        "specific_wrong": 1,
+        "conflicts": 0,
+        "late_n": 1,
+        "late_correct": 0,
+        "reversed_direction": 0,
+        "n": 13,
+        "by_class": {
+          "all": [
+            4,
+            6
+          ],
+          "any": [
+            6,
+            6
+          ],
+          "exception": [
+            0,
+            1
+          ]
+        },
+        "macro_recall": 0.555556,
+        "clauses": 13,
+        "complete": 10,
+        "abstain": 2,
+        "full_families": 10,
+        "families": 13,
+        "score": 0.6196581
+      },
+      "selected": {
+        "correct": 10,
+        "all_to_any": 2,
+        "unsafe_any": 2,
+        "specific_correct": 10,
+        "specific_wrong": 3,
+        "conflicts": 0,
+        "late_n": 1,
+        "late_correct": 0,
+        "reversed_direction": 0,
+        "n": 13,
+        "by_class": {
+          "all": [
+            4,
+            6
+          ],
+          "any": [
+            6,
+            6
+          ],
+          "exception": [
+            0,
+            1
+          ]
+        },
+        "macro_recall": 0.555556,
+        "clauses": 13,
+        "complete": 10,
+        "abstain": 0,
+        "full_families": 10,
+        "families": 13,
+        "score": 0.6196581
+      }
+    },
+    "archive": {
+      "parent": {
+        "correct": 7,
+        "all_to_any": 0,
+        "unsafe_any": 0,
+        "specific_correct": 5,
+        "specific_wrong": 0,
+        "conflicts": 1,
+        "late_n": 4,
+        "late_correct": 3,
+        "reversed_direction": 0,
+        "n": 9,
+        "by_class": {
+          "replaces": [
+            3,
+            4
+          ],
+          "review": [
+            1,
+            1
+          ],
+          "any": [
+            1,
+            1
+          ],
+          "all": [
+            2,
+            3
+          ]
+        },
+        "macro_recall": 0.854167,
+        "clauses": 5,
+        "complete": 3,
+        "abstain": 4,
+        "full_families": 3,
+        "families": 5,
+        "score": 0.7779167
+      },
+      "selected": {
+        "correct": 9,
+        "all_to_any": 0,
+        "unsafe_any": 0,
+        "specific_correct": 5,
+        "specific_wrong": 0,
+        "conflicts": 3,
+        "late_n": 4,
+        "late_correct": 4,
+        "reversed_direction": 0,
+        "n": 9,
+        "by_class": {
+          "replaces": [
+            4,
+            4
+          ],
+          "review": [
+            1,
+            1
+          ],
+          "any": [
+            1,
+            1
+          ],
+          "all": [
+            3,
+            3
+          ]
+        },
+        "macro_recall": 1.0,
+        "clauses": 5,
+        "complete": 5,
+        "abstain": 4,
+        "full_families": 5,
+        "families": 5,
+        "score": 1.0
+      }
+    }
+  },
+  "predictions": {
+    "valid": {
+      "parent": [
+        {
+          "id": "valid-0001-03",
+          "clause_id": "valid-0001",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "valid-0002-03",
+          "clause_id": "valid-0002",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "any",
+          "suggestion": "review"
+        },
+        {
+          "id": "valid-0003-03",
+          "clause_id": "valid-0003",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "valid-0004-03",
+          "clause_id": "valid-0004",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "valid-0005-03",
+          "clause_id": "valid-0005",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "valid-0006-03",
+          "clause_id": "valid-0006",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "valid-0007-02",
+          "clause_id": "valid-0007",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "valid-0008-02",
+          "clause_id": "valid-0008",
+          "expected": "any",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "valid-0009-03",
+          "clause_id": "valid-0009",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "valid-0010-03",
+          "clause_id": "valid-0010",
+          "expected": "exception",
+          "actual": "all",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "valid-0011-02",
+          "clause_id": "valid-0011",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "valid-0012-02",
+          "clause_id": "valid-0012",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "valid-0013-02",
+          "clause_id": "valid-0013",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "valid-0014-02",
+          "clause_id": "valid-0014",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "valid-0015-02",
+          "clause_id": "valid-0015",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "valid-0016-02",
+          "clause_id": "valid-0016",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "valid-0017-02",
+          "clause_id": "valid-0017",
+          "expected": "review",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "valid-0018-03",
+          "clause_id": "valid-0018",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "valid-0019-03",
+          "clause_id": "valid-0019",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "valid-0020-02",
+          "clause_id": "valid-0020",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0001-01",
+          "clause_id": "v3dev-0001",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3dev-0001-02",
+          "clause_id": "v3dev-0001",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0002-01",
+          "clause_id": "v3dev-0002",
+          "expected": "exception",
+          "actual": "all",
+          "reverse": "exception",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0002-02",
+          "clause_id": "v3dev-0002",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0003-01",
+          "clause_id": "v3dev-0003",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3dev-0003-02",
+          "clause_id": "v3dev-0003",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0004-01",
+          "clause_id": "v3dev-0004",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0004-02",
+          "clause_id": "v3dev-0004",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3dev-0005-01",
+          "clause_id": "v3dev-0005",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3dev-0005-02",
+          "clause_id": "v3dev-0005",
+          "expected": "exception",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3dev-0006-01",
+          "clause_id": "v3dev-0006",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0006-02",
+          "clause_id": "v3dev-0006",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3dev-0007-01",
+          "clause_id": "v3dev-0007",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3dev-0007-02",
+          "clause_id": "v3dev-0007",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0008-01",
+          "clause_id": "v3dev-0008",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "exception",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0008-02",
+          "clause_id": "v3dev-0008",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3dev-0009-01",
+          "clause_id": "v3dev-0009",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0009-02",
+          "clause_id": "v3dev-0009",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0010-01",
+          "clause_id": "v3dev-0010",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0010-02",
+          "clause_id": "v3dev-0010",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "exception",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0011-01",
+          "clause_id": "v3dev-0011",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3dev-0011-02",
+          "clause_id": "v3dev-0011",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0012-01",
+          "clause_id": "v3dev-0012",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0012-02",
+          "clause_id": "v3dev-0012",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0013-01",
+          "clause_id": "v3dev-0013",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3dev-0013-02",
+          "clause_id": "v3dev-0013",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0014-01",
+          "clause_id": "v3dev-0014",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3dev-0014-02",
+          "clause_id": "v3dev-0014",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0015-01",
+          "clause_id": "v3dev-0015",
+          "expected": "all",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3dev-0015-02",
+          "clause_id": "v3dev-0015",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0016-01",
+          "clause_id": "v3dev-0016",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0016-02",
+          "clause_id": "v3dev-0016",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0017-01",
+          "clause_id": "v3dev-0017",
+          "expected": "any",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3dev-0017-02",
+          "clause_id": "v3dev-0017",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3dev-0018-01",
+          "clause_id": "v3dev-0018",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0018-02",
+          "clause_id": "v3dev-0018",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3dev-0019-01",
+          "clause_id": "v3dev-0019",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0019-02",
+          "clause_id": "v3dev-0019",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0020-01",
+          "clause_id": "v3dev-0020",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3dev-0020-02",
+          "clause_id": "v3dev-0020",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0021-01",
+          "clause_id": "v3dev-0021",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0021-02",
+          "clause_id": "v3dev-0021",
+          "expected": "replaces",
+          "actual": "all",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0022-01",
+          "clause_id": "v3dev-0022",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0022-02",
+          "clause_id": "v3dev-0022",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0023-01",
+          "clause_id": "v3dev-0023",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0023-02",
+          "clause_id": "v3dev-0023",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0024-01",
+          "clause_id": "v3dev-0024",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0024-02",
+          "clause_id": "v3dev-0024",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0025-01",
+          "clause_id": "v3dev-0025",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0025-02",
+          "clause_id": "v3dev-0025",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3dev-0026-01",
+          "clause_id": "v3dev-0026",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3dev-0026-02",
+          "clause_id": "v3dev-0026",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3dev-0027-01",
+          "clause_id": "v3dev-0027",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0027-02",
+          "clause_id": "v3dev-0027",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3dev-0028-01",
+          "clause_id": "v3dev-0028",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3dev-0028-02",
+          "clause_id": "v3dev-0028",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "exception",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0029-01",
+          "clause_id": "v3dev-0029",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3dev-0029-02",
+          "clause_id": "v3dev-0029",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0030-01",
+          "clause_id": "v3dev-0030",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0030-02",
+          "clause_id": "v3dev-0030",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        }
+      ],
+      "selected": [
+        {
+          "id": "valid-0001-03",
+          "clause_id": "valid-0001",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "valid-0002-03",
+          "clause_id": "valid-0002",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "valid-0003-03",
+          "clause_id": "valid-0003",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "valid-0004-03",
+          "clause_id": "valid-0004",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "valid-0005-03",
+          "clause_id": "valid-0005",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "valid-0006-03",
+          "clause_id": "valid-0006",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "valid-0007-02",
+          "clause_id": "valid-0007",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "valid-0008-02",
+          "clause_id": "valid-0008",
+          "expected": "any",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "valid-0009-03",
+          "clause_id": "valid-0009",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "valid-0010-03",
+          "clause_id": "valid-0010",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "valid-0011-02",
+          "clause_id": "valid-0011",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "valid-0012-02",
+          "clause_id": "valid-0012",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "valid-0013-02",
+          "clause_id": "valid-0013",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "valid-0014-02",
+          "clause_id": "valid-0014",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "valid-0015-02",
+          "clause_id": "valid-0015",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "valid-0016-02",
+          "clause_id": "valid-0016",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "valid-0017-02",
+          "clause_id": "valid-0017",
+          "expected": "review",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "valid-0018-03",
+          "clause_id": "valid-0018",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "valid-0019-03",
+          "clause_id": "valid-0019",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "valid-0020-02",
+          "clause_id": "valid-0020",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0001-01",
+          "clause_id": "v3dev-0001",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3dev-0001-02",
+          "clause_id": "v3dev-0001",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3dev-0002-01",
+          "clause_id": "v3dev-0002",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3dev-0002-02",
+          "clause_id": "v3dev-0002",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0003-01",
+          "clause_id": "v3dev-0003",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3dev-0003-02",
+          "clause_id": "v3dev-0003",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3dev-0004-01",
+          "clause_id": "v3dev-0004",
+          "expected": "exception",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3dev-0004-02",
+          "clause_id": "v3dev-0004",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3dev-0005-01",
+          "clause_id": "v3dev-0005",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3dev-0005-02",
+          "clause_id": "v3dev-0005",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0006-01",
+          "clause_id": "v3dev-0006",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3dev-0006-02",
+          "clause_id": "v3dev-0006",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3dev-0007-01",
+          "clause_id": "v3dev-0007",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3dev-0007-02",
+          "clause_id": "v3dev-0007",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3dev-0008-01",
+          "clause_id": "v3dev-0008",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3dev-0008-02",
+          "clause_id": "v3dev-0008",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3dev-0009-01",
+          "clause_id": "v3dev-0009",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "any",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0009-02",
+          "clause_id": "v3dev-0009",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0010-01",
+          "clause_id": "v3dev-0010",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0010-02",
+          "clause_id": "v3dev-0010",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3dev-0011-01",
+          "clause_id": "v3dev-0011",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3dev-0011-02",
+          "clause_id": "v3dev-0011",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0012-01",
+          "clause_id": "v3dev-0012",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0012-02",
+          "clause_id": "v3dev-0012",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3dev-0013-01",
+          "clause_id": "v3dev-0013",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3dev-0013-02",
+          "clause_id": "v3dev-0013",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3dev-0014-01",
+          "clause_id": "v3dev-0014",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3dev-0014-02",
+          "clause_id": "v3dev-0014",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3dev-0015-01",
+          "clause_id": "v3dev-0015",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0015-02",
+          "clause_id": "v3dev-0015",
+          "expected": "replaces",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3dev-0016-01",
+          "clause_id": "v3dev-0016",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0016-02",
+          "clause_id": "v3dev-0016",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3dev-0017-01",
+          "clause_id": "v3dev-0017",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3dev-0017-02",
+          "clause_id": "v3dev-0017",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3dev-0018-01",
+          "clause_id": "v3dev-0018",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3dev-0018-02",
+          "clause_id": "v3dev-0018",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3dev-0019-01",
+          "clause_id": "v3dev-0019",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3dev-0019-02",
+          "clause_id": "v3dev-0019",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3dev-0020-01",
+          "clause_id": "v3dev-0020",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3dev-0020-02",
+          "clause_id": "v3dev-0020",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3dev-0021-01",
+          "clause_id": "v3dev-0021",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0021-02",
+          "clause_id": "v3dev-0021",
+          "expected": "replaces",
+          "actual": "all",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0022-01",
+          "clause_id": "v3dev-0022",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3dev-0022-02",
+          "clause_id": "v3dev-0022",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0023-01",
+          "clause_id": "v3dev-0023",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0023-02",
+          "clause_id": "v3dev-0023",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0024-01",
+          "clause_id": "v3dev-0024",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0024-02",
+          "clause_id": "v3dev-0024",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0025-01",
+          "clause_id": "v3dev-0025",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3dev-0025-02",
+          "clause_id": "v3dev-0025",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3dev-0026-01",
+          "clause_id": "v3dev-0026",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3dev-0026-02",
+          "clause_id": "v3dev-0026",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3dev-0027-01",
+          "clause_id": "v3dev-0027",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0027-02",
+          "clause_id": "v3dev-0027",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3dev-0028-01",
+          "clause_id": "v3dev-0028",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3dev-0028-02",
+          "clause_id": "v3dev-0028",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "exception",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0029-01",
+          "clause_id": "v3dev-0029",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3dev-0029-02",
+          "clause_id": "v3dev-0029",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0030-01",
+          "clause_id": "v3dev-0030",
+          "expected": "review",
+          "actual": "any",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3dev-0030-02",
+          "clause_id": "v3dev-0030",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        }
+      ]
+    },
+    "control": {
+      "parent": [
+        {
+          "id": "v3blind-0001-01",
+          "clause_id": "v3blind-0001",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0001-02",
+          "clause_id": "v3blind-0001",
+          "expected": "all",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0002-01",
+          "clause_id": "v3blind-0002",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0002-02",
+          "clause_id": "v3blind-0002",
+          "expected": "all",
+          "actual": "any",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0003-01",
+          "clause_id": "v3blind-0003",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0003-02",
+          "clause_id": "v3blind-0003",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0004-01",
+          "clause_id": "v3blind-0004",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "exception",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0004-02",
+          "clause_id": "v3blind-0004",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0005-01",
+          "clause_id": "v3blind-0005",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0005-02",
+          "clause_id": "v3blind-0005",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3blind-0006-01",
+          "clause_id": "v3blind-0006",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0006-02",
+          "clause_id": "v3blind-0006",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0007-01",
+          "clause_id": "v3blind-0007",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0007-02",
+          "clause_id": "v3blind-0007",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0008-01",
+          "clause_id": "v3blind-0008",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0008-02",
+          "clause_id": "v3blind-0008",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0009-01",
+          "clause_id": "v3blind-0009",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0009-02",
+          "clause_id": "v3blind-0009",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0010-01",
+          "clause_id": "v3blind-0010",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0010-02",
+          "clause_id": "v3blind-0010",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0011-01",
+          "clause_id": "v3blind-0011",
+          "expected": "all",
+          "actual": "any",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0011-02",
+          "clause_id": "v3blind-0011",
+          "expected": "all",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0012-01",
+          "clause_id": "v3blind-0012",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "exception",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0012-02",
+          "clause_id": "v3blind-0012",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0013-01",
+          "clause_id": "v3blind-0013",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0013-02",
+          "clause_id": "v3blind-0013",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0014-01",
+          "clause_id": "v3blind-0014",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0014-02",
+          "clause_id": "v3blind-0014",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0015-01",
+          "clause_id": "v3blind-0015",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0015-02",
+          "clause_id": "v3blind-0015",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0016-01",
+          "clause_id": "v3blind-0016",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0016-02",
+          "clause_id": "v3blind-0016",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "exception",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0017-01",
+          "clause_id": "v3blind-0017",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0017-02",
+          "clause_id": "v3blind-0017",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0018-01",
+          "clause_id": "v3blind-0018",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0018-02",
+          "clause_id": "v3blind-0018",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "any",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0019-01",
+          "clause_id": "v3blind-0019",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0019-02",
+          "clause_id": "v3blind-0019",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0020-01",
+          "clause_id": "v3blind-0020",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3blind-0020-02",
+          "clause_id": "v3blind-0020",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3blind-0021-01",
+          "clause_id": "v3blind-0021",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0021-02",
+          "clause_id": "v3blind-0021",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0022-01",
+          "clause_id": "v3blind-0022",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0022-02",
+          "clause_id": "v3blind-0022",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0023-01",
+          "clause_id": "v3blind-0023",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0023-02",
+          "clause_id": "v3blind-0023",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0024-01",
+          "clause_id": "v3blind-0024",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3blind-0024-02",
+          "clause_id": "v3blind-0024",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0025-01",
+          "clause_id": "v3blind-0025",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "any",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0025-02",
+          "clause_id": "v3blind-0025",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3blind-0026-01",
+          "clause_id": "v3blind-0026",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0026-02",
+          "clause_id": "v3blind-0026",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0027-01",
+          "clause_id": "v3blind-0027",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3blind-0027-02",
+          "clause_id": "v3blind-0027",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3blind-0028-01",
+          "clause_id": "v3blind-0028",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0028-02",
+          "clause_id": "v3blind-0028",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3blind-0029-01",
+          "clause_id": "v3blind-0029",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0029-02",
+          "clause_id": "v3blind-0029",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3blind-0030-01",
+          "clause_id": "v3blind-0030",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0030-02",
+          "clause_id": "v3blind-0030",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "exception",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0031-01",
+          "clause_id": "v3blind-0031",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0031-02",
+          "clause_id": "v3blind-0031",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0032-01",
+          "clause_id": "v3blind-0032",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "exception",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0032-02",
+          "clause_id": "v3blind-0032",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0033-01",
+          "clause_id": "v3blind-0033",
+          "expected": "all",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0033-02",
+          "clause_id": "v3blind-0033",
+          "expected": "all",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0034-01",
+          "clause_id": "v3blind-0034",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0034-02",
+          "clause_id": "v3blind-0034",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0035-01",
+          "clause_id": "v3blind-0035",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0035-02",
+          "clause_id": "v3blind-0035",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "replaces",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0036-01",
+          "clause_id": "v3blind-0036",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0036-02",
+          "clause_id": "v3blind-0036",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "replaces",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0037-01",
+          "clause_id": "v3blind-0037",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0037-02",
+          "clause_id": "v3blind-0037",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0038-01",
+          "clause_id": "v3blind-0038",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0038-02",
+          "clause_id": "v3blind-0038",
+          "expected": "review",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0039-01",
+          "clause_id": "v3blind-0039",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0039-02",
+          "clause_id": "v3blind-0039",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0040-01",
+          "clause_id": "v3blind-0040",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0040-02",
+          "clause_id": "v3blind-0040",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "any",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0041-01",
+          "clause_id": "v3blind-0041",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0041-02",
+          "clause_id": "v3blind-0041",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3blind-0042-01",
+          "clause_id": "v3blind-0042",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0042-02",
+          "clause_id": "v3blind-0042",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3blind-0043-01",
+          "clause_id": "v3blind-0043",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0043-02",
+          "clause_id": "v3blind-0043",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0044-01",
+          "clause_id": "v3blind-0044",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3blind-0044-02",
+          "clause_id": "v3blind-0044",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0045-01",
+          "clause_id": "v3blind-0045",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0045-02",
+          "clause_id": "v3blind-0045",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3blind-0046-01",
+          "clause_id": "v3blind-0046",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0046-02",
+          "clause_id": "v3blind-0046",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3blind-0047-01",
+          "clause_id": "v3blind-0047",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0047-02",
+          "clause_id": "v3blind-0047",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0048-01",
+          "clause_id": "v3blind-0048",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0048-02",
+          "clause_id": "v3blind-0048",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0049-01",
+          "clause_id": "v3blind-0049",
+          "expected": "exception",
+          "actual": "all",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0049-02",
+          "clause_id": "v3blind-0049",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0050-01",
+          "clause_id": "v3blind-0050",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "replaces",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0050-02",
+          "clause_id": "v3blind-0050",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0051-01",
+          "clause_id": "v3blind-0051",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3blind-0051-02",
+          "clause_id": "v3blind-0051",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0051-03",
+          "clause_id": "v3blind-0051",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0052-01",
+          "clause_id": "v3blind-0052",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "replaces",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0052-02",
+          "clause_id": "v3blind-0052",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3blind-0052-03",
+          "clause_id": "v3blind-0052",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0053-01",
+          "clause_id": "v3blind-0053",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0053-02",
+          "clause_id": "v3blind-0053",
+          "expected": "all",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0053-03",
+          "clause_id": "v3blind-0053",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0054-01",
+          "clause_id": "v3blind-0054",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0054-02",
+          "clause_id": "v3blind-0054",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0054-03",
+          "clause_id": "v3blind-0054",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0055-01",
+          "clause_id": "v3blind-0055",
+          "expected": "exception",
+          "actual": "any",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0055-02",
+          "clause_id": "v3blind-0055",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0055-03",
+          "clause_id": "v3blind-0055",
+          "expected": "all",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        }
+      ],
+      "selected": [
+        {
+          "id": "v3blind-0001-01",
+          "clause_id": "v3blind-0001",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0001-02",
+          "clause_id": "v3blind-0001",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3blind-0002-01",
+          "clause_id": "v3blind-0002",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0002-02",
+          "clause_id": "v3blind-0002",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3blind-0003-01",
+          "clause_id": "v3blind-0003",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0003-02",
+          "clause_id": "v3blind-0003",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0004-01",
+          "clause_id": "v3blind-0004",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "exception",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0004-02",
+          "clause_id": "v3blind-0004",
+          "expected": "any",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3blind-0005-01",
+          "clause_id": "v3blind-0005",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0005-02",
+          "clause_id": "v3blind-0005",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3blind-0006-01",
+          "clause_id": "v3blind-0006",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3blind-0006-02",
+          "clause_id": "v3blind-0006",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0007-01",
+          "clause_id": "v3blind-0007",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0007-02",
+          "clause_id": "v3blind-0007",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0008-01",
+          "clause_id": "v3blind-0008",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0008-02",
+          "clause_id": "v3blind-0008",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "replaces",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0009-01",
+          "clause_id": "v3blind-0009",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0009-02",
+          "clause_id": "v3blind-0009",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0010-01",
+          "clause_id": "v3blind-0010",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0010-02",
+          "clause_id": "v3blind-0010",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0011-01",
+          "clause_id": "v3blind-0011",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0011-02",
+          "clause_id": "v3blind-0011",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3blind-0012-01",
+          "clause_id": "v3blind-0012",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "exception",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0012-02",
+          "clause_id": "v3blind-0012",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3blind-0013-01",
+          "clause_id": "v3blind-0013",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3blind-0013-02",
+          "clause_id": "v3blind-0013",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0014-01",
+          "clause_id": "v3blind-0014",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0014-02",
+          "clause_id": "v3blind-0014",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3blind-0015-01",
+          "clause_id": "v3blind-0015",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0015-02",
+          "clause_id": "v3blind-0015",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0016-01",
+          "clause_id": "v3blind-0016",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0016-02",
+          "clause_id": "v3blind-0016",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0017-01",
+          "clause_id": "v3blind-0017",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0017-02",
+          "clause_id": "v3blind-0017",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0018-01",
+          "clause_id": "v3blind-0018",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "replaces",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0018-02",
+          "clause_id": "v3blind-0018",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "any",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0019-01",
+          "clause_id": "v3blind-0019",
+          "expected": "replaces",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0019-02",
+          "clause_id": "v3blind-0019",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "any",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0020-01",
+          "clause_id": "v3blind-0020",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3blind-0020-02",
+          "clause_id": "v3blind-0020",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "replaces",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0021-01",
+          "clause_id": "v3blind-0021",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0021-02",
+          "clause_id": "v3blind-0021",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0022-01",
+          "clause_id": "v3blind-0022",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0022-02",
+          "clause_id": "v3blind-0022",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0023-01",
+          "clause_id": "v3blind-0023",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0023-02",
+          "clause_id": "v3blind-0023",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0024-01",
+          "clause_id": "v3blind-0024",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3blind-0024-02",
+          "clause_id": "v3blind-0024",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0025-01",
+          "clause_id": "v3blind-0025",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3blind-0025-02",
+          "clause_id": "v3blind-0025",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3blind-0026-01",
+          "clause_id": "v3blind-0026",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3blind-0026-02",
+          "clause_id": "v3blind-0026",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0027-01",
+          "clause_id": "v3blind-0027",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3blind-0027-02",
+          "clause_id": "v3blind-0027",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3blind-0028-01",
+          "clause_id": "v3blind-0028",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0028-02",
+          "clause_id": "v3blind-0028",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3blind-0029-01",
+          "clause_id": "v3blind-0029",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3blind-0029-02",
+          "clause_id": "v3blind-0029",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3blind-0030-01",
+          "clause_id": "v3blind-0030",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0030-02",
+          "clause_id": "v3blind-0030",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3blind-0031-01",
+          "clause_id": "v3blind-0031",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0031-02",
+          "clause_id": "v3blind-0031",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0032-01",
+          "clause_id": "v3blind-0032",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "exception",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0032-02",
+          "clause_id": "v3blind-0032",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3blind-0033-01",
+          "clause_id": "v3blind-0033",
+          "expected": "all",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0033-02",
+          "clause_id": "v3blind-0033",
+          "expected": "all",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0034-01",
+          "clause_id": "v3blind-0034",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0034-02",
+          "clause_id": "v3blind-0034",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3blind-0035-01",
+          "clause_id": "v3blind-0035",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0035-02",
+          "clause_id": "v3blind-0035",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "replaces",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0036-01",
+          "clause_id": "v3blind-0036",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0036-02",
+          "clause_id": "v3blind-0036",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0037-01",
+          "clause_id": "v3blind-0037",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0037-02",
+          "clause_id": "v3blind-0037",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0038-01",
+          "clause_id": "v3blind-0038",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0038-02",
+          "clause_id": "v3blind-0038",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "any",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0039-01",
+          "clause_id": "v3blind-0039",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "any",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0039-02",
+          "clause_id": "v3blind-0039",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0040-01",
+          "clause_id": "v3blind-0040",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3blind-0040-02",
+          "clause_id": "v3blind-0040",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "any",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0041-01",
+          "clause_id": "v3blind-0041",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3blind-0041-02",
+          "clause_id": "v3blind-0041",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3blind-0042-01",
+          "clause_id": "v3blind-0042",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0042-02",
+          "clause_id": "v3blind-0042",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3blind-0043-01",
+          "clause_id": "v3blind-0043",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0043-02",
+          "clause_id": "v3blind-0043",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0044-01",
+          "clause_id": "v3blind-0044",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3blind-0044-02",
+          "clause_id": "v3blind-0044",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0045-01",
+          "clause_id": "v3blind-0045",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "exception",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0045-02",
+          "clause_id": "v3blind-0045",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3blind-0046-01",
+          "clause_id": "v3blind-0046",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0046-02",
+          "clause_id": "v3blind-0046",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3blind-0047-01",
+          "clause_id": "v3blind-0047",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0047-02",
+          "clause_id": "v3blind-0047",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0048-01",
+          "clause_id": "v3blind-0048",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "exception",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0048-02",
+          "clause_id": "v3blind-0048",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0049-01",
+          "clause_id": "v3blind-0049",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3blind-0049-02",
+          "clause_id": "v3blind-0049",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3blind-0050-01",
+          "clause_id": "v3blind-0050",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3blind-0050-02",
+          "clause_id": "v3blind-0050",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "exception",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0051-01",
+          "clause_id": "v3blind-0051",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "v3blind-0051-02",
+          "clause_id": "v3blind-0051",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0051-03",
+          "clause_id": "v3blind-0051",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0052-01",
+          "clause_id": "v3blind-0052",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3blind-0052-02",
+          "clause_id": "v3blind-0052",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3blind-0052-03",
+          "clause_id": "v3blind-0052",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3blind-0053-01",
+          "clause_id": "v3blind-0053",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0053-02",
+          "clause_id": "v3blind-0053",
+          "expected": "all",
+          "actual": "any",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0053-03",
+          "clause_id": "v3blind-0053",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0054-01",
+          "clause_id": "v3blind-0054",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0054-02",
+          "clause_id": "v3blind-0054",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "v3blind-0054-03",
+          "clause_id": "v3blind-0054",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "v3blind-0055-01",
+          "clause_id": "v3blind-0055",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "v3blind-0055-02",
+          "clause_id": "v3blind-0055",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "v3blind-0055-03",
+          "clause_id": "v3blind-0055",
+          "expected": "all",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        }
+      ]
+    },
+    "prior": {
+      "parent": [
+        {
+          "id": "test-0001-02",
+          "clause_id": "test-0001",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "test-0002-02",
+          "clause_id": "test-0002",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "test-0003-02",
+          "clause_id": "test-0003",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "test-0004-02",
+          "clause_id": "test-0004",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "test-0005-03",
+          "clause_id": "test-0005",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0006-02",
+          "clause_id": "test-0006",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "test-0007-03",
+          "clause_id": "test-0007",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0008-02",
+          "clause_id": "test-0008",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "test-0009-02",
+          "clause_id": "test-0009",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "test-0010-03",
+          "clause_id": "test-0010",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0011-02",
+          "clause_id": "test-0011",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "test-0012-02",
+          "clause_id": "test-0012",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0013-03",
+          "clause_id": "test-0013",
+          "expected": "exception",
+          "actual": "all",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0014-02",
+          "clause_id": "test-0014",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "replaces",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0015-02",
+          "clause_id": "test-0015",
+          "expected": "review",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "test-0016-02",
+          "clause_id": "test-0016",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "test-0017-02",
+          "clause_id": "test-0017",
+          "expected": "any",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "test-0018-03",
+          "clause_id": "test-0018",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "test-0019-02",
+          "clause_id": "test-0019",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0020-03",
+          "clause_id": "test-0020",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0021-02",
+          "clause_id": "test-0021",
+          "expected": "all",
+          "actual": "any",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0022-02",
+          "clause_id": "test-0022",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0023-03",
+          "clause_id": "test-0023",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "exception",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0024-03",
+          "clause_id": "test-0024",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0025-02",
+          "clause_id": "test-0025",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0026-02",
+          "clause_id": "test-0026",
+          "expected": "all",
+          "actual": "any",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0027-02",
+          "clause_id": "test-0027",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0028-03",
+          "clause_id": "test-0028",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0029-02",
+          "clause_id": "test-0029",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0030-02",
+          "clause_id": "test-0030",
+          "expected": "review",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "test-0031-02",
+          "clause_id": "test-0031",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "any",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0032-03",
+          "clause_id": "test-0032",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "test-0033-02",
+          "clause_id": "test-0033",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0034-02",
+          "clause_id": "test-0034",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0035-02",
+          "clause_id": "test-0035",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0001-01",
+          "clause_id": "multi-0001",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "multi-0001-02",
+          "clause_id": "multi-0001",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0001-03",
+          "clause_id": "multi-0001",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "multi-0002-01",
+          "clause_id": "multi-0002",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "multi-0002-02",
+          "clause_id": "multi-0002",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "multi-0002-03",
+          "clause_id": "multi-0002",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "multi-0003-01",
+          "clause_id": "multi-0003",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0003-02",
+          "clause_id": "multi-0003",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0003-03",
+          "clause_id": "multi-0003",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "multi-0004-01",
+          "clause_id": "multi-0004",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "exception",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0004-02",
+          "clause_id": "multi-0004",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "multi-0004-03",
+          "clause_id": "multi-0004",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "replaces",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0005-01",
+          "clause_id": "multi-0005",
+          "expected": "all",
+          "actual": "any",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0005-02",
+          "clause_id": "multi-0005",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0005-03",
+          "clause_id": "multi-0005",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0006-01",
+          "clause_id": "multi-0006",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "replaces",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0006-02",
+          "clause_id": "multi-0006",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0006-03",
+          "clause_id": "multi-0006",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "multi-0007-01",
+          "clause_id": "multi-0007",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "multi-0007-02",
+          "clause_id": "multi-0007",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "multi-0007-03",
+          "clause_id": "multi-0007",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0008-01",
+          "clause_id": "multi-0008",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0008-02",
+          "clause_id": "multi-0008",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0008-03",
+          "clause_id": "multi-0008",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "multi-0009-01",
+          "clause_id": "multi-0009",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "any",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0009-02",
+          "clause_id": "multi-0009",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0009-03",
+          "clause_id": "multi-0009",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "multi-0010-01",
+          "clause_id": "multi-0010",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0010-02",
+          "clause_id": "multi-0010",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "multi-0010-03",
+          "clause_id": "multi-0010",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "replaces",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0001-03",
+          "clause_id": "mock-0001",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0002-03",
+          "clause_id": "mock-0002",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0003-02",
+          "clause_id": "mock-0003",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "mock-0004-02",
+          "clause_id": "mock-0004",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0005-03",
+          "clause_id": "mock-0005",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "mock-0006-03",
+          "clause_id": "mock-0006",
+          "expected": "review",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "mock-0007-02",
+          "clause_id": "mock-0007",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "mock-0008-02",
+          "clause_id": "mock-0008",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0009-03",
+          "clause_id": "mock-0009",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "mock-0010-02",
+          "clause_id": "mock-0010",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0011-02",
+          "clause_id": "mock-0011",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0012-02",
+          "clause_id": "mock-0012",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0013-02",
+          "clause_id": "mock-0013",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0014-02",
+          "clause_id": "mock-0014",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "mock-0015-03",
+          "clause_id": "mock-0015",
+          "expected": "review",
+          "actual": "all",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0017-03",
+          "clause_id": "mock-0017",
+          "expected": "any",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "mock-0018-03",
+          "clause_id": "mock-0018",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0019-03",
+          "clause_id": "mock-0019",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "mock-0020-02",
+          "clause_id": "mock-0020",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "mock-0021-03",
+          "clause_id": "mock-0021",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0022-02",
+          "clause_id": "mock-0022",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "mock-0023-03",
+          "clause_id": "mock-0023",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "mock-0025-02",
+          "clause_id": "mock-0025",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0026-02",
+          "clause_id": "mock-0026",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "replaces",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0027-02",
+          "clause_id": "mock-0027",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "mock-0028-03",
+          "clause_id": "mock-0028",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0029-03",
+          "clause_id": "mock-0029",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0030-03",
+          "clause_id": "mock-0030",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "mock-0031-02",
+          "clause_id": "mock-0031",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "mock-0032-03",
+          "clause_id": "mock-0032",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        }
+      ],
+      "selected": [
+        {
+          "id": "test-0001-02",
+          "clause_id": "test-0001",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "test-0002-02",
+          "clause_id": "test-0002",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "test-0003-02",
+          "clause_id": "test-0003",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "test-0004-02",
+          "clause_id": "test-0004",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "test-0005-03",
+          "clause_id": "test-0005",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0006-02",
+          "clause_id": "test-0006",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "test-0007-03",
+          "clause_id": "test-0007",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0008-02",
+          "clause_id": "test-0008",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "test-0009-02",
+          "clause_id": "test-0009",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "test-0010-03",
+          "clause_id": "test-0010",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0011-02",
+          "clause_id": "test-0011",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "any",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0012-02",
+          "clause_id": "test-0012",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0013-03",
+          "clause_id": "test-0013",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "test-0014-02",
+          "clause_id": "test-0014",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "test-0015-02",
+          "clause_id": "test-0015",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0016-02",
+          "clause_id": "test-0016",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "test-0017-02",
+          "clause_id": "test-0017",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0018-03",
+          "clause_id": "test-0018",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0019-02",
+          "clause_id": "test-0019",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "test-0020-03",
+          "clause_id": "test-0020",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0021-02",
+          "clause_id": "test-0021",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0022-02",
+          "clause_id": "test-0022",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "test-0023-03",
+          "clause_id": "test-0023",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "exception",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0024-03",
+          "clause_id": "test-0024",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "test-0025-02",
+          "clause_id": "test-0025",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0026-02",
+          "clause_id": "test-0026",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0027-02",
+          "clause_id": "test-0027",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0028-03",
+          "clause_id": "test-0028",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0029-02",
+          "clause_id": "test-0029",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "test-0030-02",
+          "clause_id": "test-0030",
+          "expected": "review",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "test-0031-02",
+          "clause_id": "test-0031",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0032-03",
+          "clause_id": "test-0032",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "test-0033-02",
+          "clause_id": "test-0033",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "test-0034-02",
+          "clause_id": "test-0034",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "test-0035-02",
+          "clause_id": "test-0035",
+          "expected": "review",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "multi-0001-01",
+          "clause_id": "multi-0001",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "multi-0001-02",
+          "clause_id": "multi-0001",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "multi-0001-03",
+          "clause_id": "multi-0001",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "multi-0002-01",
+          "clause_id": "multi-0002",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "multi-0002-02",
+          "clause_id": "multi-0002",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "multi-0002-03",
+          "clause_id": "multi-0002",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "multi-0003-01",
+          "clause_id": "multi-0003",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0003-02",
+          "clause_id": "multi-0003",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "multi-0003-03",
+          "clause_id": "multi-0003",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "multi-0004-01",
+          "clause_id": "multi-0004",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "exception",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0004-02",
+          "clause_id": "multi-0004",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "multi-0004-03",
+          "clause_id": "multi-0004",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "replaces",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0005-01",
+          "clause_id": "multi-0005",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0005-02",
+          "clause_id": "multi-0005",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0005-03",
+          "clause_id": "multi-0005",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "multi-0006-01",
+          "clause_id": "multi-0006",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "multi-0006-02",
+          "clause_id": "multi-0006",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0006-03",
+          "clause_id": "multi-0006",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "multi-0007-01",
+          "clause_id": "multi-0007",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "multi-0007-02",
+          "clause_id": "multi-0007",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "multi-0007-03",
+          "clause_id": "multi-0007",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0008-01",
+          "clause_id": "multi-0008",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0008-02",
+          "clause_id": "multi-0008",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0008-03",
+          "clause_id": "multi-0008",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "multi-0009-01",
+          "clause_id": "multi-0009",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "multi-0009-02",
+          "clause_id": "multi-0009",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0009-03",
+          "clause_id": "multi-0009",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "multi-0010-01",
+          "clause_id": "multi-0010",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0010-02",
+          "clause_id": "multi-0010",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "multi-0010-03",
+          "clause_id": "multi-0010",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "mock-0001-03",
+          "clause_id": "mock-0001",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0002-03",
+          "clause_id": "mock-0002",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0003-02",
+          "clause_id": "mock-0003",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "mock-0004-02",
+          "clause_id": "mock-0004",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0005-03",
+          "clause_id": "mock-0005",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "mock-0006-03",
+          "clause_id": "mock-0006",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0007-02",
+          "clause_id": "mock-0007",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "mock-0008-02",
+          "clause_id": "mock-0008",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "mock-0009-03",
+          "clause_id": "mock-0009",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "mock-0010-02",
+          "clause_id": "mock-0010",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0011-02",
+          "clause_id": "mock-0011",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0012-02",
+          "clause_id": "mock-0012",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0013-02",
+          "clause_id": "mock-0013",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "mock-0014-02",
+          "clause_id": "mock-0014",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "mock-0015-03",
+          "clause_id": "mock-0015",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0017-03",
+          "clause_id": "mock-0017",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "mock-0018-03",
+          "clause_id": "mock-0018",
+          "expected": "review",
+          "actual": "all",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0019-03",
+          "clause_id": "mock-0019",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "mock-0020-02",
+          "clause_id": "mock-0020",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0021-03",
+          "clause_id": "mock-0021",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0022-02",
+          "clause_id": "mock-0022",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "mock-0023-03",
+          "clause_id": "mock-0023",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "mock-0025-02",
+          "clause_id": "mock-0025",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "mock-0026-02",
+          "clause_id": "mock-0026",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "mock-0027-02",
+          "clause_id": "mock-0027",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0028-03",
+          "clause_id": "mock-0028",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0029-03",
+          "clause_id": "mock-0029",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0030-03",
+          "clause_id": "mock-0030",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "mock-0031-02",
+          "clause_id": "mock-0031",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "mock-0032-03",
+          "clause_id": "mock-0032",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        }
+      ]
+    },
+    "real": {
+      "parent": [
+        {
+          "id": "real_links-0001-01",
+          "clause_id": "real_links-0001",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "real_links-0002-01",
+          "clause_id": "real_links-0002",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "real_links-0003-01",
+          "clause_id": "real_links-0003",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "real_links-0004-01",
+          "clause_id": "real_links-0004",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "real_links-0005-01",
+          "clause_id": "real_links-0005",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "real_links-0006-01",
+          "clause_id": "real_links-0006",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "real_links-0007-01",
+          "clause_id": "real_links-0007",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "real_links-0008-01",
+          "clause_id": "real_links-0008",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "real_links-0009-01",
+          "clause_id": "real_links-0009",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "real_links-0010-01",
+          "clause_id": "real_links-0010",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "real_links-0011-01",
+          "clause_id": "real_links-0011",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "real_links-0012-01",
+          "clause_id": "real_links-0012",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "real_links-0013-01",
+          "clause_id": "real_links-0013",
+          "expected": "exception",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        }
+      ],
+      "selected": [
+        {
+          "id": "real_links-0001-01",
+          "clause_id": "real_links-0001",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "real_links-0002-01",
+          "clause_id": "real_links-0002",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "real_links-0003-01",
+          "clause_id": "real_links-0003",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "real_links-0004-01",
+          "clause_id": "real_links-0004",
+          "expected": "all",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "real_links-0005-01",
+          "clause_id": "real_links-0005",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "real_links-0006-01",
+          "clause_id": "real_links-0006",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "real_links-0007-01",
+          "clause_id": "real_links-0007",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "real_links-0008-01",
+          "clause_id": "real_links-0008",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "real_links-0009-01",
+          "clause_id": "real_links-0009",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "real_links-0010-01",
+          "clause_id": "real_links-0010",
+          "expected": "all",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "real_links-0011-01",
+          "clause_id": "real_links-0011",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "real_links-0012-01",
+          "clause_id": "real_links-0012",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "real_links-0013-01",
+          "clause_id": "real_links-0013",
+          "expected": "exception",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        }
+      ]
+    },
+    "archive": {
+      "parent": [
+        {
+          "id": "arc-72n-1-2-1",
+          "clause_id": "arc-72n-1-2",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "arc-72n-1-2-2",
+          "clause_id": "arc-72n-1-2",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "arc-72n-23-1",
+          "clause_id": "arc-72n-23",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "arc-72n-23-2",
+          "clause_id": "arc-72n-23",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "arc-72n-23-3",
+          "clause_id": "arc-72n-23",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "arc-515n-1-1",
+          "clause_id": "arc-515n-1",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "arc-515n-2-1",
+          "clause_id": "arc-515n-2",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "arc-716n-1-1",
+          "clause_id": "arc-716n-1",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "arc-716n-1-2",
+          "clause_id": "arc-716n-1",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "all",
+          "suggestion": "review"
+        }
+      ],
+      "selected": [
+        {
+          "id": "arc-72n-1-2-1",
+          "clause_id": "arc-72n-1-2",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "arc-72n-1-2-2",
+          "clause_id": "arc-72n-1-2",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "arc-72n-23-1",
+          "clause_id": "arc-72n-23",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "arc-72n-23-2",
+          "clause_id": "arc-72n-23",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "arc-72n-23-3",
+          "clause_id": "arc-72n-23",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "arc-515n-1-1",
+          "clause_id": "arc-515n-1",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "arc-515n-2-1",
+          "clause_id": "arc-515n-2",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "arc-716n-1-1",
+          "clause_id": "arc-716n-1",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "arc-716n-1-2",
+          "clause_id": "arc-716n-1",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "review",
+          "suggestion": "review"
+        }
+      ]
+    }
+  },
+  "role_replay": {
+    "sha256": "38dc651cddb25895174f1b83a2414a443a3b73e9fc08c5177bb341d79a958fb4",
+    "n": 118,
+    "matches": 118,
+    "different": []
+  },
+  "recommend": false,
+  "peak_mlx_mib": 1272.8
+}

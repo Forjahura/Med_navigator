@@ -1,13 +1,10 @@
 """Generate review-only candidates from locally supplied excerpts of federal orders."""
 from __future__ import annotations
 
-import hashlib
-import json
 import re
-from pathlib import Path
 
 from .client import DeepSeekError
-from .source import validate_source
+from .documents import MAX_PAGE_CHARS, check_fields, load_fragments, valid_text
 from .temporal import uncovered_temporal
 
 
@@ -49,70 +46,26 @@ accreditation, date, exception, other. Все quote скопируй буква�
 как альтернативные позиции, когда это прямо следует из текста."""
 
 
-def _pairs(items: list[tuple]) -> dict:
-    obj = {}
-    for key, value in items:
-        if key in obj:
-            raise ValueError("Повторяющийся ключ во входном JSON.")
-        obj[key] = value
-    return obj
-
-
-def _fields(obj, names) -> None:
-    if not isinstance(obj, dict) or set(obj) != set(names):
-        raise ValueError("Поля объекта расходятся со схемой.")
-
-
-def _text(value, limit: int) -> bool:
-    return isinstance(value, str) and 0 < len(value) <= limit and bool(value.strip())
-
-
-def _load(path) -> tuple[dict, list, str]:
-    with Path(path).open("rb") as stream:
-        raw = stream.read(1024 * 1024 + 1)
-    if len(raw) > 1024 * 1024:
-        raise ValueError("Файл фрагментов превышает 1 МиБ.")
-    try:
-        doc = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=_pairs)
-        # Escaped lone surrogates can pass json.loads but cannot be sent as UTF-8.
-        json.dumps(doc, ensure_ascii=False, allow_nan=False).encode("utf-8")
-    except (ValueError, RecursionError):
-        raise ValueError("Нужен корректный UTF-8 JSON без повторяющихся ключей.") from None
-    _fields(doc, ("source", "blocks"))
-    source = doc["source"]
-    _fields(source, ("url", "number"))
-    source = validate_source(source["number"], source["url"])
-    blocks = doc["blocks"]
-    if not isinstance(blocks, list) or not 1 <= len(blocks) <= 12:
-        raise ValueError("Ожидается от 1 до 12 фрагментов.")
-    ids = set()
-    length = 0
-    for block in blocks:
-        _fields(block, ("id", "page", "text"))
-        ident = block["id"]
-        if not isinstance(ident, str) or not re.fullmatch(r"[\w.-]{1,80}", ident) or ident in ids:
-            raise ValueError("Каждому блоку нужен уникальный короткий идентификатор.")
-        ids.add(ident)
-        if type(block["page"]) is not int or not 1 <= block["page"] <= 100000:
-            raise ValueError("У блока должен быть положительный номер страницы.")
-        if not _text(block["text"], 20000):
-            raise ValueError("Текст фрагмента должен содержать от 1 до 20 000 символов.")
-        length += len(block["text"])
-    if length > 80000:
-        raise ValueError("Суммарный текст превышает 80 000 символов.")
-    return source, blocks, hashlib.sha256(raw).hexdigest()
+# Check both edges before slicing the evidence for nested conditions. Otherwise
+# a truncated candidate can make part of a word look like a complete leaf.
+_HYPHEN = r"[-\u00ad\u2010\u2011]"
+_QUOTE_EDGE = (r"(?!(?<=\w)\w)"                     # фармацевт|ическим
+               rf"(?!(?<=\w){_HYPHEN}\w)"          # врач|-хирург
+               rf"(?!(?<=\w{_HYPHEN})\w)")         # врач-|хирург
 
 
 def _quote(value, source: str) -> str:
-    if not _text(value, 20000):
+    if not valid_text(value, MAX_PAGE_CHARS):
         raise ValueError("Цитата расходится с исходным текстом.")
-    if value in source:
+    if value == source:
+        return value
+    if value in source and re.search(_QUOTE_EDGE + re.escape(value) + _QUOTE_EDGE, source):
         return value
     # PDF layout often breaks one space into a newline and indentation. Match
     # only those existing whitespace runs and emit the actual source substring.
     pieces = value.split()
     pattern = r"\s+".join(re.escape(piece) for piece in pieces)
-    match = re.search(pattern, source)
+    match = re.search(_QUOTE_EDGE + pattern + _QUOTE_EDGE, source)
     if match is None:
         raise ValueError("Цитата расходится с исходным текстом.")
     return match.group()
@@ -123,7 +76,7 @@ def _condition(node, evidence: str, depth: int, budget: list[int]) -> dict:
     if budget[0] < 0 or depth > 8:
         raise ValueError("Группа условий превышает предел размера или вложенности.")
     if isinstance(node, dict) and "op" in node:
-        _fields(node, ("op", "items"))
+        check_fields(node, ("op", "items"))
         items = node["items"]
         if node["op"] not in ("all", "any") or not isinstance(items, list) or not 1 <= len(items) <= 80:
             raise ValueError("Группа должна содержать оператор all/any и непустой список условий.")
@@ -131,26 +84,46 @@ def _condition(node, evidence: str, depth: int, budget: list[int]) -> dict:
         if len(verified) == 1:
             return verified[0]
         return {"op": node["op"], "items": verified}
-    _fields(node, ("kind", "quote"))
+    check_fields(node, ("kind", "quote"))
     if not isinstance(node["kind"], str) or node["kind"] not in _KINDS:
         raise ValueError("Вид условия отсутствует в схеме.")
     return {"kind": node["kind"], "quote": _quote(node["quote"], evidence)}
 
 
+_EDIT = re.compile(r"\b(?:заменить|дополнить|исключить|изложить)\b", re.I)
+
+
+def _edit_leaves(node):
+    if "items" in node:
+        for item in node["items"]:
+            yield from _edit_leaves(item)
+    elif node["kind"] not in ("position", "specialty"):
+        yield node["quote"]
+
+
 def _candidate(item, text: str, budget: list[int]) -> dict:
-    _fields(item, ("target", "quote", "requirements"))
+    check_fields(item, ("target", "quote", "requirements"))
     target = item["target"]
     if target is not None:
-        if not _text(target, 512):
+        if not valid_text(target, 512):
             raise ValueError("Цель должна быть коротким наименованием или null.")
         target = _quote(target, text)
     quote = _quote(item["quote"], text)
     requirements = _condition(item["requirements"], quote, 0, budget)
+    # An amendment's heading or destination alone cannot express the edit.
+    # Require the operation in a leaf, rather than only in the outer evidence.
+    edits = list(_EDIT.finditer(quote))
+    if edits:
+        if len(edits) > 1:
+            raise ValueError("Разделите несколько операций поправки на отдельные записи.")
+        if not any(_EDIT.search(leaf) and len(leaf.split()) > 1
+                   for leaf in _edit_leaves(requirements)):
+            raise ValueError("В условиях потеряна операция поправки.")
     return {"target": target, "quote": quote, "requirements": requirements}
 
 
 def _verify(reply: dict, block: dict) -> tuple[list, list]:
-    _fields(reply, ("candidates", "review"))
+    check_fields(reply, ("candidates", "review"))
     items, review = reply["candidates"], reply["review"]
     if not isinstance(items, list) or not isinstance(review, list) or not (items or review):
         raise ValueError("Нужны кандидаты или цитаты для ручного разбора.")
@@ -198,10 +171,10 @@ def extract_draft(path, client) -> dict:
         "coverage": {"scope": "fragments", "document_complete": False,
                      "verified_rules": [], "blocks_total": 0, "blocks_processed": 0},
         "changes": [], "candidates": [], "issues": [],
-        "audit": {"model": client.model, "extractor": "generic-fragments.v2", "usage": {}},
+        "audit": {"model": client.model, "extractor": "generic-fragments.v3", "usage": {}},
     }
     try:
-        source, blocks, checksum = _load(path)
+        source, blocks, checksum = load_fragments(path)
     except ValueError as exc:
         result["status"] = "failed"
         result["issues"].append({"code": "invalid_input", "message": str(exc)})

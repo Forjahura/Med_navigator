@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Проверить код и локальную Qwen3 1.7B с готовым адаптером structure-v4."""
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+
+AI = Path(__file__).resolve().parent
+ROOT = AI.parent
+BACKEND = ROOT / "navigator-ai"
+MLX = Path(os.environ.get("MED_MLX_HOME") or
+           "~/.local/share/med-navigator/qwen3-1.7b-mlx").expanduser().resolve()
+PYTHON = MLX / ".venv/bin/python"
+ADAPTER = MLX / "structure-v4"
+REPORTS = AI / "reports"
+
+
+def check_idle():
+    # Не запускать вторую MLX-задачу поверх обучения или оценки на этом Mac.
+    pattern = (r"^.*[pP]ython[0-9.]* .*" +
+               r"(train_[^ /]+|bench_structure)\.py .*" + re.escape(str(MLX)) + "/")
+    status = subprocess.run(["pgrep", "-f", pattern], stdout=subprocess.DEVNULL).returncode
+    if status == 0:
+        sys.exit("Модель занята. После завершения обучения или проверки повторите ./test-qwen")
+    if status != 1:
+        sys.exit("Не удалось проверить, свободна ли модель. Запуск отменён.")
+
+
+def run(title, args, folder=AI):
+    print(title, flush=True)
+    result = subprocess.run(args, cwd=folder, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, text=True)
+    if result.returncode:
+        print(result.stdout, file=sys.stderr)
+        sys.exit(result.returncode if result.returncode > 0 else 128 - result.returncode)
+
+
+def summary(report):
+    groups = json.loads(report.read_text(encoding="utf-8"))["results"]
+    print("\nСовпадения Qwen с эталоном, включая верный ответ review")
+    for key, name in (("logic_control", "Учебные фразы"), ("table_control", "Фрагменты приказа"),
+                      ("prior", "Прежние примеры")):
+        scores = groups[key]["metrics"]["direct"]
+        print(f"  {name:<20} {scores['correct']} из {scores['n']}")
+    print(f"\nПолный отчёт и ответы по каждому примеру\n{report}")
+
+
+def main():
+    os.umask(0o077)
+    os.environ.update(PYTHONPATH=str(BACKEND), HF_HUB_OFFLINE="1", TOKENIZERS_PARALLELISM="false",
+                      PYTHONDONTWRITEBYTECODE="1")
+    check_idle()
+    if not os.access(PYTHON, os.X_OK):
+        sys.exit(f"Не найден Python с MLX в {PYTHON}")
+    for path in (ADAPTER / "structure.json", ADAPTER / "weights.safetensors",
+                 MLX / "model/model.safetensors"):
+        if not path.is_file():
+            sys.exit(f"Модель ещё не готова. Не найден файл {path}")
+    scan = ROOT / "sources-local/436n-2026.pdf"
+    if not scan.is_file():
+        sys.exit(f"Для проверки контрольных примеров нужен исходный скан {scan}")
+
+    tests = [BACKEND / ".venv/bin/python", "-m", "unittest", "discover", "-s", "tests"]
+    run("1/3  Проверяю бэкенд…", tests, BACKEND)
+    run("     Проверяю код экспериментов…", tests)
+    run("2/3  Проверяю сайт…", ["npm", "test"], ROOT / "web")
+    print("Тесты Python и сайта прошли.")
+    check_idle()
+    REPORTS.mkdir(exist_ok=True)
+    work = Path(tempfile.mkdtemp(prefix="check-v4.", dir=REPORTS))
+    report = work / "structure.json"
+    script = [PYTHON, "-u", "scripts/bench_structure.py"]
+    options = ["--model", MLX / "model", "--adapter", ADAPTER, "--cache", work / "cache"]
+
+    # Повторно используем только ответы предыдущей версии. Для v4 кеш всегда новый.
+    votes = REPORTS / "structure-v4/votes.json"
+    meta = json.loads((ADAPTER / "structure.json").read_text())
+    try:
+        old = json.loads(votes.read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        old = {}
+    if (not isinstance(old, dict) or not old.get("votes")
+            or old.get("chosen") != meta["sha256"] or old.get("parent") != meta["initial_sha256"]):
+        votes = work / "votes.json"
+        run("Готовлю ответы links-v3 для сравнения…",
+            [*script, "baseline", *options, "--initial", MLX / "links-v3", "--pairs", votes])
+    run("3/3  Проверяю Qwen3 1.7B с адаптером structure-v4…",
+        [*script, "assess", *options, "--pairs", votes, "--out", report])
+    summary(report)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        print(__doc__, "\nВ корне проекта выполните ./experiments/test-qwen")
+        sys.exit(0 if sys.argv[1:] in (["-h"], ["--help"]) else 2)
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit(130)
+    except (OSError, ValueError, KeyError) as error:
+        sys.exit(f"Не удалось завершить проверку. {error}")

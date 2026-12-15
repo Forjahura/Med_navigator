@@ -26,3 +26,9 @@ __pycache__/
 node_modules/
 dist/
 coverage/
+
+# Эксперименты. Локальные отчёты, кеши и веса остаются на машине.
+/experiments/reports/
+/experiments/notes/
+*.safetensors
+*.gguf

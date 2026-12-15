@@ -1,0 +1,3143 @@
+{
+  "selected": "conditions-pairs",
+  "candidates": {
+    "conditions-v2": {
+      "selection_score": 0.76664,
+      "valid": {
+        "n": 58,
+        "correct": 46,
+        "by_class_correct_total": {
+          "link.all": [
+            4,
+            4
+          ],
+          "link.any": [
+            2,
+            4
+          ],
+          "link.exception": [
+            0,
+            4
+          ],
+          "link.replaces": [
+            3,
+            4
+          ],
+          "link.review": [
+            3,
+            4
+          ],
+          "role.appointment_date": [
+            3,
+            3
+          ],
+          "role.education": [
+            7,
+            7
+          ],
+          "role.experience": [
+            3,
+            3
+          ],
+          "role.order_period": [
+            2,
+            3
+          ],
+          "role.periodicity": [
+            3,
+            3
+          ],
+          "role.qualification_date": [
+            3,
+            3
+          ],
+          "role.residency": [
+            1,
+            3
+          ],
+          "role.retraining": [
+            6,
+            6
+          ],
+          "role.review": [
+            3,
+            4
+          ],
+          "role.training_period": [
+            3,
+            3
+          ]
+        },
+        "macro_recall": 0.7833,
+        "complete_clauses": 17,
+        "clauses": 28,
+        "seconds": null
+      },
+      "reverse": {
+        "n": 20,
+        "correct": 14,
+        "by_class_correct_total": {
+          "all": [
+            4,
+            4
+          ],
+          "any": [
+            3,
+            4
+          ],
+          "review": [
+            7,
+            12
+          ]
+        },
+        "macro_recall": 0.7778,
+        "complete_clauses": 14,
+        "clauses": 20,
+        "wrong_positive": 6,
+        "all_to_any": 0,
+        "any_to_all": 1,
+        "suggested": 8,
+        "wrong_suggestions": 2,
+        "reverse_conflicts": 5,
+        "seconds": 7.902
+      },
+      "training": {
+        "format": "qwen3-1.7b-conditions-2",
+        "labels": {
+          "role": [
+            "experience",
+            "training_period",
+            "retraining",
+            "periodicity",
+            "appointment_date",
+            "qualification_date",
+            "order_period",
+            "education",
+            "residency",
+            "review"
+          ],
+          "link": [
+            "all",
+            "any",
+            "exception",
+            "replaces",
+            "review"
+          ]
+        },
+        "best_epoch": 3,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 4.71791,
+            "valid": {
+              "macro_recall": 0.47381,
+              "correct": 28,
+              "n": 58
+            },
+            "seconds": 57.9
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.68291,
+            "valid": {
+              "macro_recall": 0.662698,
+              "correct": 39,
+              "n": 58
+            },
+            "seconds": 75.4
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.17037,
+            "valid": {
+              "macro_recall": 0.783333,
+              "correct": 46,
+              "n": 58
+            },
+            "seconds": 92.8
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.04161,
+            "valid": {
+              "macro_recall": 0.696825,
+              "correct": 39,
+              "n": 58
+            },
+            "seconds": 110.4
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.04539,
+            "valid": {
+              "macro_recall": 0.762698,
+              "correct": 44,
+              "n": 58
+            },
+            "seconds": 128.1
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.00347,
+            "valid": {
+              "macro_recall": 0.743651,
+              "correct": 43,
+              "n": 58
+            },
+            "seconds": 146.0
+          }
+        ],
+        "sha256": "b877d2fe2f08966fee292747c9876346a743e5c213e2707f5191359a3e545d40",
+        "base_sha256": "0e86d9677e519323849eac1bc272caae88567a481ff188c431f70be543d9995f",
+        "initial_sha256": "ad824b3e79fc8a16fc2816921f9a3d6b28e559b6a485b354b8cf451149e52ed6",
+        "dataset_sha256": {
+          "train.jsonl": "e5be0a79ee7eda99c3d5c513bb2ff5e73568e6a986543a0fc7cf22702d3b2ae5",
+          "valid.jsonl": "a2f861fc6bcf881ab46e904db4023269ec32ce3f3468f7c72c20d40d537b55af",
+          "roles.jsonl": "6007c1f6fa9eccbb4ca45c4239db930ad32ddf33b863722159bff5b844ada9d2"
+        },
+        "train": 369,
+        "valid": 58,
+        "seed": 224,
+        "batch": 4,
+        "steps_per_epoch": 93,
+        "lora_lr": 5e-05,
+        "head_lr": 0.00055,
+        "changed_lora_tensors": 16,
+        "nonzero_lora_gradients": 16,
+        "parameters": 352271,
+        "peak_mlx_mib": 1283.8
+      }
+    },
+    "conditions-pairs": {
+      "selection_score": 0.78032,
+      "valid": {
+        "n": 58,
+        "correct": 45,
+        "by_class_correct_total": {
+          "link.all": [
+            4,
+            4
+          ],
+          "link.any": [
+            3,
+            4
+          ],
+          "link.exception": [
+            1,
+            4
+          ],
+          "link.replaces": [
+            3,
+            4
+          ],
+          "link.review": [
+            3,
+            4
+          ],
+          "role.appointment_date": [
+            3,
+            3
+          ],
+          "role.education": [
+            5,
+            7
+          ],
+          "role.experience": [
+            3,
+            3
+          ],
+          "role.order_period": [
+            2,
+            3
+          ],
+          "role.periodicity": [
+            3,
+            3
+          ],
+          "role.qualification_date": [
+            3,
+            3
+          ],
+          "role.residency": [
+            0,
+            3
+          ],
+          "role.retraining": [
+            6,
+            6
+          ],
+          "role.review": [
+            3,
+            4
+          ],
+          "role.training_period": [
+            3,
+            3
+          ]
+        },
+        "macro_recall": 0.7754,
+        "complete_clauses": 16,
+        "clauses": 28,
+        "seconds": null
+      },
+      "reverse": {
+        "n": 20,
+        "correct": 16,
+        "by_class_correct_total": {
+          "all": [
+            3,
+            4
+          ],
+          "any": [
+            2,
+            4
+          ],
+          "review": [
+            11,
+            12
+          ]
+        },
+        "macro_recall": 0.7222,
+        "complete_clauses": 16,
+        "clauses": 20,
+        "wrong_positive": 4,
+        "all_to_any": 1,
+        "any_to_all": 2,
+        "suggested": 6,
+        "wrong_suggestions": 1,
+        "reverse_conflicts": 3,
+        "seconds": 7.907
+      },
+      "training": {
+        "format": "qwen3-1.7b-conditions-2",
+        "labels": {
+          "role": [
+            "experience",
+            "training_period",
+            "retraining",
+            "periodicity",
+            "appointment_date",
+            "qualification_date",
+            "order_period",
+            "education",
+            "residency",
+            "review"
+          ],
+          "link": [
+            "all",
+            "any",
+            "exception",
+            "replaces",
+            "review"
+          ]
+        },
+        "best_epoch": 6,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.98534,
+            "valid": {
+              "macro_recall": 0.687302,
+              "correct": 38,
+              "n": 58
+            },
+            "seconds": 46.2
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.31849,
+            "valid": {
+              "macro_recall": 0.589683,
+              "correct": 35,
+              "n": 58
+            },
+            "seconds": 70.8
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.07071,
+            "valid": {
+              "macro_recall": 0.765873,
+              "correct": 44,
+              "n": 58
+            },
+            "seconds": 95.4
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.00831,
+            "valid": {
+              "macro_recall": 0.753175,
+              "correct": 44,
+              "n": 58
+            },
+            "seconds": 119.0
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.00026,
+            "valid": {
+              "macro_recall": 0.753175,
+              "correct": 44,
+              "n": 58
+            },
+            "seconds": 142.4
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.0001,
+            "valid": {
+              "macro_recall": 0.775397,
+              "correct": 45,
+              "n": 58
+            },
+            "seconds": 166.0
+          }
+        ],
+        "sha256": "ec97a603f25f7b0b7cd3ce909f1440f45a11f0f55fa33c3b412e7a455f326e4b",
+        "base_sha256": "0e86d9677e519323849eac1bc272caae88567a481ff188c431f70be543d9995f",
+        "initial_sha256": "ad824b3e79fc8a16fc2816921f9a3d6b28e559b6a485b354b8cf451149e52ed6",
+        "dataset_sha256": {
+          "train.jsonl": "e5be0a79ee7eda99c3d5c513bb2ff5e73568e6a986543a0fc7cf22702d3b2ae5",
+          "valid.jsonl": "a2f861fc6bcf881ab46e904db4023269ec32ce3f3468f7c72c20d40d537b55af",
+          "roles.jsonl": "6007c1f6fa9eccbb4ca45c4239db930ad32ddf33b863722159bff5b844ada9d2"
+        },
+        "train": 497,
+        "valid": 58,
+        "seed": 224,
+        "batch": 4,
+        "reverse_pairs": true,
+        "steps_per_epoch": 125,
+        "lora_lr": 3e-05,
+        "head_lr": 0.0002,
+        "changed_lora_tensors": 16,
+        "nonzero_lora_gradients": 16,
+        "parameters": 352271,
+        "peak_mlx_mib": 1283.8
+      }
+    }
+  },
+  "sha256": {
+    "train.jsonl": "e5be0a79ee7eda99c3d5c513bb2ff5e73568e6a986543a0fc7cf22702d3b2ae5",
+    "valid.jsonl": "a2f861fc6bcf881ab46e904db4023269ec32ce3f3468f7c72c20d40d537b55af",
+    "roles.jsonl": "6007c1f6fa9eccbb4ca45c4239db930ad32ddf33b863722159bff5b844ada9d2",
+    "test.jsonl": "8674f3ac3d3d1f8a8a4c87cb11b2a783e762c0d6a9b0b55cc7a995addfa16677",
+    "multi.jsonl": "d3783966e9ea4783e944486aab2144ddb1e5fce9a29255535b6bee91e7f667cd",
+    "mock.jsonl": "8bcdfe65cee20dbb398ce6640856bd4e155d249325f7fc8706a36fbe0909d710",
+    "real_links.jsonl": "caa43962abbea3e91075dd25c98ef32192579a82a8ace5fb921eec0ba4821870"
+  },
+  "metrics": {
+    "test_role": {
+      "n": 50,
+      "correct": 40,
+      "by_class_correct_total": {
+        "appointment_date": [
+          3,
+          5
+        ],
+        "education": [
+          2,
+          5
+        ],
+        "experience": [
+          3,
+          5
+        ],
+        "order_period": [
+          5,
+          5
+        ],
+        "periodicity": [
+          4,
+          5
+        ],
+        "qualification_date": [
+          5,
+          5
+        ],
+        "residency": [
+          3,
+          5
+        ],
+        "retraining": [
+          5,
+          5
+        ],
+        "review": [
+          5,
+          5
+        ],
+        "training_period": [
+          5,
+          5
+        ]
+      },
+      "macro_recall": 0.8,
+      "complete_clauses": 30,
+      "clauses": 40,
+      "seconds": 9.678,
+      "answers": [
+        {
+          "id": "test-0001-01",
+          "clause_id": "test-0001",
+          "expected": "experience",
+          "actual": "experience",
+          "pilot": "review",
+          "rules": "review"
+        },
+        {
+          "id": "test-0002-01",
+          "clause_id": "test-0002",
+          "expected": "training_period",
+          "actual": "training_period",
+          "pilot": "experience",
+          "rules": "review"
+        },
+        {
+          "id": "test-0003-01",
+          "clause_id": "test-0003",
+          "expected": "retraining",
+          "actual": "retraining",
+          "pilot": "experience",
+          "rules": "retraining"
+        },
+        {
+          "id": "test-0004-01",
+          "clause_id": "test-0004",
+          "expected": "appointment_date",
+          "actual": "order_period",
+          "pilot": "periodicity",
+          "rules": "review"
+        },
+        {
+          "id": "test-0005-01",
+          "clause_id": "test-0005",
+          "expected": "review",
+          "actual": "review",
+          "pilot": "review",
+          "rules": "review"
+        },
+        {
+          "id": "test-0005-02",
+          "clause_id": "test-0005",
+          "expected": "order_period",
+          "actual": "order_period",
+          "pilot": "appointment_date",
+          "rules": "review"
+        },
+        {
+          "id": "test-0006-01",
+          "clause_id": "test-0006",
+          "expected": "education",
+          "actual": "training_period",
+          "pilot": "experience",
+          "rules": "education"
+        },
+        {
+          "id": "test-0007-01",
+          "clause_id": "test-0007",
+          "expected": "retraining",
+          "actual": "retraining",
+          "pilot": "appointment_date",
+          "rules": "retraining"
+        },
+        {
+          "id": "test-0007-02",
+          "clause_id": "test-0007",
+          "expected": "residency",
+          "actual": "residency",
+          "pilot": "appointment_date",
+          "rules": "residency"
+        },
+        {
+          "id": "test-0008-01",
+          "clause_id": "test-0008",
+          "expected": "experience",
+          "actual": "training_period",
+          "pilot": "experience",
+          "rules": "review"
+        },
+        {
+          "id": "test-0009-01",
+          "clause_id": "test-0009",
+          "expected": "periodicity",
+          "actual": "periodicity",
+          "pilot": "review",
+          "rules": "periodicity"
+        },
+        {
+          "id": "test-0010-01",
+          "clause_id": "test-0010",
+          "expected": "appointment_date",
+          "actual": "qualification_date",
+          "pilot": "appointment_date",
+          "rules": "review"
+        },
+        {
+          "id": "test-0010-02",
+          "clause_id": "test-0010",
+          "expected": "qualification_date",
+          "actual": "qualification_date",
+          "pilot": "review",
+          "rules": "review"
+        },
+        {
+          "id": "test-0011-01",
+          "clause_id": "test-0011",
+          "expected": "training_period",
+          "actual": "training_period",
+          "pilot": "experience",
+          "rules": "experience"
+        },
+        {
+          "id": "test-0012-01",
+          "clause_id": "test-0012",
+          "expected": "education",
+          "actual": "education",
+          "pilot": "appointment_date",
+          "rules": "education"
+        },
+        {
+          "id": "test-0013-01",
+          "clause_id": "test-0013",
+          "expected": "periodicity",
+          "actual": "periodicity",
+          "pilot": "review",
+          "rules": "review"
+        },
+        {
+          "id": "test-0013-02",
+          "clause_id": "test-0013",
+          "expected": "residency",
+          "actual": "qualification_date",
+          "pilot": "appointment_date",
+          "rules": "residency"
+        },
+        {
+          "id": "test-0014-01",
+          "clause_id": "test-0014",
+          "expected": "order_period",
+          "actual": "order_period",
+          "pilot": "experience",
+          "rules": "order_period"
+        },
+        {
+          "id": "test-0015-01",
+          "clause_id": "test-0015",
+          "expected": "review",
+          "actual": "review",
+          "pilot": "experience",
+          "rules": "review"
+        },
+        {
+          "id": "test-0016-01",
+          "clause_id": "test-0016",
+          "expected": "appointment_date",
+          "actual": "appointment_date",
+          "pilot": "review",
+          "rules": "appointment_date"
+        },
+        {
+          "id": "test-0017-01",
+          "clause_id": "test-0017",
+          "expected": "qualification_date",
+          "actual": "qualification_date",
+          "pilot": "review",
+          "rules": "qualification_date"
+        },
+        {
+          "id": "test-0018-01",
+          "clause_id": "test-0018",
+          "expected": "experience",
+          "actual": "experience",
+          "pilot": "experience",
+          "rules": "review"
+        },
+        {
+          "id": "test-0018-02",
+          "clause_id": "test-0018",
+          "expected": "education",
+          "actual": "training_period",
+          "pilot": "experience",
+          "rules": "review"
+        },
+        {
+          "id": "test-0019-01",
+          "clause_id": "test-0019",
+          "expected": "retraining",
+          "actual": "retraining",
+          "pilot": "experience",
+          "rules": "retraining"
+        },
+        {
+          "id": "test-0020-01",
+          "clause_id": "test-0020",
+          "expected": "training_period",
+          "actual": "training_period",
+          "pilot": "appointment_date",
+          "rules": "training_period"
+        },
+        {
+          "id": "test-0020-02",
+          "clause_id": "test-0020",
+          "expected": "review",
+          "actual": "review",
+          "pilot": "experience",
+          "rules": "review"
+        },
+        {
+          "id": "test-0021-01",
+          "clause_id": "test-0021",
+          "expected": "periodicity",
+          "actual": "periodicity",
+          "pilot": "appointment_date",
+          "rules": "review"
+        },
+        {
+          "id": "test-0022-01",
+          "clause_id": "test-0022",
+          "expected": "residency",
+          "actual": "residency",
+          "pilot": "review",
+          "rules": "residency"
+        },
+        {
+          "id": "test-0023-01",
+          "clause_id": "test-0023",
+          "expected": "appointment_date",
+          "actual": "appointment_date",
+          "pilot": "review",
+          "rules": "review"
+        },
+        {
+          "id": "test-0023-02",
+          "clause_id": "test-0023",
+          "expected": "retraining",
+          "actual": "retraining",
+          "pilot": "experience",
+          "rules": "retraining"
+        },
+        {
+          "id": "test-0024-01",
+          "clause_id": "test-0024",
+          "expected": "qualification_date",
+          "actual": "qualification_date",
+          "pilot": "appointment_date",
+          "rules": "review"
+        },
+        {
+          "id": "test-0024-02",
+          "clause_id": "test-0024",
+          "expected": "order_period",
+          "actual": "order_period",
+          "pilot": "appointment_date",
+          "rules": "review"
+        },
+        {
+          "id": "test-0025-01",
+          "clause_id": "test-0025",
+          "expected": "education",
+          "actual": "review",
+          "pilot": "appointment_date",
+          "rules": "review"
+        },
+        {
+          "id": "test-0026-01",
+          "clause_id": "test-0026",
+          "expected": "qualification_date",
+          "actual": "qualification_date",
+          "pilot": "appointment_date",
+          "rules": "qualification_date"
+        },
+        {
+          "id": "test-0027-01",
+          "clause_id": "test-0027",
+          "expected": "experience",
+          "actual": "experience",
+          "pilot": "experience",
+          "rules": "review"
+        },
+        {
+          "id": "test-0028-01",
+          "clause_id": "test-0028",
+          "expected": "order_period",
+          "actual": "order_period",
+          "pilot": "appointment_date",
+          "rules": "review"
+        },
+        {
+          "id": "test-0028-02",
+          "clause_id": "test-0028",
+          "expected": "periodicity",
+          "actual": "periodicity",
+          "pilot": "appointment_date",
+          "rules": "review"
+        },
+        {
+          "id": "test-0029-01",
+          "clause_id": "test-0029",
+          "expected": "residency",
+          "actual": "residency",
+          "pilot": "experience",
+          "rules": "residency"
+        },
+        {
+          "id": "test-0030-01",
+          "clause_id": "test-0030",
+          "expected": "training_period",
+          "actual": "training_period",
+          "pilot": "review",
+          "rules": "experience"
+        },
+        {
+          "id": "test-0031-01",
+          "clause_id": "test-0031",
+          "expected": "review",
+          "actual": "review",
+          "pilot": "experience",
+          "rules": "review"
+        },
+        {
+          "id": "test-0032-01",
+          "clause_id": "test-0032",
+          "expected": "appointment_date",
+          "actual": "appointment_date",
+          "pilot": "review",
+          "rules": "review"
+        },
+        {
+          "id": "test-0032-02",
+          "clause_id": "test-0032",
+          "expected": "qualification_date",
+          "actual": "qualification_date",
+          "pilot": "appointment_date",
+          "rules": "review"
+        },
+        {
+          "id": "test-0033-01",
+          "clause_id": "test-0033",
+          "expected": "education",
+          "actual": "education",
+          "pilot": "appointment_date",
+          "rules": "education"
+        },
+        {
+          "id": "test-0034-01",
+          "clause_id": "test-0034",
+          "expected": "residency",
+          "actual": "training_period",
+          "pilot": "appointment_date",
+          "rules": "residency"
+        },
+        {
+          "id": "test-0035-01",
+          "clause_id": "test-0035",
+          "expected": "retraining",
+          "actual": "retraining",
+          "pilot": "experience",
+          "rules": "retraining"
+        },
+        {
+          "id": "test-0036-01",
+          "clause_id": "test-0036",
+          "expected": "experience",
+          "actual": "training_period",
+          "pilot": "review",
+          "rules": "review"
+        },
+        {
+          "id": "test-0037-01",
+          "clause_id": "test-0037",
+          "expected": "training_period",
+          "actual": "training_period",
+          "pilot": "appointment_date",
+          "rules": "review"
+        },
+        {
+          "id": "test-0038-01",
+          "clause_id": "test-0038",
+          "expected": "review",
+          "actual": "review",
+          "pilot": "experience",
+          "rules": "review"
+        },
+        {
+          "id": "test-0039-01",
+          "clause_id": "test-0039",
+          "expected": "order_period",
+          "actual": "order_period",
+          "pilot": "review",
+          "rules": "review"
+        },
+        {
+          "id": "test-0040-01",
+          "clause_id": "test-0040",
+          "expected": "periodicity",
+          "actual": "training_period",
+          "pilot": "appointment_date",
+          "rules": "review"
+        }
+      ]
+    },
+    "test_link": {
+      "n": 35,
+      "correct": 19,
+      "by_class_correct_total": {
+        "all": [
+          4,
+          7
+        ],
+        "any": [
+          4,
+          7
+        ],
+        "exception": [
+          4,
+          7
+        ],
+        "replaces": [
+          2,
+          7
+        ],
+        "review": [
+          5,
+          7
+        ]
+      },
+      "macro_recall": 0.5429,
+      "complete_clauses": 19,
+      "clauses": 35,
+      "wrong_positive": 6,
+      "all_to_any": 2,
+      "any_to_all": 0,
+      "suggested": 14,
+      "wrong_suggestions": 3,
+      "reverse_conflicts": 6,
+      "seconds": 14.769,
+      "answers": [
+        {
+          "id": "test-0001-02",
+          "clause_id": "test-0001",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "test-0002-02",
+          "clause_id": "test-0002",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "test-0003-02",
+          "clause_id": "test-0003",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "test-0004-02",
+          "clause_id": "test-0004",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "test-0005-03",
+          "clause_id": "test-0005",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0006-02",
+          "clause_id": "test-0006",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "test-0007-03",
+          "clause_id": "test-0007",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0008-02",
+          "clause_id": "test-0008",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "test-0009-02",
+          "clause_id": "test-0009",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "test-0010-03",
+          "clause_id": "test-0010",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0011-02",
+          "clause_id": "test-0011",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "test-0012-02",
+          "clause_id": "test-0012",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0013-03",
+          "clause_id": "test-0013",
+          "expected": "exception",
+          "actual": "all",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0014-02",
+          "clause_id": "test-0014",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "replaces",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0015-02",
+          "clause_id": "test-0015",
+          "expected": "review",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "test-0016-02",
+          "clause_id": "test-0016",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "test-0017-02",
+          "clause_id": "test-0017",
+          "expected": "any",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "test-0018-03",
+          "clause_id": "test-0018",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "test-0019-02",
+          "clause_id": "test-0019",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0020-03",
+          "clause_id": "test-0020",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0021-02",
+          "clause_id": "test-0021",
+          "expected": "all",
+          "actual": "any",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0022-02",
+          "clause_id": "test-0022",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0023-03",
+          "clause_id": "test-0023",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "exception",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0024-03",
+          "clause_id": "test-0024",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0025-02",
+          "clause_id": "test-0025",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0026-02",
+          "clause_id": "test-0026",
+          "expected": "all",
+          "actual": "any",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0027-02",
+          "clause_id": "test-0027",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0028-03",
+          "clause_id": "test-0028",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0029-02",
+          "clause_id": "test-0029",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0030-02",
+          "clause_id": "test-0030",
+          "expected": "review",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "test-0031-02",
+          "clause_id": "test-0031",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "any",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0032-03",
+          "clause_id": "test-0032",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "test-0033-02",
+          "clause_id": "test-0033",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0034-02",
+          "clause_id": "test-0034",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "test-0035-02",
+          "clause_id": "test-0035",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        }
+      ]
+    },
+    "real_links_link": {
+      "n": 13,
+      "correct": 10,
+      "by_class_correct_total": {
+        "all": [
+          4,
+          6
+        ],
+        "any": [
+          6,
+          6
+        ],
+        "exception": [
+          0,
+          1
+        ]
+      },
+      "macro_recall": 0.5556,
+      "complete_clauses": 10,
+      "clauses": 13,
+      "wrong_positive": 1,
+      "all_to_any": 0,
+      "any_to_all": 0,
+      "suggested": 11,
+      "wrong_suggestions": 1,
+      "reverse_conflicts": 0,
+      "seconds": 5.942,
+      "answers": [
+        {
+          "id": "real_links-0001-01",
+          "clause_id": "real_links-0001",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "real_links-0002-01",
+          "clause_id": "real_links-0002",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "real_links-0003-01",
+          "clause_id": "real_links-0003",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "real_links-0004-01",
+          "clause_id": "real_links-0004",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "real_links-0005-01",
+          "clause_id": "real_links-0005",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "real_links-0006-01",
+          "clause_id": "real_links-0006",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "real_links-0007-01",
+          "clause_id": "real_links-0007",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "real_links-0008-01",
+          "clause_id": "real_links-0008",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "real_links-0009-01",
+          "clause_id": "real_links-0009",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "real_links-0010-01",
+          "clause_id": "real_links-0010",
+          "expected": "all",
+          "actual": "review",
+          "reverse": "all",
+          "suggestion": "review"
+        },
+        {
+          "id": "real_links-0011-01",
+          "clause_id": "real_links-0011",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "real_links-0012-01",
+          "clause_id": "real_links-0012",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "real_links-0013-01",
+          "clause_id": "real_links-0013",
+          "expected": "exception",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        }
+      ]
+    },
+    "multi_link": {
+      "n": 30,
+      "correct": 20,
+      "by_class_correct_total": {
+        "all": [
+          5,
+          6
+        ],
+        "any": [
+          5,
+          6
+        ],
+        "exception": [
+          1,
+          6
+        ],
+        "replaces": [
+          3,
+          6
+        ],
+        "review": [
+          6,
+          6
+        ]
+      },
+      "macro_recall": 0.6667,
+      "complete_clauses": 2,
+      "clauses": 10,
+      "wrong_positive": 1,
+      "all_to_any": 1,
+      "any_to_all": 0,
+      "suggested": 13,
+      "wrong_suggestions": 0,
+      "reverse_conflicts": 2,
+      "seconds": 12.193,
+      "answers": [
+        {
+          "id": "multi-0001-01",
+          "clause_id": "multi-0001",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "multi-0001-02",
+          "clause_id": "multi-0001",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0001-03",
+          "clause_id": "multi-0001",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "multi-0002-01",
+          "clause_id": "multi-0002",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "multi-0002-02",
+          "clause_id": "multi-0002",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "multi-0002-03",
+          "clause_id": "multi-0002",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "multi-0003-01",
+          "clause_id": "multi-0003",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0003-02",
+          "clause_id": "multi-0003",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0003-03",
+          "clause_id": "multi-0003",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "multi-0004-01",
+          "clause_id": "multi-0004",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "exception",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0004-02",
+          "clause_id": "multi-0004",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "multi-0004-03",
+          "clause_id": "multi-0004",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "replaces",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0005-01",
+          "clause_id": "multi-0005",
+          "expected": "all",
+          "actual": "any",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0005-02",
+          "clause_id": "multi-0005",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0005-03",
+          "clause_id": "multi-0005",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0006-01",
+          "clause_id": "multi-0006",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "replaces",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0006-02",
+          "clause_id": "multi-0006",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0006-03",
+          "clause_id": "multi-0006",
+          "expected": "all",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "multi-0007-01",
+          "clause_id": "multi-0007",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "multi-0007-02",
+          "clause_id": "multi-0007",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "multi-0007-03",
+          "clause_id": "multi-0007",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0008-01",
+          "clause_id": "multi-0008",
+          "expected": "exception",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0008-02",
+          "clause_id": "multi-0008",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0008-03",
+          "clause_id": "multi-0008",
+          "expected": "any",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "multi-0009-01",
+          "clause_id": "multi-0009",
+          "expected": "any",
+          "actual": "review",
+          "reverse": "any",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0009-02",
+          "clause_id": "multi-0009",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0009-03",
+          "clause_id": "multi-0009",
+          "expected": "replaces",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "multi-0010-01",
+          "clause_id": "multi-0010",
+          "expected": "review",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "multi-0010-02",
+          "clause_id": "multi-0010",
+          "expected": "exception",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "multi-0010-03",
+          "clause_id": "multi-0010",
+          "expected": "replaces",
+          "actual": "review",
+          "reverse": "replaces",
+          "suggestion": "review"
+        }
+      ]
+    },
+    "mock_role": {
+      "n": 50,
+      "correct": 43,
+      "by_class_correct_total": {
+        "appointment_date": [
+          4,
+          5
+        ],
+        "education": [
+          3,
+          5
+        ],
+        "experience": [
+          4,
+          5
+        ],
+        "order_period": [
+          5,
+          5
+        ],
+        "periodicity": [
+          5,
+          5
+        ],
+        "qualification_date": [
+          5,
+          5
+        ],
+        "residency": [
+          4,
+          5
+        ],
+        "retraining": [
+          5,
+          5
+        ],
+        "review": [
+          4,
+          5
+        ],
+        "training_period": [
+          4,
+          5
+        ]
+      },
+      "macro_recall": 0.86,
+      "complete_clauses": 25,
+      "clauses": 32,
+      "seconds": 9.957,
+      "answers": [
+        {
+          "id": "mock-0001-01",
+          "clause_id": "mock-0001",
+          "expected": "education",
+          "mock_id": "MOCK-01",
+          "actual": "education",
+          "pilot": "review",
+          "rules": "review"
+        },
+        {
+          "id": "mock-0001-02",
+          "clause_id": "mock-0001",
+          "expected": "experience",
+          "mock_id": "MOCK-01",
+          "actual": "experience",
+          "pilot": "experience",
+          "rules": "experience"
+        },
+        {
+          "id": "mock-0002-01",
+          "clause_id": "mock-0002",
+          "expected": "retraining",
+          "mock_id": "MOCK-01",
+          "actual": "retraining",
+          "pilot": "appointment_date",
+          "rules": "retraining"
+        },
+        {
+          "id": "mock-0002-02",
+          "clause_id": "mock-0002",
+          "expected": "residency",
+          "mock_id": "MOCK-01",
+          "actual": "qualification_date",
+          "pilot": "review",
+          "rules": "residency"
+        },
+        {
+          "id": "mock-0003-01",
+          "clause_id": "mock-0003",
+          "expected": "periodicity",
+          "mock_id": "MOCK-01",
+          "actual": "periodicity",
+          "pilot": "experience",
+          "rules": "review"
+        },
+        {
+          "id": "mock-0004-01",
+          "clause_id": "mock-0004",
+          "expected": "order_period",
+          "mock_id": "MOCK-01",
+          "actual": "order_period",
+          "pilot": "appointment_date",
+          "rules": "review"
+        },
+        {
+          "id": "mock-0005-01",
+          "clause_id": "mock-0005",
+          "expected": "education",
+          "mock_id": "MOCK-02",
+          "actual": "residency",
+          "pilot": "experience",
+          "rules": "review"
+        },
+        {
+          "id": "mock-0005-02",
+          "clause_id": "mock-0005",
+          "expected": "experience",
+          "mock_id": "MOCK-02",
+          "actual": "experience",
+          "pilot": "review",
+          "rules": "review"
+        },
+        {
+          "id": "mock-0006-01",
+          "clause_id": "mock-0006",
+          "expected": "appointment_date",
+          "mock_id": "MOCK-02",
+          "actual": "appointment_date",
+          "pilot": "review",
+          "rules": "review"
+        },
+        {
+          "id": "mock-0006-02",
+          "clause_id": "mock-0006",
+          "expected": "qualification_date",
+          "mock_id": "MOCK-02",
+          "actual": "qualification_date",
+          "pilot": "appointment_date",
+          "rules": "qualification_date"
+        },
+        {
+          "id": "mock-0007-01",
+          "clause_id": "mock-0007",
+          "expected": "periodicity",
+          "mock_id": "MOCK-02",
+          "actual": "periodicity",
+          "pilot": "experience",
+          "rules": "review"
+        },
+        {
+          "id": "mock-0008-01",
+          "clause_id": "mock-0008",
+          "expected": "order_period",
+          "mock_id": "MOCK-02",
+          "actual": "order_period",
+          "pilot": "review",
+          "rules": "order_period"
+        },
+        {
+          "id": "mock-0009-01",
+          "clause_id": "mock-0009",
+          "expected": "residency",
+          "mock_id": "MOCK-03",
+          "actual": "residency",
+          "pilot": "residency",
+          "rules": "residency"
+        },
+        {
+          "id": "mock-0009-02",
+          "clause_id": "mock-0009",
+          "expected": "training_period",
+          "mock_id": "MOCK-03",
+          "actual": "training_period",
+          "pilot": "experience",
+          "rules": "residency"
+        },
+        {
+          "id": "mock-0010-01",
+          "clause_id": "mock-0010",
+          "expected": "training_period",
+          "mock_id": "MOCK-03",
+          "actual": "training_period",
+          "pilot": "experience",
+          "rules": "training_period"
+        },
+        {
+          "id": "mock-0011-01",
+          "clause_id": "mock-0011",
+          "expected": "review",
+          "mock_id": "MOCK-03",
+          "actual": "review",
+          "pilot": "experience",
+          "rules": "experience"
+        },
+        {
+          "id": "mock-0012-01",
+          "clause_id": "mock-0012",
+          "expected": "appointment_date",
+          "mock_id": "MOCK-03",
+          "actual": "appointment_date",
+          "pilot": "review",
+          "rules": "review"
+        },
+        {
+          "id": "mock-0013-01",
+          "clause_id": "mock-0013",
+          "expected": "retraining",
+          "mock_id": "MOCK-04",
+          "actual": "retraining",
+          "pilot": "appointment_date",
+          "rules": "retraining"
+        },
+        {
+          "id": "mock-0014-01",
+          "clause_id": "mock-0014",
+          "expected": "experience",
+          "mock_id": "MOCK-04",
+          "actual": "training_period",
+          "pilot": "periodicity",
+          "rules": "review"
+        },
+        {
+          "id": "mock-0015-01",
+          "clause_id": "mock-0015",
+          "expected": "appointment_date",
+          "mock_id": "MOCK-04",
+          "actual": "appointment_date",
+          "pilot": "review",
+          "rules": "review"
+        },
+        {
+          "id": "mock-0015-02",
+          "clause_id": "mock-0015",
+          "expected": "qualification_date",
+          "mock_id": "MOCK-04",
+          "actual": "qualification_date",
+          "pilot": "review",
+          "rules": "qualification_date"
+        },
+        {
+          "id": "mock-0016-01",
+          "clause_id": "mock-0016",
+          "expected": "review",
+          "mock_id": "MOCK-04",
+          "actual": "review",
+          "pilot": "appointment_date",
+          "rules": "review"
+        },
+        {
+          "id": "mock-0016-02",
+          "clause_id": "mock-0016",
+          "expected": "order_period",
+          "mock_id": "MOCK-04",
+          "actual": "order_period",
+          "pilot": "appointment_date",
+          "rules": "review"
+        },
+        {
+          "id": "mock-0017-01",
+          "clause_id": "mock-0017",
+          "expected": "education",
+          "mock_id": "MOCK-05",
+          "actual": "education",
+          "pilot": "experience",
+          "rules": "education"
+        },
+        {
+          "id": "mock-0017-02",
+          "clause_id": "mock-0017",
+          "expected": "residency",
+          "mock_id": "MOCK-05",
+          "actual": "residency",
+          "pilot": "review",
+          "rules": "residency"
+        },
+        {
+          "id": "mock-0018-01",
+          "clause_id": "mock-0018",
+          "expected": "experience",
+          "mock_id": "MOCK-05",
+          "actual": "experience",
+          "pilot": "experience",
+          "rules": "experience"
+        },
+        {
+          "id": "mock-0018-02",
+          "clause_id": "mock-0018",
+          "expected": "training_period",
+          "mock_id": "MOCK-05",
+          "actual": "experience",
+          "pilot": "review",
+          "rules": "training_period"
+        },
+        {
+          "id": "mock-0019-01",
+          "clause_id": "mock-0019",
+          "expected": "qualification_date",
+          "mock_id": "MOCK-05",
+          "actual": "qualification_date",
+          "pilot": "review",
+          "rules": "review"
+        },
+        {
+          "id": "mock-0019-02",
+          "clause_id": "mock-0019",
+          "expected": "appointment_date",
+          "mock_id": "MOCK-05",
+          "actual": "qualification_date",
+          "pilot": "periodicity",
+          "rules": "review"
+        },
+        {
+          "id": "mock-0020-01",
+          "clause_id": "mock-0020",
+          "expected": "periodicity",
+          "mock_id": "MOCK-05",
+          "actual": "periodicity",
+          "pilot": "experience",
+          "rules": "review"
+        },
+        {
+          "id": "mock-0021-01",
+          "clause_id": "mock-0021",
+          "expected": "education",
+          "mock_id": "MOCK-06",
+          "actual": "education",
+          "pilot": "training_period",
+          "rules": "review"
+        },
+        {
+          "id": "mock-0021-02",
+          "clause_id": "mock-0021",
+          "expected": "retraining",
+          "mock_id": "MOCK-06",
+          "actual": "retraining",
+          "pilot": "appointment_date",
+          "rules": "retraining"
+        },
+        {
+          "id": "mock-0022-01",
+          "clause_id": "mock-0022",
+          "expected": "training_period",
+          "mock_id": "MOCK-06",
+          "actual": "training_period",
+          "pilot": "experience",
+          "rules": "review"
+        },
+        {
+          "id": "mock-0023-01",
+          "clause_id": "mock-0023",
+          "expected": "retraining",
+          "mock_id": "MOCK-06",
+          "actual": "retraining",
+          "pilot": "review",
+          "rules": "retraining"
+        },
+        {
+          "id": "mock-0023-02",
+          "clause_id": "mock-0023",
+          "expected": "qualification_date",
+          "mock_id": "MOCK-06",
+          "actual": "qualification_date",
+          "pilot": "review",
+          "rules": "qualification_date"
+        },
+        {
+          "id": "mock-0024-01",
+          "clause_id": "mock-0024",
+          "expected": "order_period",
+          "mock_id": "MOCK-06",
+          "actual": "order_period",
+          "pilot": "review",
+          "rules": "order_period"
+        },
+        {
+          "id": "mock-0024-02",
+          "clause_id": "mock-0024",
+          "expected": "appointment_date",
+          "mock_id": "MOCK-06",
+          "actual": "appointment_date",
+          "pilot": "experience",
+          "rules": "order_period"
+        },
+        {
+          "id": "mock-0024-03",
+          "clause_id": "mock-0024",
+          "expected": "review",
+          "mock_id": "MOCK-06",
+          "actual": "qualification_date",
+          "pilot": "review",
+          "rules": "review"
+        },
+        {
+          "id": "mock-0025-01",
+          "clause_id": "mock-0025",
+          "expected": "residency",
+          "mock_id": "MOCK-07",
+          "actual": "residency",
+          "pilot": "review",
+          "rules": "residency"
+        },
+        {
+          "id": "mock-0026-01",
+          "clause_id": "mock-0026",
+          "expected": "training_period",
+          "mock_id": "MOCK-07",
+          "actual": "training_period",
+          "pilot": "appointment_date",
+          "rules": "training_period"
+        },
+        {
+          "id": "mock-0027-01",
+          "clause_id": "mock-0027",
+          "expected": "experience",
+          "mock_id": "MOCK-07",
+          "actual": "experience",
+          "pilot": "training_period",
+          "rules": "review"
+        },
+        {
+          "id": "mock-0028-01",
+          "clause_id": "mock-0028",
+          "expected": "periodicity",
+          "mock_id": "MOCK-07",
+          "actual": "periodicity",
+          "pilot": "experience",
+          "rules": "review"
+        },
+        {
+          "id": "mock-0028-02",
+          "clause_id": "mock-0028",
+          "expected": "review",
+          "mock_id": "MOCK-07",
+          "actual": "review",
+          "pilot": "review",
+          "rules": "review"
+        },
+        {
+          "id": "mock-0029-01",
+          "clause_id": "mock-0029",
+          "expected": "education",
+          "mock_id": "MOCK-08",
+          "actual": "qualification_date",
+          "pilot": "experience",
+          "rules": "review"
+        },
+        {
+          "id": "mock-0029-02",
+          "clause_id": "mock-0029",
+          "expected": "retraining",
+          "mock_id": "MOCK-08",
+          "actual": "retraining",
+          "pilot": "appointment_date",
+          "rules": "retraining"
+        },
+        {
+          "id": "mock-0030-01",
+          "clause_id": "mock-0030",
+          "expected": "residency",
+          "mock_id": "MOCK-08",
+          "actual": "residency",
+          "pilot": "appointment_date",
+          "rules": "residency"
+        },
+        {
+          "id": "mock-0030-02",
+          "clause_id": "mock-0030",
+          "expected": "review",
+          "mock_id": "MOCK-08",
+          "actual": "review",
+          "pilot": "review",
+          "rules": "review"
+        },
+        {
+          "id": "mock-0031-01",
+          "clause_id": "mock-0031",
+          "expected": "qualification_date",
+          "mock_id": "MOCK-08",
+          "actual": "qualification_date",
+          "pilot": "review",
+          "rules": "qualification_date"
+        },
+        {
+          "id": "mock-0032-01",
+          "clause_id": "mock-0032",
+          "expected": "periodicity",
+          "mock_id": "MOCK-08",
+          "actual": "periodicity",
+          "pilot": "appointment_date",
+          "rules": "periodicity"
+        },
+        {
+          "id": "mock-0032-02",
+          "clause_id": "mock-0032",
+          "expected": "order_period",
+          "mock_id": "MOCK-08",
+          "actual": "order_period",
+          "pilot": "education",
+          "rules": "order_period"
+        }
+      ]
+    },
+    "mock_link": {
+      "n": 30,
+      "correct": 18,
+      "by_class_correct_total": {
+        "all": [
+          4,
+          6
+        ],
+        "any": [
+          3,
+          6
+        ],
+        "exception": [
+          5,
+          6
+        ],
+        "replaces": [
+          2,
+          6
+        ],
+        "review": [
+          4,
+          6
+        ]
+      },
+      "macro_recall": 0.6,
+      "complete_clauses": 18,
+      "clauses": 30,
+      "wrong_positive": 3,
+      "all_to_any": 0,
+      "any_to_all": 0,
+      "suggested": 15,
+      "wrong_suggestions": 2,
+      "reverse_conflicts": 2,
+      "seconds": 12.581,
+      "answers": [
+        {
+          "id": "mock-0001-03",
+          "clause_id": "mock-0001",
+          "expected": "all",
+          "mock_id": "MOCK-01",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0002-03",
+          "clause_id": "mock-0002",
+          "expected": "any",
+          "mock_id": "MOCK-01",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0003-02",
+          "clause_id": "mock-0003",
+          "expected": "exception",
+          "mock_id": "MOCK-01",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "mock-0004-02",
+          "clause_id": "mock-0004",
+          "expected": "review",
+          "mock_id": "MOCK-01",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0005-03",
+          "clause_id": "mock-0005",
+          "expected": "all",
+          "mock_id": "MOCK-02",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "mock-0006-03",
+          "clause_id": "mock-0006",
+          "expected": "review",
+          "mock_id": "MOCK-02",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "mock-0007-02",
+          "clause_id": "mock-0007",
+          "expected": "exception",
+          "mock_id": "MOCK-02",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "mock-0008-02",
+          "clause_id": "mock-0008",
+          "expected": "replaces",
+          "mock_id": "MOCK-02",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0009-03",
+          "clause_id": "mock-0009",
+          "expected": "all",
+          "mock_id": "MOCK-03",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "mock-0010-02",
+          "clause_id": "mock-0010",
+          "expected": "any",
+          "mock_id": "MOCK-03",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0011-02",
+          "clause_id": "mock-0011",
+          "expected": "review",
+          "mock_id": "MOCK-03",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0012-02",
+          "clause_id": "mock-0012",
+          "expected": "exception",
+          "mock_id": "MOCK-03",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0013-02",
+          "clause_id": "mock-0013",
+          "expected": "replaces",
+          "mock_id": "MOCK-04",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0014-02",
+          "clause_id": "mock-0014",
+          "expected": "replaces",
+          "mock_id": "MOCK-04",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "mock-0015-03",
+          "clause_id": "mock-0015",
+          "expected": "review",
+          "mock_id": "MOCK-04",
+          "actual": "all",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0017-03",
+          "clause_id": "mock-0017",
+          "expected": "any",
+          "mock_id": "MOCK-05",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        },
+        {
+          "id": "mock-0018-03",
+          "clause_id": "mock-0018",
+          "expected": "review",
+          "mock_id": "MOCK-05",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0019-03",
+          "clause_id": "mock-0019",
+          "expected": "all",
+          "mock_id": "MOCK-05",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "mock-0020-02",
+          "clause_id": "mock-0020",
+          "expected": "exception",
+          "mock_id": "MOCK-05",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "mock-0021-03",
+          "clause_id": "mock-0021",
+          "expected": "all",
+          "mock_id": "MOCK-06",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0022-02",
+          "clause_id": "mock-0022",
+          "expected": "any",
+          "mock_id": "MOCK-06",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "mock-0023-03",
+          "clause_id": "mock-0023",
+          "expected": "exception",
+          "mock_id": "MOCK-06",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "mock-0025-02",
+          "clause_id": "mock-0025",
+          "expected": "replaces",
+          "mock_id": "MOCK-07",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0026-02",
+          "clause_id": "mock-0026",
+          "expected": "replaces",
+          "mock_id": "MOCK-07",
+          "actual": "review",
+          "reverse": "replaces",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0027-02",
+          "clause_id": "mock-0027",
+          "expected": "all",
+          "mock_id": "MOCK-07",
+          "actual": "all",
+          "reverse": "all",
+          "suggestion": "all"
+        },
+        {
+          "id": "mock-0028-03",
+          "clause_id": "mock-0028",
+          "expected": "review",
+          "mock_id": "MOCK-07",
+          "actual": "review",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0029-03",
+          "clause_id": "mock-0029",
+          "expected": "any",
+          "mock_id": "MOCK-08",
+          "actual": "any",
+          "reverse": "review",
+          "suggestion": "review"
+        },
+        {
+          "id": "mock-0030-03",
+          "clause_id": "mock-0030",
+          "expected": "any",
+          "mock_id": "MOCK-08",
+          "actual": "any",
+          "reverse": "any",
+          "suggestion": "any"
+        },
+        {
+          "id": "mock-0031-02",
+          "clause_id": "mock-0031",
+          "expected": "exception",
+          "mock_id": "MOCK-08",
+          "actual": "exception",
+          "reverse": "review",
+          "suggestion": "exception"
+        },
+        {
+          "id": "mock-0032-03",
+          "clause_id": "mock-0032",
+          "expected": "replaces",
+          "mock_id": "MOCK-08",
+          "actual": "replaces",
+          "reverse": "review",
+          "suggestion": "replaces"
+        }
+      ]
+    },
+    "707н": {
+      "n": 10,
+      "correct": 7,
+      "by_class_correct_total": {
+        "education": [
+          1,
+          1
+        ],
+        "periodicity": [
+          0,
+          1
+        ],
+        "qualification_date": [
+          1,
+          1
+        ],
+        "residency": [
+          3,
+          3
+        ],
+        "retraining": [
+          1,
+          2
+        ],
+        "review": [
+          0,
+          1
+        ],
+        "training_period": [
+          1,
+          1
+        ]
+      },
+      "macro_recall": 0.6429,
+      "complete_clauses": 7,
+      "clauses": 10,
+      "seconds": 1.892,
+      "answers": [
+        {
+          "id": "707n-04-1",
+          "clause_id": "707n-04-1",
+          "expected": "residency",
+          "actual": "residency",
+          "pilot": "residency",
+          "rules": "residency"
+        },
+        {
+          "id": "707n-20-1",
+          "clause_id": "707n-20-1",
+          "expected": "training_period",
+          "actual": "training_period",
+          "pilot": "review",
+          "rules": "training_period"
+        },
+        {
+          "id": "707n-20-2",
+          "clause_id": "707n-20-2",
+          "expected": "retraining",
+          "actual": "residency",
+          "pilot": "residency",
+          "rules": "retraining"
+        },
+        {
+          "id": "707n-35-1",
+          "clause_id": "707n-35-1",
+          "expected": "education",
+          "actual": "education",
+          "pilot": "training_period",
+          "rules": "education"
+        },
+        {
+          "id": "707n-42-1",
+          "clause_id": "707n-42-1",
+          "expected": "review",
+          "actual": "residency",
+          "pilot": "review",
+          "rules": "review"
+        },
+        {
+          "id": "707n-45-1",
+          "clause_id": "707n-45-1",
+          "expected": "periodicity",
+          "actual": "retraining",
+          "pilot": "experience",
+          "rules": "review"
+        },
+        {
+          "id": "707n-46-1",
+          "clause_id": "707n-46-1",
+          "expected": "retraining",
+          "actual": "retraining",
+          "pilot": "review",
+          "rules": "retraining"
+        },
+        {
+          "id": "707n-47-1",
+          "clause_id": "707n-47-1",
+          "expected": "residency",
+          "actual": "residency",
+          "pilot": "review",
+          "rules": "residency"
+        },
+        {
+          "id": "707n-51-1",
+          "clause_id": "707n-51-1",
+          "expected": "qualification_date",
+          "actual": "qualification_date",
+          "pilot": "review",
+          "rules": "review"
+        },
+        {
+          "id": "707n-51-2",
+          "clause_id": "707n-51-2",
+          "expected": "residency",
+          "actual": "residency",
+          "pilot": "experience",
+          "rules": "residency"
+        }
+      ]
+    },
+    "83н": {
+      "n": 8,
+      "correct": 6,
+      "by_class_correct_total": {
+        "education": [
+          3,
+          4
+        ],
+        "retraining": [
+          3,
+          3
+        ],
+        "review": [
+          0,
+          1
+        ]
+      },
+      "macro_recall": 0.5833,
+      "complete_clauses": 6,
+      "clauses": 8,
+      "seconds": 1.439,
+      "answers": [
+        {
+          "id": "83n-02-1",
+          "clause_id": "83n-02-1",
+          "expected": "retraining",
+          "actual": "retraining",
+          "pilot": "review",
+          "rules": "retraining"
+        },
+        {
+          "id": "83n-03-1",
+          "clause_id": "83n-03-1",
+          "expected": "education",
+          "actual": "education",
+          "pilot": "appointment_date",
+          "rules": "education"
+        },
+        {
+          "id": "83n-04-1",
+          "clause_id": "83n-04-1",
+          "expected": "education",
+          "actual": "education",
+          "pilot": "review",
+          "rules": "education"
+        },
+        {
+          "id": "83n-07-1",
+          "clause_id": "83n-07-1",
+          "expected": "education",
+          "actual": "education",
+          "pilot": "review",
+          "rules": "education"
+        },
+        {
+          "id": "83n-09-1",
+          "clause_id": "83n-09-1",
+          "expected": "retraining",
+          "actual": "retraining",
+          "pilot": "experience",
+          "rules": "retraining"
+        },
+        {
+          "id": "83n-10-1",
+          "clause_id": "83n-10-1",
+          "expected": "review",
+          "actual": "residency",
+          "pilot": "appointment_date",
+          "rules": "review"
+        },
+        {
+          "id": "83n-12-1",
+          "clause_id": "83n-12-1",
+          "expected": "education",
+          "actual": "residency",
+          "pilot": "experience",
+          "rules": "education"
+        },
+        {
+          "id": "83n-13-1",
+          "clause_id": "83n-13-1",
+          "expected": "retraining",
+          "actual": "retraining",
+          "pilot": "appointment_date",
+          "rules": "retraining"
+        }
+      ]
+    }
+  },
+  "baselines": {
+    "pilot": {
+      "test_role": {
+        "n": 50,
+        "correct": 5,
+        "by_class_correct_total": {
+          "appointment_date": [
+            1,
+            5
+          ],
+          "education": [
+            0,
+            5
+          ],
+          "experience": [
+            3,
+            5
+          ],
+          "order_period": [
+            0,
+            5
+          ],
+          "periodicity": [
+            0,
+            5
+          ],
+          "qualification_date": [
+            0,
+            5
+          ],
+          "residency": [
+            0,
+            5
+          ],
+          "retraining": [
+            0,
+            5
+          ],
+          "review": [
+            1,
+            5
+          ],
+          "training_period": [
+            0,
+            5
+          ]
+        },
+        "macro_recall": 0.1,
+        "complete_clauses": 2,
+        "clauses": 40,
+        "seconds": 21.417
+      },
+      "mock_role": {
+        "n": 50,
+        "correct": 6,
+        "by_class_correct_total": {
+          "appointment_date": [
+            0,
+            5
+          ],
+          "education": [
+            0,
+            5
+          ],
+          "experience": [
+            2,
+            5
+          ],
+          "order_period": [
+            0,
+            5
+          ],
+          "periodicity": [
+            0,
+            5
+          ],
+          "qualification_date": [
+            0,
+            5
+          ],
+          "residency": [
+            1,
+            5
+          ],
+          "retraining": [
+            0,
+            5
+          ],
+          "review": [
+            3,
+            5
+          ],
+          "training_period": [
+            0,
+            5
+          ]
+        },
+        "macro_recall": 0.12,
+        "complete_clauses": 0,
+        "clauses": 32,
+        "seconds": 21.534
+      },
+      "707н": {
+        "n": 10,
+        "correct": 2,
+        "by_class_correct_total": {
+          "education": [
+            0,
+            1
+          ],
+          "periodicity": [
+            0,
+            1
+          ],
+          "qualification_date": [
+            0,
+            1
+          ],
+          "residency": [
+            1,
+            3
+          ],
+          "retraining": [
+            0,
+            2
+          ],
+          "review": [
+            1,
+            1
+          ],
+          "training_period": [
+            0,
+            1
+          ]
+        },
+        "macro_recall": 0.1905,
+        "complete_clauses": 2,
+        "clauses": 10,
+        "seconds": 4.148
+      },
+      "83н": {
+        "n": 8,
+        "correct": 0,
+        "by_class_correct_total": {
+          "education": [
+            0,
+            4
+          ],
+          "retraining": [
+            0,
+            3
+          ],
+          "review": [
+            0,
+            1
+          ]
+        },
+        "macro_recall": 0.0,
+        "complete_clauses": 0,
+        "clauses": 8,
+        "seconds": 3.26
+      }
+    },
+    "rules": {
+      "test_role": {
+        "n": 50,
+        "correct": 24,
+        "by_class_correct_total": {
+          "appointment_date": [
+            1,
+            5
+          ],
+          "education": [
+            3,
+            5
+          ],
+          "experience": [
+            0,
+            5
+          ],
+          "order_period": [
+            1,
+            5
+          ],
+          "periodicity": [
+            1,
+            5
+          ],
+          "qualification_date": [
+            2,
+            5
+          ],
+          "residency": [
+            5,
+            5
+          ],
+          "retraining": [
+            5,
+            5
+          ],
+          "review": [
+            5,
+            5
+          ],
+          "training_period": [
+            1,
+            5
+          ]
+        },
+        "macro_recall": 0.48,
+        "complete_clauses": 19,
+        "clauses": 40,
+        "seconds": 0.001
+      },
+      "mock_role": {
+        "n": 50,
+        "correct": 28,
+        "by_class_correct_total": {
+          "appointment_date": [
+            0,
+            5
+          ],
+          "education": [
+            1,
+            5
+          ],
+          "experience": [
+            2,
+            5
+          ],
+          "order_period": [
+            3,
+            5
+          ],
+          "periodicity": [
+            1,
+            5
+          ],
+          "qualification_date": [
+            4,
+            5
+          ],
+          "residency": [
+            5,
+            5
+          ],
+          "retraining": [
+            5,
+            5
+          ],
+          "review": [
+            4,
+            5
+          ],
+          "training_period": [
+            3,
+            5
+          ]
+        },
+        "macro_recall": 0.56,
+        "complete_clauses": 12,
+        "clauses": 32,
+        "seconds": 0.001
+      },
+      "707н": {
+        "n": 10,
+        "correct": 8,
+        "by_class_correct_total": {
+          "education": [
+            1,
+            1
+          ],
+          "periodicity": [
+            0,
+            1
+          ],
+          "qualification_date": [
+            0,
+            1
+          ],
+          "residency": [
+            3,
+            3
+          ],
+          "retraining": [
+            2,
+            2
+          ],
+          "review": [
+            1,
+            1
+          ],
+          "training_period": [
+            1,
+            1
+          ]
+        },
+        "macro_recall": 0.7143,
+        "complete_clauses": 8,
+        "clauses": 10,
+        "seconds": 0.0
+      },
+      "83н": {
+        "n": 8,
+        "correct": 8,
+        "by_class_correct_total": {
+          "education": [
+            4,
+            4
+          ],
+          "retraining": [
+            3,
+            3
+          ],
+          "review": [
+            1,
+            1
+          ]
+        },
+        "macro_recall": 1.0,
+        "complete_clauses": 8,
+        "clauses": 8,
+        "seconds": 0.0
+      }
+    }
+  },
+  "mock_orders_correct_total": {
+    "MOCK-01": [
+      7,
+      10
+    ],
+    "MOCK-02": [
+      7,
+      10
+    ],
+    "MOCK-03": [
+      7,
+      9
+    ],
+    "MOCK-04": [
+      6,
+      9
+    ],
+    "MOCK-05": [
+      8,
+      11
+    ],
+    "MOCK-06": [
+      9,
+      11
+    ],
+    "MOCK-07": [
+      7,
+      9
+    ],
+    "MOCK-08": [
+      10,
+      11
+    ]
+  },
+  "history_columns": [
+    "block_id",
+    "rule_role",
+    "model_role",
+    "role",
+    "review"
+  ],
+  "history": {
+    "206н": [
+      [
+        "p12-retraining",
+        "review",
+        "qualification_date",
+        "review",
+        true
+      ],
+      [
+        "p12-retraining",
+        "experience",
+        "experience",
+        "experience",
+        false
+      ],
+      [
+        "neuro-p22",
+        "periodicity",
+        "periodicity",
+        "periodicity",
+        false
+      ],
+      [
+        "p47",
+        "qualification_date",
+        "qualification_date",
+        "qualification_date",
+        true
+      ],
+      [
+        "p47",
+        "qualification_date",
+        "qualification_date",
+        "qualification_date",
+        true
+      ]
+    ],
+    "515н": [
+      [
+        "p1-item1",
+        "order_period",
+        "order_period",
+        "order_period",
+        true
+      ],
+      [
+        "p1-item1",
+        "order_period",
+        "order_period",
+        "order_period",
+        true
+      ],
+      [
+        "p1-items2-3",
+        "order_period",
+        "order_period",
+        "order_period",
+        true
+      ],
+      [
+        "p1-items2-3",
+        "order_period",
+        "order_period",
+        "order_period",
+        true
+      ],
+      [
+        "p1-items2-3",
+        "order_period",
+        "order_period",
+        "order_period",
+        true
+      ],
+      [
+        "p1-item2",
+        "order_period",
+        "order_period",
+        "order_period",
+        true
+      ],
+      [
+        "p1-item2",
+        "order_period",
+        "order_period",
+        "order_period",
+        true
+      ],
+      [
+        "p1-item3",
+        "order_period",
+        "order_period",
+        "order_period",
+        true
+      ]
+    ],
+    "716н": [
+      [
+        "attestation-one-clause",
+        "training_period",
+        "training_period",
+        "training_period",
+        true
+      ],
+      [
+        "716n-trainee-p1",
+        "training_period",
+        "training_period",
+        "training_period",
+        true
+      ]
+    ],
+    "72н": [
+      [
+        "p6-item23",
+        "training_period",
+        "training_period",
+        "training_period",
+        false
+      ],
+      [
+        "p6-item23",
+        "experience",
+        "experience",
+        "experience",
+        false
+      ],
+      [
+        "p6-item23",
+        "appointment_date",
+        "appointment_date",
+        "appointment_date",
+        true
+      ]
+    ],
+    "83н": [
+      [
+        "83n-pharmacy",
+        "periodicity",
+        "periodicity",
+        "periodicity",
+        false
+      ]
+    ]
+  }
+}

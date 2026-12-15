@@ -8,6 +8,8 @@ import re
 import tempfile
 from pathlib import Path
 
+from .documents import unique_pairs
+
 
 FORMAT = "nav.snapshot.v1"
 _EDUCATION = re.compile(r"(?:Первый|Второй|Третий)УровеньОбразование[12](.*)")
@@ -41,15 +43,8 @@ def _json(value) -> str:
                       separators=(",", ":"))
 
 
-def _unique_pairs(pairs):
-    result = dict(pairs)
-    if len(result) != len(pairs):
-        raise ValueError("Повторяющийся ключ в JSON.")
-    return result
-
-
 def _read(raw: bytes) -> dict:
-    data = json.loads(raw, object_pairs_hook=_unique_pairs)
+    data = json.loads(raw, object_pairs_hook=unique_pairs)
     if not isinstance(data, dict):
         raise ValueError("Ожидается объект JSON.")
     return data
@@ -69,13 +64,19 @@ def _digest(payload: dict) -> str:
     return hashlib.sha256(_json(payload).encode()).hexdigest()
 
 
-def pack(raw: bytes) -> dict:
-    """Retain envelope fields, unrecognised columns and every occurrence in order."""
+def read_export(raw: bytes) -> tuple[dict, list[dict]]:
+    """Check export metadata and separate tabular data from the envelope."""
     header = _read(raw)
     rows = header.pop("Данные", None)
     if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
         raise ValueError("Ожидается массив объектов «Данные».")
     _check_header(header, len(rows))
+    return header, rows
+
+
+def pack(raw: bytes) -> dict:
+    """Retain envelope fields, unrecognised columns and every occurrence in order."""
+    header, rows = read_export(raw)
     fields = list(dict.fromkeys(key for row in rows for key in row))
     roles = [_role(field) for field in fields]
     dictionaries = {role: [] for role in roles}

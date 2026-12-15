@@ -1,7 +1,19 @@
-import clinical from './rules.json' with {type: 'json'}
-import care from './care.json' with {type: 'json'}
+import entries from './rules.json' with {type: 'json'}
 
-export const rules = [...clinical, ...care]
+const moscow = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Moscow'})
+export const today = () => moscow.format(new Date())
+export const shortDate = date => date.split('-').reverse().join('.')
+export function isDate(date) {
+  return typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+    Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date
+}
+
+// Only published rules in force today can supply goals, form choices or routes.
+export function activeRules(data, day) {
+  return isDate(day) ? data.filter(r => r.from <= day && day < r.until) : []
+}
+export const rules = activeRules(entries, today())
+
 export const types = {
   degree: 'Специалитет', college: 'СПО', bachelor: 'Бакалавриат',
   residency: 'Ординатура', internship: 'Интернатура',
@@ -14,21 +26,18 @@ export const status = {
   pending: 'Завершить обучение', check: 'Уточнить данные', other: 'Другой диплом',
   short: 'Недостаточно стажа',
 }
-const order = ['ready', 'pending', 'retrain', 'check', 'short', 'study', 'other']
-const conditions = rules.flatMap(r => r.paths.flat())
-export function optionsFor(type) {
-  const aliases = type === 'internship' || type === 'residency' ? [type, 'training'] : [type]
-  return [...new Set(conditions.filter(c => aliases.includes(c.type)).flatMap(c => c.names))]
-    .sort((a, b) => a.localeCompare(b, 'ru'))
+const order = ['ready', 'pending', 'retrain', 'moreStudy', 'check', 'short', 'study', 'other']
+const choices = new Map()
+for (const step of rules.flatMap(r => r.paths.flat())) {
+  const fields = step.type === 'training' ? ['internship', 'residency'] : [step.type]
+  for (const type of fields) {
+    if (!choices.has(type)) choices.set(type, new Set())
+    for (const name of step.names) choices.get(type).add(name)
+  }
 }
-
-export const today = () => new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Moscow'}).format(new Date())
-export const shortDate = date => date.split('-').reverse().join('.')
-export function isDate(date) {
-  return typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) &&
-    Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date
-}
-export const atDate = date => isDate(date) ? rules.filter(r => r.from <= date && date < r.until) : []
+const options = Object.fromEntries([...choices].map(([type, names]) =>
+  [type, [...names].sort((a, b) => a.localeCompare(b, 'ru'))]))
+export const optionsFor = type => options[type] ?? []
 
 function checkFact(condition, fact, date) {
   if (fact.date && !isDate(fact.date)) return 'unknown'
@@ -93,38 +102,38 @@ function assessPath(path, facts, date) {
   return {steps, related, code, missing: lacks.length}
 }
 
-function comparePaths(a, b) {
-  // An ongoing final step takes priority over starting a new program.
-  // Earlier studies can still leave more steps than a direct retraining route.
-  const unfinished = p => p.code === 'pending' && p.missing > 1
-  if (unfinished(a) && b.code === 'retrain') return 1
-  if (unfinished(b) && a.code === 'retrain') return -1
-  return order.indexOf(a.code) - order.indexOf(b.code) || a.missing - b.missing
+
+// A selected diploma highlights direct routes. A residency highlights only paths
+// that use it. Both views check every mandatory step against the full profile.
+function matches(fact, basis) {
+  return fact?.type === basis.type && fact.name === basis.name
 }
 
-export function evaluate(rule, facts, date) {
-  if (!rule || !isDate(date) || date < rule.from || date >= rule.until) return null
-  const paths = rule.paths.map(p => assessPath(p, facts, date))
-  // Show the most actionable path first, retaining all other ways to reach the goal.
-  paths.sort(comparePaths)
-  return {...rule, paths, code: paths[0].code, related: paths.some(p => p.related)}
+function usesBasis(path, basis) {
+  if (!path.related || !basis) return path.related
+  if (basic.includes(basis.type)) {
+    if (!matches(path.steps[0].fact, basis)) return false
+    const needsPriorTraining = path.steps.slice(1, -1).some(s => s.type === 'training')
+    return !needsPriorTraining || path.code === 'ready'
+  }
+  return path.steps.some(step => matches(step.fact, basis) && step.state === 'done')
 }
 
-const featured = ['cardiology','neurology','aviation','therapy','gastro','allergy','endocrinology','geriatrics']
-export function routesFor(facts, date) {
-  return atDate(date).map(rule => evaluate(rule, facts, date))
-    .sort((a, b) => order.indexOf(a.code) - order.indexOf(b.code) ||
-      featured.indexOf(a.id) - featured.indexOf(b.id) || a.name.localeCompare(b.name, 'ru'))
+function rank(path) {
+  // Finish the last course first, but prefer immediate retraining to several future steps.
+  return order.indexOf(path.code === 'pending' && path.missing > 1 ? 'moreStudy' : path.code)
 }
 
-export function compare(id, left, right) {
-  const pair = [left, right].map(date => atDate(date).find(item => item.id === id))
-  if (pair.some(item => !item)) return null
-  return pair.map((rule, i) => {
-    const prerequisites = item => item.paths.find(p => p.some(s => s.type === 'retraining'))
-      ?.find(s => s.type === 'training')?.names ?? []
-    const names = prerequisites(rule)
-    const other = prerequisites(pair[1-i])
-    return {rule, names, unique: names.filter(name => !other.includes(name))}
-  })
+export function routesFor(facts, basis = null) {
+  const day = today()
+  // A condition may accept several of the person's qualifications.
+  const evidence = basis
+    ? [...facts].sort((a, b) => matches(b, basis) - matches(a, basis))
+    : facts
+  return rules.map(rule => {
+    const paths = rule.paths.map(path => assessPath(path, evidence, day))
+    paths.sort((a, b) => usesBasis(b, basis) - usesBasis(a, basis) ||
+      rank(a) - rank(b) || a.missing - b.missing)
+    return {...rule, paths, code: paths[0].code, related: usesBasis(paths[0], basis)}
+  }).sort((a, b) => order.indexOf(a.code) - order.indexOf(b.code) || a.name.localeCompare(b.name, 'ru'))
 }

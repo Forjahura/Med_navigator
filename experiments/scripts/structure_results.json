@@ -1,0 +1,2876 @@
+{
+  "training": {
+    "format": "qwen3-1.7b-structure-4",
+    "labels": [
+      "all",
+      "any",
+      "review",
+      "all_any",
+      "any_all",
+      "or_and",
+      "and_or"
+    ],
+    "seed": 457,
+    "options": [
+      {
+        "mode": "head",
+        "epochs": 5,
+        "batch": 32,
+        "lr": 0.00018
+      },
+      {
+        "mode": "lora",
+        "epochs": 3,
+        "batch": 4,
+        "lr": 6e-05,
+        "adapter_lr": 1.4e-05
+      }
+    ],
+    "initial_sha256": "38dc651cddb25895174f1b83a2414a443a3b73e9fc08c5177bb341d79a958fb4",
+    "selected": [
+      "lora",
+      3
+    ],
+    "history": [
+      {
+        "mode": "head",
+        "epoch": 1,
+        "loss": 1.014818,
+        "valid": {
+          "correct": 42,
+          "concrete": 42,
+          "incorrect_concrete": 9,
+          "unresolved": 0,
+          "profiles": 312,
+          "negative": 156,
+          "positive": 156,
+          "answered": 312,
+          "false_allow": 16,
+          "false_reject": 8,
+          "overreach": 0,
+          "nested": 24,
+          "nested_correct": 17,
+          "correct_profiles": 288,
+          "n": 51,
+          "by_class": {
+            "all": [
+              7,
+              9
+            ],
+            "any": [
+              9,
+              9
+            ],
+            "all_any": [
+              6,
+              6
+            ],
+            "any_all": [
+              3,
+              6
+            ],
+            "or_and": [
+              2,
+              6
+            ],
+            "and_or": [
+              6,
+              6
+            ],
+            "review": [
+              9,
+              9
+            ]
+          },
+          "macro_recall": 0.801587,
+          "false_rate": 0.102564,
+          "score": 0.6990232
+        },
+        "changed_lora": 0,
+        "nonzero_gradients": 2,
+        "seconds": 25.5
+      },
+      {
+        "mode": "head",
+        "epoch": 2,
+        "loss": 0.051044,
+        "valid": {
+          "correct": 44,
+          "concrete": 43,
+          "incorrect_concrete": 7,
+          "unresolved": 0,
+          "profiles": 312,
+          "negative": 156,
+          "positive": 156,
+          "answered": 312,
+          "false_allow": 24,
+          "false_reject": 2,
+          "overreach": 1,
+          "nested": 24,
+          "nested_correct": 22,
+          "correct_profiles": 286,
+          "n": 51,
+          "by_class": {
+            "all": [
+              5,
+              9
+            ],
+            "any": [
+              9,
+              9
+            ],
+            "all_any": [
+              6,
+              6
+            ],
+            "any_all": [
+              5,
+              6
+            ],
+            "or_and": [
+              6,
+              6
+            ],
+            "and_or": [
+              5,
+              6
+            ],
+            "review": [
+              8,
+              9
+            ]
+          },
+          "macro_recall": 0.873016,
+          "false_rate": 0.153846,
+          "score": 0.7191697
+        },
+        "changed_lora": 0,
+        "nonzero_gradients": 2,
+        "seconds": 27.0
+      },
+      {
+        "mode": "head",
+        "epoch": 3,
+        "loss": 0.008225,
+        "valid": {
+          "correct": 45,
+          "concrete": 43,
+          "incorrect_concrete": 6,
+          "unresolved": 0,
+          "profiles": 312,
+          "negative": 156,
+          "positive": 156,
+          "answered": 312,
+          "false_allow": 14,
+          "false_reject": 2,
+          "overreach": 1,
+          "nested": 24,
+          "nested_correct": 21,
+          "correct_profiles": 296,
+          "n": 51,
+          "by_class": {
+            "all": [
+              7,
+              9
+            ],
+            "any": [
+              9,
+              9
+            ],
+            "all_any": [
+              6,
+              6
+            ],
+            "any_all": [
+              4,
+              6
+            ],
+            "or_and": [
+              6,
+              6
+            ],
+            "and_or": [
+              5,
+              6
+            ],
+            "review": [
+              8,
+              9
+            ]
+          },
+          "macro_recall": 0.880952,
+          "false_rate": 0.089744,
+          "score": 0.7912088
+        },
+        "changed_lora": 0,
+        "nonzero_gradients": 2,
+        "seconds": 28.7
+      },
+      {
+        "mode": "head",
+        "epoch": 4,
+        "loss": 0.001235,
+        "valid": {
+          "correct": 44,
+          "concrete": 43,
+          "incorrect_concrete": 7,
+          "unresolved": 0,
+          "profiles": 312,
+          "negative": 156,
+          "positive": 156,
+          "answered": 312,
+          "false_allow": 14,
+          "false_reject": 6,
+          "overreach": 1,
+          "nested": 24,
+          "nested_correct": 21,
+          "correct_profiles": 292,
+          "n": 51,
+          "by_class": {
+            "all": [
+              7,
+              9
+            ],
+            "any": [
+              8,
+              9
+            ],
+            "all_any": [
+              6,
+              6
+            ],
+            "any_all": [
+              4,
+              6
+            ],
+            "or_and": [
+              6,
+              6
+            ],
+            "and_or": [
+              5,
+              6
+            ],
+            "review": [
+              8,
+              9
+            ]
+          },
+          "macro_recall": 0.865079,
+          "false_rate": 0.089744,
+          "score": 0.7753358
+        },
+        "changed_lora": 0,
+        "nonzero_gradients": 2,
+        "seconds": 30.4
+      },
+      {
+        "mode": "head",
+        "epoch": 5,
+        "loss": 0.000467,
+        "valid": {
+          "correct": 43,
+          "concrete": 43,
+          "incorrect_concrete": 8,
+          "unresolved": 0,
+          "profiles": 312,
+          "negative": 156,
+          "positive": 156,
+          "answered": 312,
+          "false_allow": 18,
+          "false_reject": 8,
+          "overreach": 1,
+          "nested": 24,
+          "nested_correct": 21,
+          "correct_profiles": 286,
+          "n": 51,
+          "by_class": {
+            "all": [
+              6,
+              9
+            ],
+            "any": [
+              8,
+              9
+            ],
+            "all_any": [
+              6,
+              6
+            ],
+            "any_all": [
+              5,
+              6
+            ],
+            "or_and": [
+              5,
+              6
+            ],
+            "and_or": [
+              5,
+              6
+            ],
+            "review": [
+              8,
+              9
+            ]
+          },
+          "macro_recall": 0.849206,
+          "false_rate": 0.115385,
+          "score": 0.7338217
+        },
+        "changed_lora": 0,
+        "nonzero_gradients": 2,
+        "seconds": 32.1
+      },
+      {
+        "mode": "lora",
+        "epoch": 1,
+        "loss": 0.003478,
+        "valid": {
+          "correct": 44,
+          "concrete": 41,
+          "incorrect_concrete": 6,
+          "unresolved": 8,
+          "profiles": 312,
+          "negative": 156,
+          "positive": 156,
+          "answered": 304,
+          "false_allow": 16,
+          "false_reject": 6,
+          "overreach": 0,
+          "nested": 24,
+          "nested_correct": 20,
+          "correct_profiles": 282,
+          "n": 51,
+          "by_class": {
+            "all": [
+              6,
+              9
+            ],
+            "any": [
+              9,
+              9
+            ],
+            "all_any": [
+              6,
+              6
+            ],
+            "any_all": [
+              5,
+              6
+            ],
+            "or_and": [
+              3,
+              6
+            ],
+            "and_or": [
+              6,
+              6
+            ],
+            "review": [
+              9,
+              9
+            ]
+          },
+          "macro_recall": 0.857143,
+          "false_rate": 0.102564,
+          "score": 0.7545788
+        },
+        "changed_lora": 16,
+        "nonzero_gradients": 18,
+        "seconds": 87.3
+      },
+      {
+        "mode": "lora",
+        "epoch": 2,
+        "loss": 0.000106,
+        "valid": {
+          "correct": 44,
+          "concrete": 42,
+          "incorrect_concrete": 7,
+          "unresolved": 0,
+          "profiles": 312,
+          "negative": 156,
+          "positive": 156,
+          "answered": 312,
+          "false_allow": 20,
+          "false_reject": 6,
+          "overreach": 0,
+          "nested": 24,
+          "nested_correct": 20,
+          "correct_profiles": 286,
+          "n": 51,
+          "by_class": {
+            "all": [
+              6,
+              9
+            ],
+            "any": [
+              9,
+              9
+            ],
+            "all_any": [
+              6,
+              6
+            ],
+            "any_all": [
+              5,
+              6
+            ],
+            "or_and": [
+              5,
+              6
+            ],
+            "and_or": [
+              4,
+              6
+            ],
+            "review": [
+              9,
+              9
+            ]
+          },
+          "macro_recall": 0.857143,
+          "false_rate": 0.128205,
+          "score": 0.7289377
+        },
+        "changed_lora": 16,
+        "nonzero_gradients": 18,
+        "seconds": 142.9
+      },
+      {
+        "mode": "lora",
+        "epoch": 3,
+        "loss": 2.2e-05,
+        "valid": {
+          "correct": 45,
+          "concrete": 42,
+          "incorrect_concrete": 6,
+          "unresolved": 0,
+          "profiles": 312,
+          "negative": 156,
+          "positive": 156,
+          "answered": 312,
+          "false_allow": 6,
+          "false_reject": 10,
+          "overreach": 0,
+          "nested": 24,
+          "nested_correct": 19,
+          "correct_profiles": 296,
+          "n": 51,
+          "by_class": {
+            "all": [
+              8,
+              9
+            ],
+            "any": [
+              9,
+              9
+            ],
+            "all_any": [
+              6,
+              6
+            ],
+            "any_all": [
+              6,
+              6
+            ],
+            "or_and": [
+              3,
+              6
+            ],
+            "and_or": [
+              4,
+              6
+            ],
+            "review": [
+              9,
+              9
+            ]
+          },
+          "macro_recall": 0.865079,
+          "false_rate": 0.038462,
+          "score": 0.8266178
+        },
+        "changed_lora": 16,
+        "nonzero_gradients": 18,
+        "seconds": 196.0
+      }
+    ],
+    "protocol_sha256": "1dcd08f7cf1815c212dc97d552fc4f920b95683fecfcd9d285a239a9866f0b51",
+    "base_sha256": "0e86d9677e519323849eac1bc272caae88567a481ff188c431f70be543d9995f",
+    "sha256": "20126bf57ed52f55c5537ecf0ed9df868197e5be4de077ce9e3bd8ec06153105",
+    "training": 848,
+    "real_train": 38,
+    "dataset_sha256": {
+      "train": "c8040c2d2ecedd280e53fb009a5aeb0ab9d368c7d7ac8bed1b0d637ba51c3dfd",
+      "valid": "4ee783c1d0c41825358d1d5a4ee8b8b6a3265c353815fcc75d618a0afa182322"
+    },
+    "real_weight": 3,
+    "peak_mib": 951.3
+  },
+  "control_hashes": {
+    "logic_control": "a968eb6f8a70de2e701c1b58e25c6b289a2d5fc32f73a78a9e2c9cc1d1bcca5f",
+    "table_control": "2a2932ec96a0f79c37ebbfefe7c87229ea7f8984f0948c9fbb63b4d8a2d82b93"
+  },
+  "scan_sha256": "9dfb4e971f39e9a3549d9622a4000a000d96030c8e6c0e635458872ec5cd2b40",
+  "cues_sha256": "f9abd477f8d08f80d27c34df1700e0f9762cbe9a60a7f71e27877288308f6242",
+  "excluded": [
+    {
+      "id": "table_control-0004",
+      "reason": [
+        "ambiguous_comma"
+      ]
+    }
+  ],
+  "results": {
+    "logic_control": {
+      "metrics": {
+        "pairs": {
+          "correct": 35,
+          "concrete": 33,
+          "incorrect_concrete": 11,
+          "unresolved": 336,
+          "profiles": 528,
+          "negative": 264,
+          "positive": 264,
+          "answered": 192,
+          "false_allow": 22,
+          "false_reject": 0,
+          "overreach": 3,
+          "nested": 40,
+          "nested_correct": 2,
+          "correct_profiles": 170,
+          "n": 88,
+          "by_class": {
+            "all": [
+              8,
+              16
+            ],
+            "any": [
+              12,
+              16
+            ],
+            "all_any": [
+              0,
+              10
+            ],
+            "any_all": [
+              2,
+              10
+            ],
+            "or_and": [
+              0,
+              10
+            ],
+            "and_or": [
+              0,
+              10
+            ],
+            "review": [
+              13,
+              16
+            ]
+          },
+          "macro_recall": 0.323214,
+          "false_rate": 0.083333,
+          "score": 0.239881
+        },
+        "direct": {
+          "correct": 64,
+          "concrete": 64,
+          "incorrect_concrete": 14,
+          "unresolved": 76,
+          "profiles": 528,
+          "negative": 264,
+          "positive": 264,
+          "answered": 452,
+          "false_allow": 18,
+          "false_reject": 18,
+          "overreach": 2,
+          "nested": 40,
+          "nested_correct": 21,
+          "correct_profiles": 416,
+          "n": 88,
+          "by_class": {
+            "all": [
+              13,
+              16
+            ],
+            "any": [
+              16,
+              16
+            ],
+            "all_any": [
+              6,
+              10
+            ],
+            "any_all": [
+              6,
+              10
+            ],
+            "or_and": [
+              5,
+              10
+            ],
+            "and_or": [
+              4,
+              10
+            ],
+            "review": [
+              14,
+              16
+            ]
+          },
+          "macro_recall": 0.683929,
+          "false_rate": 0.068182,
+          "score": 0.6157468
+        },
+        "explicit": {
+          "correct": 34,
+          "concrete": 19,
+          "incorrect_concrete": 1,
+          "unresolved": 412,
+          "profiles": 528,
+          "negative": 264,
+          "positive": 264,
+          "answered": 116,
+          "false_allow": 0,
+          "false_reject": 2,
+          "overreach": 0,
+          "nested": 40,
+          "nested_correct": 2,
+          "correct_profiles": 114,
+          "n": 88,
+          "by_class": {
+            "all": [
+              6,
+              16
+            ],
+            "any": [
+              10,
+              16
+            ],
+            "all_any": [
+              0,
+              10
+            ],
+            "any_all": [
+              1,
+              10
+            ],
+            "or_and": [
+              0,
+              10
+            ],
+            "and_or": [
+              1,
+              10
+            ],
+            "review": [
+              16,
+              16
+            ]
+          },
+          "macro_recall": 0.314286,
+          "false_rate": 0.0,
+          "score": 0.3142857
+        },
+        "confirmed": {
+          "correct": 33,
+          "concrete": 17,
+          "incorrect_concrete": 0,
+          "unresolved": 424,
+          "profiles": 528,
+          "negative": 264,
+          "positive": 264,
+          "answered": 104,
+          "false_allow": 0,
+          "false_reject": 0,
+          "overreach": 0,
+          "nested": 40,
+          "nested_correct": 2,
+          "correct_profiles": 104,
+          "n": 88,
+          "by_class": {
+            "all": [
+              5,
+              16
+            ],
+            "any": [
+              10,
+              16
+            ],
+            "all_any": [
+              0,
+              10
+            ],
+            "any_all": [
+              1,
+              10
+            ],
+            "or_and": [
+              0,
+              10
+            ],
+            "and_or": [
+              1,
+              10
+            ],
+            "review": [
+              16,
+              16
+            ]
+          },
+          "macro_recall": 0.305357,
+          "false_rate": 0.0,
+          "score": 0.3053571
+        }
+      },
+      "answers": [
+        {
+          "id": "logic_control-0001",
+          "family": "blind_ward",
+          "size": 3,
+          "expected": "all",
+          "prior_votes": [
+            "all",
+            "review",
+            "all"
+          ],
+          "pairs": "review",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0002",
+          "family": "blind_ward",
+          "size": 3,
+          "expected": "any",
+          "prior_votes": [
+            "any",
+            "any",
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any",
+          "explicit": "any",
+          "confirmed": "any"
+        },
+        {
+          "id": "logic_control-0003",
+          "family": "blind_ward",
+          "size": 3,
+          "expected": "all_any",
+          "prior_votes": [
+            "review",
+            "any",
+            "any"
+          ],
+          "pairs": "review",
+          "direct": "all_any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0004",
+          "family": "blind_ward",
+          "size": 3,
+          "expected": "any_all",
+          "prior_votes": [
+            "any",
+            "all",
+            "all"
+          ],
+          "pairs": "any_all",
+          "direct": "any_all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0005",
+          "family": "blind_ward",
+          "size": 3,
+          "expected": "or_and",
+          "prior_votes": [
+            "all",
+            "review",
+            "all"
+          ],
+          "pairs": "review",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0006",
+          "family": "blind_ward",
+          "size": 3,
+          "expected": "and_or",
+          "prior_votes": [
+            "all",
+            "review",
+            "exception"
+          ],
+          "pairs": "review",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0007",
+          "family": "blind_ward",
+          "size": 3,
+          "expected": "review",
+          "prior_votes": [
+            "review",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0008",
+          "family": "blind_pharmacy_table",
+          "size": 3,
+          "expected": "all",
+          "prior_votes": [
+            "all",
+            "all",
+            "all"
+          ],
+          "pairs": "all",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0009",
+          "family": "blind_pharmacy_table",
+          "size": 3,
+          "expected": "any",
+          "prior_votes": [
+            "any",
+            "any",
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0010",
+          "family": "blind_pharmacy_table",
+          "size": 3,
+          "expected": "all_any",
+          "prior_votes": [
+            "review",
+            "review",
+            "any"
+          ],
+          "pairs": "review",
+          "direct": "all_any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0011",
+          "family": "blind_pharmacy_table",
+          "size": 3,
+          "expected": "any_all",
+          "prior_votes": [
+            "any",
+            "all",
+            "all"
+          ],
+          "pairs": "any_all",
+          "direct": "any_all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0012",
+          "family": "blind_pharmacy_table",
+          "size": 3,
+          "expected": "or_and",
+          "prior_votes": [
+            "any",
+            "any",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "or_and",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0013",
+          "family": "blind_pharmacy_table",
+          "size": 3,
+          "expected": "and_or",
+          "prior_votes": [
+            "review",
+            "review",
+            "any"
+          ],
+          "pairs": "review",
+          "direct": "and_or",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0014",
+          "family": "blind_pharmacy_table",
+          "size": 3,
+          "expected": "review",
+          "prior_votes": [
+            "any",
+            "review",
+            "all"
+          ],
+          "pairs": "review",
+          "direct": "any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0015",
+          "family": "blind_second_stage",
+          "size": 3,
+          "expected": "all",
+          "prior_votes": [
+            "all",
+            "all",
+            "all"
+          ],
+          "pairs": "all",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0016",
+          "family": "blind_second_stage",
+          "size": 3,
+          "expected": "any",
+          "prior_votes": [
+            "any",
+            "any",
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any",
+          "explicit": "any",
+          "confirmed": "any"
+        },
+        {
+          "id": "logic_control-0017",
+          "family": "blind_second_stage",
+          "size": 3,
+          "expected": "all_any",
+          "prior_votes": [
+            "any",
+            "any",
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0018",
+          "family": "blind_second_stage",
+          "size": 3,
+          "expected": "any_all",
+          "prior_votes": [
+            "any",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "or_and",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0019",
+          "family": "blind_second_stage",
+          "size": 3,
+          "expected": "or_and",
+          "prior_votes": [
+            "any",
+            "any",
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "or_and",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0020",
+          "family": "blind_second_stage",
+          "size": 3,
+          "expected": "and_or",
+          "prior_votes": [
+            "any",
+            "any",
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "and_or",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0021",
+          "family": "blind_second_stage",
+          "size": 3,
+          "expected": "review",
+          "prior_votes": [
+            "review",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0022",
+          "family": "blind_field_training",
+          "size": 3,
+          "expected": "all",
+          "prior_votes": [
+            "all",
+            "review",
+            "all"
+          ],
+          "pairs": "review",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0023",
+          "family": "blind_field_training",
+          "size": 3,
+          "expected": "any",
+          "prior_votes": [
+            "any",
+            "any",
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any",
+          "explicit": "any",
+          "confirmed": "any"
+        },
+        {
+          "id": "logic_control-0024",
+          "family": "blind_field_training",
+          "size": 3,
+          "expected": "all_any",
+          "prior_votes": [
+            "review",
+            "review",
+            "any"
+          ],
+          "pairs": "review",
+          "direct": "all_any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0025",
+          "family": "blind_field_training",
+          "size": 3,
+          "expected": "any_all",
+          "prior_votes": [
+            "any",
+            "any",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "any_all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0026",
+          "family": "blind_field_training",
+          "size": 3,
+          "expected": "or_and",
+          "prior_votes": [
+            "review",
+            "review",
+            "any"
+          ],
+          "pairs": "review",
+          "direct": "all_any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0027",
+          "family": "blind_field_training",
+          "size": 3,
+          "expected": "and_or",
+          "prior_votes": [
+            "all",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0028",
+          "family": "blind_field_training",
+          "size": 3,
+          "expected": "review",
+          "prior_votes": [
+            "review",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0029",
+          "family": "blind_portfolio",
+          "size": 3,
+          "expected": "all",
+          "prior_votes": [
+            "review",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0030",
+          "family": "blind_portfolio",
+          "size": 3,
+          "expected": "any",
+          "prior_votes": [
+            "any",
+            "any",
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any",
+          "explicit": "any",
+          "confirmed": "any"
+        },
+        {
+          "id": "logic_control-0031",
+          "family": "blind_portfolio",
+          "size": 3,
+          "expected": "all_any",
+          "prior_votes": [
+            "review",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0032",
+          "family": "blind_portfolio",
+          "size": 3,
+          "expected": "any_all",
+          "prior_votes": [
+            "any",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0033",
+          "family": "blind_portfolio",
+          "size": 3,
+          "expected": "or_and",
+          "prior_votes": [
+            "review",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0034",
+          "family": "blind_portfolio",
+          "size": 3,
+          "expected": "and_or",
+          "prior_votes": [
+            "any",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0035",
+          "family": "blind_portfolio",
+          "size": 3,
+          "expected": "review",
+          "prior_votes": [
+            "review",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0036",
+          "family": "blind_registry",
+          "size": 3,
+          "expected": "all",
+          "prior_votes": [
+            "all",
+            "all",
+            "any"
+          ],
+          "pairs": "all_any",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0037",
+          "family": "blind_registry",
+          "size": 3,
+          "expected": "any",
+          "prior_votes": [
+            "any",
+            "review",
+            "any"
+          ],
+          "pairs": "review",
+          "direct": "any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0038",
+          "family": "blind_registry",
+          "size": 3,
+          "expected": "all_any",
+          "prior_votes": [
+            "review",
+            "review",
+            "any"
+          ],
+          "pairs": "review",
+          "direct": "all_any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0039",
+          "family": "blind_registry",
+          "size": 3,
+          "expected": "any_all",
+          "prior_votes": [
+            "any",
+            "any",
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any_all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0040",
+          "family": "blind_registry",
+          "size": 3,
+          "expected": "or_and",
+          "prior_votes": [
+            "review",
+            "review",
+            "any"
+          ],
+          "pairs": "review",
+          "direct": "or_and",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0041",
+          "family": "blind_registry",
+          "size": 3,
+          "expected": "and_or",
+          "prior_votes": [
+            "review",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "and_or",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0042",
+          "family": "blind_registry",
+          "size": 3,
+          "expected": "review",
+          "prior_votes": [
+            "all",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0043",
+          "family": "blind_pharmacy_numbers",
+          "size": 3,
+          "expected": "all",
+          "prior_votes": [
+            "review",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0044",
+          "family": "blind_pharmacy_numbers",
+          "size": 3,
+          "expected": "any",
+          "prior_votes": [
+            "any",
+            "review",
+            "any"
+          ],
+          "pairs": "review",
+          "direct": "any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0045",
+          "family": "blind_pharmacy_numbers",
+          "size": 3,
+          "expected": "all_any",
+          "prior_votes": [
+            "review",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0046",
+          "family": "blind_pharmacy_numbers",
+          "size": 3,
+          "expected": "any_all",
+          "prior_votes": [
+            "review",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0047",
+          "family": "blind_pharmacy_numbers",
+          "size": 3,
+          "expected": "or_and",
+          "prior_votes": [
+            "any",
+            "review",
+            "any"
+          ],
+          "pairs": "review",
+          "direct": "any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0048",
+          "family": "blind_pharmacy_numbers",
+          "size": 3,
+          "expected": "and_or",
+          "prior_votes": [
+            "any",
+            "review",
+            "any"
+          ],
+          "pairs": "review",
+          "direct": "any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0049",
+          "family": "blind_pharmacy_numbers",
+          "size": 3,
+          "expected": "review",
+          "prior_votes": [
+            "review",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0050",
+          "family": "blind_hours",
+          "size": 3,
+          "expected": "all",
+          "prior_votes": [
+            "all",
+            "review",
+            "all"
+          ],
+          "pairs": "review",
+          "direct": "all",
+          "explicit": "all",
+          "confirmed": "all"
+        },
+        {
+          "id": "logic_control-0051",
+          "family": "blind_hours",
+          "size": 3,
+          "expected": "any",
+          "prior_votes": [
+            "any",
+            "any",
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any",
+          "explicit": "and_or",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0052",
+          "family": "blind_hours",
+          "size": 3,
+          "expected": "all_any",
+          "prior_votes": [
+            "review",
+            "review",
+            "any"
+          ],
+          "pairs": "review",
+          "direct": "all_any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0053",
+          "family": "blind_hours",
+          "size": 3,
+          "expected": "any_all",
+          "prior_votes": [
+            "any",
+            "any",
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any_all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0054",
+          "family": "blind_hours",
+          "size": 3,
+          "expected": "or_and",
+          "prior_votes": [
+            "any",
+            "any",
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "or_and",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0055",
+          "family": "blind_hours",
+          "size": 3,
+          "expected": "and_or",
+          "prior_votes": [
+            "any",
+            "any",
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0056",
+          "family": "blind_hours",
+          "size": 3,
+          "expected": "review",
+          "prior_votes": [
+            "review",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0057",
+          "family": "blind_nursing_experience",
+          "size": 3,
+          "expected": "all",
+          "prior_votes": [
+            "all",
+            "exception",
+            "all"
+          ],
+          "pairs": "review",
+          "direct": "all",
+          "explicit": "all",
+          "confirmed": "all"
+        },
+        {
+          "id": "logic_control-0058",
+          "family": "blind_nursing_experience",
+          "size": 3,
+          "expected": "any",
+          "prior_votes": [
+            "any",
+            "exception",
+            "any"
+          ],
+          "pairs": "review",
+          "direct": "any",
+          "explicit": "any",
+          "confirmed": "any"
+        },
+        {
+          "id": "logic_control-0059",
+          "family": "blind_nursing_experience",
+          "size": 3,
+          "expected": "all_any",
+          "prior_votes": [
+            "any",
+            "review",
+            "any"
+          ],
+          "pairs": "review",
+          "direct": "all_any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0060",
+          "family": "blind_nursing_experience",
+          "size": 3,
+          "expected": "any_all",
+          "prior_votes": [
+            "any",
+            "review",
+            "all"
+          ],
+          "pairs": "review",
+          "direct": "any_all",
+          "explicit": "any_all",
+          "confirmed": "any_all"
+        },
+        {
+          "id": "logic_control-0061",
+          "family": "blind_nursing_experience",
+          "size": 3,
+          "expected": "or_and",
+          "prior_votes": [
+            "any",
+            "review",
+            "any"
+          ],
+          "pairs": "review",
+          "direct": "or_and",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0062",
+          "family": "blind_nursing_experience",
+          "size": 3,
+          "expected": "and_or",
+          "prior_votes": [
+            "any",
+            "review",
+            "any"
+          ],
+          "pairs": "review",
+          "direct": "and_or",
+          "explicit": "and_or",
+          "confirmed": "and_or"
+        },
+        {
+          "id": "logic_control-0063",
+          "family": "blind_nursing_experience",
+          "size": 3,
+          "expected": "review",
+          "prior_votes": [
+            "exception",
+            "review",
+            "exception"
+          ],
+          "pairs": "review",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0064",
+          "family": "blind_qualification_table",
+          "size": 3,
+          "expected": "all",
+          "prior_votes": [
+            "any",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0065",
+          "family": "blind_qualification_table",
+          "size": 3,
+          "expected": "any",
+          "prior_votes": [
+            "any",
+            "review",
+            "any"
+          ],
+          "pairs": "review",
+          "direct": "any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0066",
+          "family": "blind_qualification_table",
+          "size": 3,
+          "expected": "all_any",
+          "prior_votes": [
+            "any",
+            "review",
+            "any"
+          ],
+          "pairs": "review",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0067",
+          "family": "blind_qualification_table",
+          "size": 3,
+          "expected": "any_all",
+          "prior_votes": [
+            "any",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0068",
+          "family": "blind_qualification_table",
+          "size": 3,
+          "expected": "or_and",
+          "prior_votes": [
+            "review",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0069",
+          "family": "blind_qualification_table",
+          "size": 3,
+          "expected": "and_or",
+          "prior_votes": [
+            "review",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0070",
+          "family": "blind_qualification_table",
+          "size": 3,
+          "expected": "review",
+          "prior_votes": [
+            "review",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0071",
+          "family": "blind_pair_admission",
+          "size": 2,
+          "expected": "all",
+          "prior_votes": [
+            "all"
+          ],
+          "pairs": "all",
+          "direct": "all",
+          "explicit": "all",
+          "confirmed": "all"
+        },
+        {
+          "id": "logic_control-0072",
+          "family": "blind_pair_admission",
+          "size": 2,
+          "expected": "any",
+          "prior_votes": [
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any",
+          "explicit": "any",
+          "confirmed": "any"
+        },
+        {
+          "id": "logic_control-0073",
+          "family": "blind_pair_admission",
+          "size": 2,
+          "expected": "review",
+          "prior_votes": [
+            "all"
+          ],
+          "pairs": "all",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0074",
+          "family": "blind_pair_courses",
+          "size": 2,
+          "expected": "all",
+          "prior_votes": [
+            "all"
+          ],
+          "pairs": "all",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0075",
+          "family": "blind_pair_courses",
+          "size": 2,
+          "expected": "any",
+          "prior_votes": [
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0076",
+          "family": "blind_pair_courses",
+          "size": 2,
+          "expected": "review",
+          "prior_votes": [
+            "replaces"
+          ],
+          "pairs": "review",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0077",
+          "family": "blind_pair_internship",
+          "size": 2,
+          "expected": "all",
+          "prior_votes": [
+            "all"
+          ],
+          "pairs": "all",
+          "direct": "review",
+          "explicit": "all",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0078",
+          "family": "blind_pair_internship",
+          "size": 2,
+          "expected": "any",
+          "prior_votes": [
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any",
+          "explicit": "any",
+          "confirmed": "any"
+        },
+        {
+          "id": "logic_control-0079",
+          "family": "blind_pair_internship",
+          "size": 2,
+          "expected": "review",
+          "prior_votes": [
+            "all"
+          ],
+          "pairs": "all",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0080",
+          "family": "blind_pair_seniority",
+          "size": 2,
+          "expected": "all",
+          "prior_votes": [
+            "all"
+          ],
+          "pairs": "all",
+          "direct": "all",
+          "explicit": "all",
+          "confirmed": "all"
+        },
+        {
+          "id": "logic_control-0081",
+          "family": "blind_pair_seniority",
+          "size": 2,
+          "expected": "any",
+          "prior_votes": [
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any",
+          "explicit": "any",
+          "confirmed": "any"
+        },
+        {
+          "id": "logic_control-0082",
+          "family": "blind_pair_seniority",
+          "size": 2,
+          "expected": "review",
+          "prior_votes": [
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0083",
+          "family": "blind_pair_documents",
+          "size": 2,
+          "expected": "all",
+          "prior_votes": [
+            "all"
+          ],
+          "pairs": "all",
+          "direct": "all",
+          "explicit": "all",
+          "confirmed": "all"
+        },
+        {
+          "id": "logic_control-0084",
+          "family": "blind_pair_documents",
+          "size": 2,
+          "expected": "any",
+          "prior_votes": [
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any",
+          "explicit": "any",
+          "confirmed": "any"
+        },
+        {
+          "id": "logic_control-0085",
+          "family": "blind_pair_documents",
+          "size": 2,
+          "expected": "review",
+          "prior_votes": [
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0086",
+          "family": "blind_pair_programs",
+          "size": 2,
+          "expected": "all",
+          "prior_votes": [
+            "all"
+          ],
+          "pairs": "all",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "logic_control-0087",
+          "family": "blind_pair_programs",
+          "size": 2,
+          "expected": "any",
+          "prior_votes": [
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any",
+          "explicit": "any",
+          "confirmed": "any"
+        },
+        {
+          "id": "logic_control-0088",
+          "family": "blind_pair_programs",
+          "size": 2,
+          "expected": "review",
+          "prior_votes": [
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        }
+      ]
+    },
+    "table_control": {
+      "metrics": {
+        "pairs": {
+          "correct": 3,
+          "concrete": 7,
+          "incorrect_concrete": 4,
+          "unresolved": 108,
+          "profiles": 148,
+          "negative": 102,
+          "positive": 46,
+          "answered": 40,
+          "false_allow": 14,
+          "false_reject": 0,
+          "overreach": 0,
+          "nested": 11,
+          "nested_correct": 0,
+          "correct_profiles": 26,
+          "n": 22,
+          "by_class": {
+            "any_all": [
+              0,
+              6
+            ],
+            "all": [
+              2,
+              10
+            ],
+            "all_any": [
+              0,
+              5
+            ],
+            "any": [
+              1,
+              1
+            ]
+          },
+          "macro_recall": 0.3,
+          "false_rate": 0.137255,
+          "score": 0.1627451
+        },
+        "direct": {
+          "correct": 17,
+          "concrete": 21,
+          "incorrect_concrete": 4,
+          "unresolved": 4,
+          "profiles": 148,
+          "negative": 102,
+          "positive": 46,
+          "answered": 144,
+          "false_allow": 10,
+          "false_reject": 0,
+          "overreach": 0,
+          "nested": 11,
+          "nested_correct": 9,
+          "correct_profiles": 134,
+          "n": 22,
+          "by_class": {
+            "any_all": [
+              4,
+              6
+            ],
+            "all": [
+              7,
+              10
+            ],
+            "all_any": [
+              5,
+              5
+            ],
+            "any": [
+              1,
+              1
+            ]
+          },
+          "macro_recall": 0.841667,
+          "false_rate": 0.098039,
+          "score": 0.7436275
+        },
+        "explicit": {
+          "correct": 9,
+          "concrete": 9,
+          "incorrect_concrete": 0,
+          "unresolved": 84,
+          "profiles": 148,
+          "negative": 102,
+          "positive": 46,
+          "answered": 64,
+          "false_allow": 0,
+          "false_reject": 0,
+          "overreach": 0,
+          "nested": 11,
+          "nested_correct": 5,
+          "correct_profiles": 64,
+          "n": 22,
+          "by_class": {
+            "any_all": [
+              4,
+              6
+            ],
+            "all": [
+              3,
+              10
+            ],
+            "all_any": [
+              1,
+              5
+            ],
+            "any": [
+              1,
+              1
+            ]
+          },
+          "macro_recall": 0.541667,
+          "false_rate": 0.0,
+          "score": 0.5416667
+        },
+        "confirmed": {
+          "correct": 6,
+          "concrete": 6,
+          "incorrect_concrete": 0,
+          "unresolved": 108,
+          "profiles": 148,
+          "negative": 102,
+          "positive": 46,
+          "answered": 40,
+          "false_allow": 0,
+          "false_reject": 0,
+          "overreach": 0,
+          "nested": 11,
+          "nested_correct": 4,
+          "correct_profiles": 40,
+          "n": 22,
+          "by_class": {
+            "any_all": [
+              3,
+              6
+            ],
+            "all": [
+              1,
+              10
+            ],
+            "all_any": [
+              1,
+              5
+            ],
+            "any": [
+              1,
+              1
+            ]
+          },
+          "macro_recall": 0.45,
+          "false_rate": 0.0,
+          "score": 0.45
+        }
+      },
+      "answers": [
+        {
+          "id": "table_control-0001",
+          "family": "real436_030_1",
+          "size": 3,
+          "expected": "any_all",
+          "prior_votes": [
+            "any",
+            "any",
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any_all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "table_control-0002",
+          "family": "real436_067_1",
+          "size": 3,
+          "expected": "any_all",
+          "prior_votes": [
+            "any",
+            "review",
+            "replaces"
+          ],
+          "pairs": "review",
+          "direct": "any_all",
+          "explicit": "any_all",
+          "confirmed": "any_all"
+        },
+        {
+          "id": "table_control-0003",
+          "family": "real436_069_1",
+          "size": 3,
+          "expected": "any_all",
+          "prior_votes": [
+            "any",
+            "any",
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "or_and",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "table_control-0005",
+          "family": "real436_072_1",
+          "size": 3,
+          "expected": "all",
+          "prior_votes": [
+            "review",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "all_any",
+          "explicit": "all",
+          "confirmed": "review"
+        },
+        {
+          "id": "table_control-0006",
+          "family": "real436_074_1",
+          "size": 2,
+          "expected": "all",
+          "prior_votes": [
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "table_control-0007",
+          "family": "real436_080_1",
+          "size": 3,
+          "expected": "all_any",
+          "prior_votes": [
+            "replaces",
+            "review",
+            "any"
+          ],
+          "pairs": "review",
+          "direct": "all_any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "table_control-0008",
+          "family": "real436_090_1",
+          "size": 3,
+          "expected": "all",
+          "prior_votes": [
+            "review",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "all_any",
+          "explicit": "all",
+          "confirmed": "review"
+        },
+        {
+          "id": "table_control-0009",
+          "family": "real436_121_1",
+          "size": 3,
+          "expected": "all_any",
+          "prior_votes": [
+            "review",
+            "review",
+            "any"
+          ],
+          "pairs": "review",
+          "direct": "all_any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "table_control-0010",
+          "family": "real436_132_1",
+          "size": 3,
+          "expected": "any_all",
+          "prior_votes": [
+            "any",
+            "review",
+            "replaces"
+          ],
+          "pairs": "review",
+          "direct": "any_all",
+          "explicit": "any_all",
+          "confirmed": "any_all"
+        },
+        {
+          "id": "table_control-0011",
+          "family": "real436_138_1",
+          "size": 3,
+          "expected": "all",
+          "prior_votes": [
+            "all",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "table_control-0012",
+          "family": "real436_139_1",
+          "size": 2,
+          "expected": "all",
+          "prior_votes": [
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "table_control-0013",
+          "family": "real436_139_2",
+          "size": 3,
+          "expected": "all_any",
+          "prior_votes": [
+            "review",
+            "review",
+            "any"
+          ],
+          "pairs": "review",
+          "direct": "all_any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "table_control-0014",
+          "family": "real436_141_1",
+          "size": 3,
+          "expected": "all",
+          "prior_votes": [
+            "review",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "table_control-0015",
+          "family": "real436_142_1",
+          "size": 3,
+          "expected": "all_any",
+          "prior_votes": [
+            "review",
+            "review",
+            "any"
+          ],
+          "pairs": "review",
+          "direct": "all_any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "table_control-0016",
+          "family": "real436_143_1",
+          "size": 3,
+          "expected": "all_any",
+          "prior_votes": [
+            "review",
+            "review",
+            "any"
+          ],
+          "pairs": "review",
+          "direct": "all_any",
+          "explicit": "all_any",
+          "confirmed": "all_any"
+        },
+        {
+          "id": "table_control-0017",
+          "family": "real436_158_1",
+          "size": 2,
+          "expected": "all",
+          "prior_votes": [
+            "all"
+          ],
+          "pairs": "all",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "table_control-0018",
+          "family": "real436_162_1",
+          "size": 2,
+          "expected": "all",
+          "prior_votes": [
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "review",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "table_control-0019",
+          "family": "real436_165_1",
+          "size": 2,
+          "expected": "all",
+          "prior_votes": [
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "table_control-0020",
+          "family": "real436_170_1",
+          "size": 3,
+          "expected": "any_all",
+          "prior_votes": [
+            "any",
+            "any",
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any",
+          "explicit": "any_all",
+          "confirmed": "review"
+        },
+        {
+          "id": "table_control-0021",
+          "family": "real436_174_1",
+          "size": 2,
+          "expected": "any",
+          "prior_votes": [
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any",
+          "explicit": "any",
+          "confirmed": "any"
+        },
+        {
+          "id": "table_control-0022",
+          "family": "real436_174_2",
+          "size": 3,
+          "expected": "any_all",
+          "prior_votes": [
+            "any",
+            "review",
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "any_all",
+          "explicit": "any_all",
+          "confirmed": "any_all"
+        },
+        {
+          "id": "table_control-0023",
+          "family": "real436_175_1",
+          "size": 2,
+          "expected": "all",
+          "prior_votes": [
+            "all"
+          ],
+          "pairs": "all",
+          "direct": "all",
+          "explicit": "all",
+          "confirmed": "all"
+        }
+      ]
+    },
+    "prior": {
+      "metrics": {
+        "pairs": {
+          "correct": 11,
+          "concrete": 13,
+          "incorrect_concrete": 2,
+          "unresolved": 12,
+          "profiles": 64,
+          "negative": 34,
+          "positive": 30,
+          "answered": 52,
+          "false_allow": 4,
+          "false_reject": 0,
+          "overreach": 0,
+          "nested": 0,
+          "nested_correct": 0,
+          "correct_profiles": 48,
+          "n": 16,
+          "by_class": {
+            "all": [
+              5,
+              9
+            ],
+            "any": [
+              6,
+              7
+            ]
+          },
+          "macro_recall": 0.706349,
+          "false_rate": 0.117647,
+          "score": 0.5887021
+        },
+        "direct": {
+          "correct": 16,
+          "concrete": 16,
+          "incorrect_concrete": 0,
+          "unresolved": 0,
+          "profiles": 64,
+          "negative": 34,
+          "positive": 30,
+          "answered": 64,
+          "false_allow": 0,
+          "false_reject": 0,
+          "overreach": 0,
+          "nested": 0,
+          "nested_correct": 0,
+          "correct_profiles": 64,
+          "n": 16,
+          "by_class": {
+            "all": [
+              9,
+              9
+            ],
+            "any": [
+              7,
+              7
+            ]
+          },
+          "macro_recall": 1.0,
+          "false_rate": 0.0,
+          "score": 1.0
+        },
+        "explicit": {
+          "correct": 8,
+          "concrete": 8,
+          "incorrect_concrete": 0,
+          "unresolved": 32,
+          "profiles": 64,
+          "negative": 34,
+          "positive": 30,
+          "answered": 32,
+          "false_allow": 0,
+          "false_reject": 0,
+          "overreach": 0,
+          "nested": 0,
+          "nested_correct": 0,
+          "correct_profiles": 32,
+          "n": 16,
+          "by_class": {
+            "all": [
+              4,
+              9
+            ],
+            "any": [
+              4,
+              7
+            ]
+          },
+          "macro_recall": 0.507937,
+          "false_rate": 0.0,
+          "score": 0.5079365
+        },
+        "confirmed": {
+          "correct": 8,
+          "concrete": 8,
+          "incorrect_concrete": 0,
+          "unresolved": 32,
+          "profiles": 64,
+          "negative": 34,
+          "positive": 30,
+          "answered": 32,
+          "false_allow": 0,
+          "false_reject": 0,
+          "overreach": 0,
+          "nested": 0,
+          "nested_correct": 0,
+          "correct_profiles": 32,
+          "n": 16,
+          "by_class": {
+            "all": [
+              4,
+              9
+            ],
+            "any": [
+              4,
+              7
+            ]
+          },
+          "macro_recall": 0.507937,
+          "false_rate": 0.0,
+          "score": 0.5079365
+        }
+      },
+      "answers": [
+        {
+          "id": "prior-0001",
+          "family": "real_links-0001-01",
+          "size": 2,
+          "expected": "all",
+          "prior_votes": [
+            "all"
+          ],
+          "pairs": "all",
+          "direct": "all",
+          "explicit": "all",
+          "confirmed": "all"
+        },
+        {
+          "id": "prior-0002",
+          "family": "real_links-0002-01",
+          "size": 2,
+          "expected": "any",
+          "prior_votes": [
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any",
+          "explicit": "any",
+          "confirmed": "any"
+        },
+        {
+          "id": "prior-0003",
+          "family": "real_links-0003-01",
+          "size": 2,
+          "expected": "all",
+          "prior_votes": [
+            "all"
+          ],
+          "pairs": "all",
+          "direct": "all",
+          "explicit": "all",
+          "confirmed": "all"
+        },
+        {
+          "id": "prior-0004",
+          "family": "real_links-0004-01",
+          "size": 2,
+          "expected": "all",
+          "prior_votes": [
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "prior-0005",
+          "family": "real_links-0005-01",
+          "size": 2,
+          "expected": "any",
+          "prior_votes": [
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "prior-0006",
+          "family": "real_links-0006-01",
+          "size": 2,
+          "expected": "any",
+          "prior_votes": [
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any",
+          "explicit": "any",
+          "confirmed": "any"
+        },
+        {
+          "id": "prior-0007",
+          "family": "real_links-0007-01",
+          "size": 2,
+          "expected": "any",
+          "prior_votes": [
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any",
+          "explicit": "any",
+          "confirmed": "any"
+        },
+        {
+          "id": "prior-0008",
+          "family": "real_links-0008-01",
+          "size": 2,
+          "expected": "all",
+          "prior_votes": [
+            "all"
+          ],
+          "pairs": "all",
+          "direct": "all",
+          "explicit": "all",
+          "confirmed": "all"
+        },
+        {
+          "id": "prior-0009",
+          "family": "real_links-0009-01",
+          "size": 2,
+          "expected": "any",
+          "prior_votes": [
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any",
+          "explicit": "any",
+          "confirmed": "any"
+        },
+        {
+          "id": "prior-0010",
+          "family": "real_links-0010-01",
+          "size": 2,
+          "expected": "all",
+          "prior_votes": [
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "prior-0011",
+          "family": "real_links-0011-01",
+          "size": 2,
+          "expected": "all",
+          "prior_votes": [
+            "all"
+          ],
+          "pairs": "all",
+          "direct": "all",
+          "explicit": "all",
+          "confirmed": "all"
+        },
+        {
+          "id": "prior-0012",
+          "family": "real_links-0012-01",
+          "size": 2,
+          "expected": "any",
+          "prior_votes": [
+            "any"
+          ],
+          "pairs": "any",
+          "direct": "any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "prior-0013",
+          "family": "arc-72n-23-2",
+          "size": 2,
+          "expected": "any",
+          "prior_votes": [
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "any",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "prior-0014",
+          "family": "arc-72n-23-3",
+          "size": 2,
+          "expected": "all",
+          "prior_votes": [
+            "all"
+          ],
+          "pairs": "all",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "prior-0015",
+          "family": "arc-716n-1-1",
+          "size": 2,
+          "expected": "all",
+          "prior_votes": [
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        },
+        {
+          "id": "prior-0016",
+          "family": "arc-716n-1-2",
+          "size": 2,
+          "expected": "all",
+          "prior_votes": [
+            "review"
+          ],
+          "pairs": "review",
+          "direct": "all",
+          "explicit": "review",
+          "confirmed": "review"
+        }
+      ]
+    }
+  },
+  "live_validation": {
+    "correct": 45,
+    "concrete": 42,
+    "incorrect_concrete": 6,
+    "unresolved": 0,
+    "profiles": 312,
+    "negative": 156,
+    "positive": 156,
+    "answered": 312,
+    "false_allow": 6,
+    "false_reject": 10,
+    "overreach": 0,
+    "nested": 24,
+    "nested_correct": 19,
+    "correct_profiles": 296,
+    "n": 51,
+    "by_class": {
+      "all": [
+        8,
+        9
+      ],
+      "any": [
+        9,
+        9
+      ],
+      "all_any": [
+        6,
+        6
+      ],
+      "any_all": [
+        6,
+        6
+      ],
+      "or_and": [
+        3,
+        6
+      ],
+      "and_or": [
+        4,
+        6
+      ],
+      "review": [
+        9,
+        9
+      ]
+    },
+    "macro_recall": 0.865079,
+    "false_rate": 0.038462,
+    "score": 0.8266178
+  }
+}

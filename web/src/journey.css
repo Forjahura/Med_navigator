@@ -50,9 +50,7 @@ select[aria-invalid=true]{border-color:#d25e70}
 .add-options svg{color:var(--teal)}
 .more-records:hover,.add-options button:hover{background:#e5f6f4;border-color:#a6d9d3;color:var(--teal)}
 .more-records select{appearance:none;min-height:100%;padding:0}
-.form-bottom{margin-top:26px;border-top:1px solid var(--line);padding-top:22px;gap:12px;flex-wrap:wrap}
-.form-bottom .date{flex-wrap:wrap;justify-content:flex-start}
-.form-bottom .date input[type=date]{min-height:42px}
+.form-bottom{margin-top:26px;border-top:1px solid var(--line);padding-top:22px;text-align:right}
 .form-bottom .build{padding:12px 23px;font-weight:630;gap:19px;min-height:47px;font-size:15px;border-radius:12px}
 .setup .scope{gap:8px;font-size:12px;line-height:1.55;color:var(--muted);grid-column:1/-1;justify-self:center;margin-top:24px}
 @media(max-width:1110px){
@@ -113,8 +111,7 @@ select[aria-invalid=true]{border-color:#d25e70}
   .record-fields,.extra .record-fields{grid-template-columns:minmax(0,1fr);gap:13px}
   .extra .record-fields{position:relative}
   .trash{position:absolute;top:-7px;right:-5px;margin:0}
-  .form-bottom>div,.form-bottom .date,.form-bottom .build{width:100%}
-  .form-bottom .date{justify-content:space-between}
+  .form-bottom .build{width:100%}
   .add-record{margin-top:16px}
   .add-options{gap:7px}
   .add-options button,.more-records{font-size:12px;padding:7px 9px}
