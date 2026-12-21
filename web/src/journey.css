@@ -126,3 +126,7 @@ select[aria-invalid=true]{border-color:var(--red)}
   .progress b{font-size:10px;width:18px;height:18px}
 }
 @media(max-width:359px){.progress i{width:3px}.progress span{gap:2px}.progress{font-size:10px}}
+
+.field-prompt{display:grid;gap:3px;padding:11px 14px;background:#fff7e9;color:#805017;border-radius:10px;font-size:13px;margin-bottom:16px;overflow-wrap:anywhere}
+.field-prompt strong{color:var(--ink)}
+.record[data-clarify] .field:focus-within input:not([type=checkbox]){border-color:var(--primary);box-shadow:0 0 0 3px var(--light)}

@@ -1,4 +1,5 @@
 import {assessSteps} from './plannerFacts.js'
+import {qualificationEvidence} from './qualification.js'
 import {shortDate} from './plannerDates.js'
 import {estimate, period} from './duration.js'
 
@@ -13,9 +14,10 @@ const source = ({name, url, reference, until}) => ({name, url, reference, until}
 // Completed internships may satisfy a training condition. Only residency is planned.
 export function createPlanner(rules, facts, day) {
   const byName = new Map(rules.filter(r=>!r.closed).map(r=>[r.level+':'+r.name,r]))
+  const records = qualificationEvidence(rules,facts,day)
   const evaluated = new Map()
   function evidence(path) {
-    if (!evaluated.has(path)) evaluated.set(path,assessSteps(path,facts,day))
+    if (!evaluated.has(path)) evaluated.set(path,assessSteps(path,records,day))
     return evaluated.get(path)
   }
 
@@ -106,7 +108,7 @@ export function schedule(rule, steps, day, weekly) {
     if (step.state==='pending') {
       const date=step.fact?.inProgress && step.fact?.date
       if (date && start && date<start) {
-        return {months:null,reason:'Проверьте порядок планируемых дат окончания обучения.'}
+        return {months:null,step,reason:'Проверьте порядок планируемых дат окончания обучения.'}
       }
       start=date || null
       uncertain=!date
@@ -118,10 +120,10 @@ export function schedule(rule, steps, day, weekly) {
       start=start && earliest ? finishDate(start,earliest) : null
     }
     if (end && start && start>=end) {
-      return {months:null, reason:'Окончание обучения выходит за срок действия условия. Проверьте требования на '+shortDate(end)+'.'}
+      return {months:null,step,end,reason:'Окончание обучения выходит за срок действия условия. Проверьте требования на '+shortDate(end)+'.'}
     }
     if (uncertain && end && (end<rule.until || rule.until<'2032-09-01')) {
-      return {months:null,reason:'Уточните, завершится ли обучение до '+shortDate(end)+'.'}
+      return {months:null,step,end,reason:'Уточните, завершится ли обучение до '+shortDate(end)+'.'}
     }
   }
   return {months}

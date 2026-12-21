@@ -17,7 +17,8 @@ export function exampleFor({mode,goal}) {
     case 'cardiology': return example
     default: {
       const paths=rules.find(r=>r.id===goal)?.paths
-      const first=paths?.find(p=>p[0].type!=='higher' && !p[0].before)?.[0] ?? paths?.[0]?.[0]
+      const diplomas=paths?.map(p=>p[0]).filter(s=>basic.includes(s.type))
+      const first=diplomas?.find(s=>!s.before) ?? diplomas?.[0]
       if (!first) return example
       const fact={type:first.type, name:first.names[0]}
       if (needsDate(fact)) fact.date=first.before?'2009-06-30':'2025-06-30'
@@ -25,7 +26,7 @@ export function exampleFor({mode,goal}) {
     }
   }
 }
-export const baseTypes = [...basic, 'equivalent']
+export const baseTypes = basic
 export const recordTypes = [...baseTypes, 'residency', 'internship', 'retraining', 'advanced', 'experience']
 export const clinicalDegree = f => f.type==='degree' && ['Педиатрия','Лечебное дело'].includes(f.name)
 export const hasDate = needsDate
@@ -195,15 +196,24 @@ export function branches(routes, query='') {
 export function readModel(raw) {
   try {
     const model = JSON.parse(raw)
+    const legacy=['higher','equivalent']
     if (!['target','education'].includes(model.mode) || !Array.isArray(model.facts) ||
-        !baseTypes.includes(model.facts[0]?.type) ||
+        ![...baseTypes,...legacy].includes(model.facts[0]?.type) ||
         (model.goal!=='' && !knowsGoal(model.goal))) return blank()
     for (const f of model.facts) {
-      if ((f.type==='experience' && !isExperienceRecord(f)) || (f.inProgress!==undefined && typeof f.inProgress!=='boolean') || !recordTypes.includes(f.type) || (f.name!=='' && !optionsFor(f.type).includes(f.name)) ||
+      if ((f.type==='experience' && !isExperienceRecord(f)) || (f.inProgress!==undefined && typeof f.inProgress!=='boolean') || (!recordTypes.includes(f.type) && !legacy.includes(f.type)) || (f.name!=='' && !optionsFor(f.type).includes(f.name)) ||
           (f.date && typeof f.date!=='string') || (f.months!==undefined && typeof f.months!=='number') ||
           (f.hours!==undefined && (!Number.isInteger(f.hours) || f.hours<=0))) return blank()
     }
+    // An old self-declared qualification is not proof of a particular diploma
+    // or course. Keep all real records and ask for the missing documents.
+    const facts=model.facts.filter(f=>!legacy.includes(f.type))
+    if (!baseTypes.includes(facts[0]?.type)) {
+      const index=facts.findIndex(f=>baseTypes.includes(f.type))
+      facts.unshift(index<0 ? blank().facts[0] : facts.splice(index,1)[0])
+    }
+    const migrated=model.facts.some(f=>legacy.includes(f.type)) || model.migrated===true
     const role=typeof model.role==='string' && screenFor('goal/'+model.goal+model.role).job ? model.role : ''
-    return {mode:model.mode, goal:model.goal, facts:model.facts, ...(role?{role}:{})}
+    return {mode:model.mode, goal:model.goal, facts, ...(role?{role}:{}), ...(migrated?{migrated:true}:{})}
   } catch { return blank() }
 }

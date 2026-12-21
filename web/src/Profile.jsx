@@ -1,8 +1,9 @@
-import {useState} from 'react'
+import {useEffect, useState} from 'react'
 import {ArrowRight, Check, ChevronDown, GraduationCap, Info, Plus, RotateCcw, Signpost,
   Sparkles, Target, Trash2} from 'lucide-react'
 import {FactSelect, GoalSelect, Select} from './Common'
 import {needsHours, optionsFor, rules, total, types, today} from './routes'
+import {completionLabel} from './clarification'
 import {baseTypes, blank, changeType, clinicalDegree, entered, exampleFor, hasDate, recordTypes, validate} from './journey'
 import './experience.css'
 
@@ -15,7 +16,7 @@ function ErrorText({message}) {
   return message ? <small className="error" role="alert">{message}</small> : null
 }
 
-function ModeChoice({model, update, error}) {
+function ModeChoice({model, update, error, prompt}) {
   const selected=rules.find(r=>r.id===model.goal)
   return <section className="choices" aria-labelledby="question">
     <h2 id="question">С чего начнём?</h2>
@@ -31,6 +32,7 @@ function ModeChoice({model, update, error}) {
     </div>
     {model.mode==='target' && <div className="field goal-field" data-field="goal">
       Моя цель
+      {prompt && <small className="field-prompt">{prompt.text}</small>}
       <GoalSelect allowEmpty label="Моя цель" value={model.goal} onChange={(goal,role)=>update({goal,role})} invalid={!!error}/>
       {model.goal && <small>{selected?.closed ? 'Приём на должности прекращён. Доступна справка.' : selected?.jobs[Number(model.role?.slice(1))-1] || selected?.job}</small>}
       <ErrorText message={error}/>
@@ -72,27 +74,34 @@ function Experience({fact:f,index:i,edit,errors}) {
   </div>
 }
 
-function StudyDate({fact:f,index:i,edit,errors}) {
+function StudyDate({fact:f,index:i,edit,errors,requested}) {
   const dated = hasDate(f)
   const field = <label className="field extra-input" data-field={'date'+i}>
-    {f.inProgress?'Ожидаемая дата окончания':'Дата окончания программы'}
+    {f.inProgress?'Ожидаемая дата окончания':requested?completionLabel(f):'Дата окончания программы'}
     <input type="date" max={f.inProgress?undefined:today()} min={f.inProgress?today():undefined}
       value={f.date || ''} aria-invalid={!!errors['date'+i]} onChange={e=>edit({...f,date:e.target.value})}/>
     <ErrorText message={errors['date'+i]}/>
-    {dated && !f.date && <small>Без даты мы покажем, какое условие нужно проверить.</small>}
+    {requested && !f.inProgress && !f.date && <small>Для будущей даты отметьте «Ещё учусь».</small>}
+    {!requested && dated && !f.date && <small>Без даты мы покажем, какое условие нужно проверить.</small>}
   </label>
-  if (dated) return field
+  if (dated || requested) return field
   return <details className="optional-date" open={!!(f.date || errors['date'+i])}>
     <summary>{f.inProgress?'Планируемое окончание':'Дата окончания'} · необязательно</summary>
     {field}
   </details>
 }
 
-function Fact({fact:f, index:i, choices, edit, remove, errors}) {
-  const study = !['equivalent','experience'].includes(f.type)
+function Fact({fact:f, index:i, choices, edit, remove, errors, prompt}) {
+  const study = f.type!=='experience'
+  const names=optionsFor(f.type)
+  const suggestions=prompt?.choices?.filter(name=>names.includes(name))
   const typeLabel = i ? 'Вид подготовки' : 'Уровень образования'
   const nameLabel = f.type==='experience'?'Специальность или должность':'Специальность'
-  return <div className={'record'+(i?' extra':'')}>
+  return <div className={'record'+(i?' extra':'')} data-clarify={prompt?.field}>
+    {prompt && <div className="field-prompt" id="clarify-note">
+      <strong>{prompt.goalName}</strong>
+      <span>{prompt.text}</span>
+    </div>}
     <div className="record-fields">
       <div className="field">{typeLabel}
         <Select label={typeLabel+(i?' '+i:'')} value={f.type} onChange={type=>edit(changeType(f,type))}>
@@ -106,14 +115,13 @@ function Fact({fact:f, index:i, choices, edit, remove, errors}) {
         </div>
         <FactSelect label={nameLabel+(i?' '+i:'')} value={f.name} invalid={!!errors['name'+i]}
           placeholder={f.type==='experience'?'Профиль или должность':undefined}
-          options={optionsFor(f.type)}
+          options={suggestions?.length ? suggestions : names}
           onChange={name=>{if (name!==f.name) edit(f.type==='experience'?{...f,name}:{type:f.type,name,inProgress:!!name && f.inProgress})}}/>
         <ErrorText message={errors['name'+i]}/>
       </div>
       {i>0 && <button className="icon trash" aria-label={'Удалить запись '+i} onClick={remove}><Trash2 size={17}/></button>}
     </div>
-    {f.type==='equivalent' && <small>Укажите профиль, по которому высшее и дополнительное профессиональное образование соответствуют требованиям.</small>}
-    {study && f.name && <StudyDate fact={f} index={i} edit={edit} errors={errors}/>}
+    {study && f.name && <StudyDate fact={f} index={i} edit={edit} errors={errors} requested={prompt?.field==='date'}/>}
     {needsHours(f) && <label className="field extra-input" data-field={'hours'+i}>Объём программы, акад. ч
       <input type="number" min="1" step="1" placeholder={f.inProgress?'Полный объём курса':'По документу об обучении'} value={f.hours ?? ''}
         aria-invalid={!!errors['hours'+i]} onChange={e=>edit({...f,hours:e.target.value===''?undefined:Number(e.target.value)})}/>
@@ -126,8 +134,7 @@ function Fact({fact:f, index:i, choices, edit, remove, errors}) {
 
 function AddRecord({facts, choices, add}) {
   const showMedical = facts.some(clinicalDegree) || (facts[0].type==='degree' && !facts[0].name)
-  const quick = showMedical ? ['residency','internship','retraining'] :
-    facts.some(f=>f.type==='equivalent') ? ['experience','retraining'] : ['degree','college','retraining']
+  const quick = showMedical ? ['residency','internship','retraining','experience'] : ['degree','college','retraining','experience']
   return <div className="add-record">
     <span>Добавить к анкете</span>
     <div className="add-options">
@@ -142,29 +149,68 @@ function AddRecord({facts, choices, add}) {
   </div>
 }
 
-export default function Profile({model, change, build}) {
+function focusField(key) {
+  const field=document.querySelector('[data-field="'+key+'"]')
+  const input=field?.querySelector('select,input:not([type=checkbox])')
+  if (!input) return
+  const details=field.closest('details')
+  if (details) details.open=true
+  if (field.closest('[data-clarify]')) input.setAttribute('aria-describedby','clarify-note')
+  field.scrollIntoView({block:'center'})
+  input.focus({preventScroll:true})
+}
+
+export default function Profile({model, change, build, request}) {
   const [tried, setTried]=useState(false)
   const {facts,mode,goal}=model
-  const update = patch=>change({...model,...patch})
+  const [prompt,setPrompt]=useState(()=>request && {...request,goalName:rules.find(r=>r.id===goal)?.name})
+  const [draft,setDraft]=useState(request?.draft)
+  useEffect(()=>{
+    if (!request) return
+    const frame=requestAnimationFrame(()=>focusField(request.field+(request.index ?? '')))
+    return ()=>cancelAnimationFrame(frame)
+  },[])
+  const clearPrompt=()=>{setPrompt(null); setDraft(null)}
+  function update(patch) {
+    if ('goal' in patch || 'mode' in patch) clearPrompt()
+    change({...model,...patch,...(patch.facts?{migrated:false}:{})})
+  }
+  function add(fact) {
+    clearPrompt()
+    update({facts:[...facts,fact]})
+  }
+  function editDraft(next) {
+    // Opening a suggestion alone must never create a diploma or a work record.
+    if (!next.name || (next.name===draft.name && !next.date && !next.start &&
+        next.months===undefined && !next.inProgress && !next.hours)) {
+      setDraft(next)
+      return
+    }
+    setDraft(null)
+    setPrompt({...prompt,choices:undefined})
+    update({facts:[...facts,next]})
+  }
   const hasFacts = !!entered(facts).length || facts.length>1
   const errors = tried ? validate(model) : {}
   function submit() {
     const first = Object.keys(validate(model))[0]
     if (first) {
       setTried(true)
-      requestAnimationFrame(()=>document.querySelector('[data-field="'+first+'"] :is(select,input:not([type=checkbox]))')?.focus())
+      requestAnimationFrame(()=>focusField(first))
       return
     }
     setTried(false)
-    build(mode==='target'?'goal/'+goal+(model.role || ''):'map')
+    const origin=request?.goal===goal?request.origin:'goal'
+    build(mode==='target'?origin+'/'+goal+(model.role || ''):'map')
   }
   function toggleExample() {
     setTried(false)
+    clearPrompt()
     if(hasFacts) update({facts:blank().facts})
     else update({facts:exampleFor(model),goal:goal || (mode==='target'?'cardiology':'')})
   }
   return <div className="setup">
-    <ModeChoice {...{model,update}} error={errors.goal}/>
+    <ModeChoice {...{model,update}} error={errors.goal} prompt={prompt?.field==='goal'?prompt:null}/>
     <section className="panel education-input">
       <div className="row form-head">
         <h2><GraduationCap size={24}/>Моё образование</h2>
@@ -173,11 +219,16 @@ export default function Profile({model, change, build}) {
         </button>
       </div>
       {mode==='target' && !hasFacts && <p className="optional">Можно оставить анкету пустой и посмотреть все требования к цели.</p>}
-      {facts.map((fact,i)=><Fact key={i} index={i} {...{fact,errors}}
+      {model.migrated && <p className="field-prompt">Уточните уровень и специальность по диплому. Переподготовку и повышение квалификации теперь нужно указать отдельными записями.</p>}
+      {(draft?[...facts,draft]:facts).map((fact,i)=><Fact key={i} index={i} {...{fact,errors}}
+        prompt={prompt?.index===i?prompt:null}
         choices={!i?baseTypes:recordTypes}
-        edit={next=>update({facts:facts.map((old,j)=>j===i?next:old)})}
-        remove={()=>update({facts:facts.filter((_,j)=>j!==i)})}/>)}
-      <AddRecord facts={facts} choices={recordTypes} add={type=>update({facts:[...facts,{type,name:''}]})}/>
+        edit={fact===draft?editDraft:next=>{
+          if (prompt?.index===i && (next.type!==fact.type || next.name!==fact.name)) clearPrompt()
+          update({facts:facts.map((old,j)=>j===i?next:old)})
+        }}
+        remove={fact===draft?clearPrompt:()=>{clearPrompt(); update({facts:facts.filter((_,j)=>j!==i)})}}/>)}
+      <AddRecord facts={facts} choices={recordTypes} add={type=>add({type,name:''})}/>
       <div className="form-bottom">
         <button className="primary build" onClick={submit}>{mode==='target'?'Показать маршрут':'Показать направления'}<ArrowRight size={19}/></button>
       </div>

@@ -41,7 +41,8 @@ function assess(condition, facts, day) {
         continue
       }
     }
-    matches.push({fact,state:check(condition,fact,day)})
+    if (condition.type==='equivalent' && fact.hint) matches.push(fact.hint)
+    else matches.push({fact,state:check(condition,fact,day)})
   }
   const best = preference.map(state=>matches.find(m=>m.state===state)).find(Boolean) ?? matches[0]
   if (best) return {...condition, ...best, evidence:matches.filter(m=>m.state==='done').map(m=>m.fact)}
@@ -50,6 +51,10 @@ function assess(condition, facts, day) {
   }
   return {...condition, state:'missing'}
 }
+
+// When a certificate is undated, the date of an earlier required document
+// is still a lower bound. Never display that bound as the certificate date.
+export const evidenceDate = fact => fact.date || fact.qualifiedSince || ''
 
 // Choose a consistent set of dated records. Working back from the last document
 // gives each earlier stage its latest feasible cutoff. An undated duplicate must
@@ -67,15 +72,15 @@ function checkOrder(steps) {
   for (let i=layers.length-1; i>=0; i--) {
     let limit=cutoff
     for (const step of layers[i]) {
-      const dated=step.evidence.filter(f=>f.date)
+      const dated=step.evidence.filter(evidenceDate)
       if (!dated.length) continue
-      const feasible=dated.filter(f=>!cutoff || f.date<=cutoff)
+      const feasible=dated.filter(f=>!cutoff || evidenceDate(f)<=cutoff)
       if (!feasible.length) {
         step.state='manual'
         step.reason='Нарушен порядок дат. Проверьте документы об основании и последующем обучении.'
         continue
       }
-      step.cutoff=feasible.reduce((max,f)=>f.date>max?f.date:max,'')
+      step.cutoff=feasible.map(evidenceDate).sort().at(-1)
       if (!limit || step.cutoff<limit) limit=step.cutoff
     }
     cutoff=limit
@@ -85,8 +90,8 @@ function checkOrder(steps) {
     let floor=earliest
     for (const step of layer) {
       if (!step.cutoff) continue
-      step.fact=step.evidence.find(f=>f.date && f.date>=earliest && f.date<=step.cutoff)
-      if (step.fact.date>floor) floor=step.fact.date
+      step.fact=step.evidence.find(f=>evidenceDate(f) && evidenceDate(f)>=earliest && evidenceDate(f)<=step.cutoff)
+      if (evidenceDate(step.fact)>floor) floor=evidenceDate(step.fact)
     }
     earliest=floor
   }
@@ -106,17 +111,29 @@ function pairExperience(steps, path, facts, day) {
   const index=path.findIndex(s=>s.type==='experience')
   if (education.type!=='equivalent' || education.state!=='done' || index<0) return
   const profiles=new Set(education.evidence.map(f=>f.name))
-  const last=steps.at(-1).evidence?.map(f=>f.date).filter(Boolean).sort().at(-1)
+  const course=steps.find(s=>s.type==='retraining')
+  const last=course?.evidence?.map(f=>f.date).filter(Boolean).sort().at(-1)
   const eligible=new Set([...profiles].filter(name=>{
-    const dated=education.evidence.filter(f=>f.name===name && f.date)
-    return !last || !dated.length || dated.some(f=>f.date<=last)
+    const dated=education.evidence.filter(f=>f.name===name && evidenceDate(f))
+    return !last || !dated.length || dated.some(f=>evidenceDate(f)<=last)
   }))
   const work=facts.filter(f=>f.type==='experience' && profiles.has(f.name))
-  let paired=assess(path[index],work.filter(f=>eligible.has(f.name)),day)
-  if (!paired.fact) paired=assess(path[index],work,day)
+  // Work after an already issued retraining certificate cannot satisfy
+  // the prerequisite retroactively.
+  const until=last && last<day ? last : day
+  let paired=assess(path[index],work.filter(f=>eligible.has(f.name)),until)
+  if (!paired.fact) paired=assess(path[index],work,until)
   if (paired.fact) {
     education.evidence=education.evidence.filter(f=>f.name===paired.fact.name)
     education.fact=education.evidence[0]
+    if (until<day && paired.fact.start) {
+      if (paired.state!=='done') {
+        paired.reason='Уточните стаж по профилю «'+paired.fact.name+'» к дате переподготовки '+shortDate(until)+'. Требуется более '+paired.minYearsExclusive+' лет.'
+      } else {
+        // Keep the dated certificate for which the work period was verified.
+        course.evidence=course.evidence.filter(f=>f.date===last)
+      }
+    }
     steps[index]=paired
   } else {
     const other=steps[index].fact ?? facts.find(f=>f.type==='experience' && f.name && !profiles.has(f.name))

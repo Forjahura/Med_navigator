@@ -130,7 +130,7 @@ export function assessExperience(condition,facts,day) {
   if (group) {
     const matched = [...profiles.values()].flat()
     const reason = matched.length ? reviewReason(group,matched,day) : undefined
-    return {...condition,state:'manual',reason}
+    return {...condition,state:'manual',reason,workNames:group.names,workFact:matched[0]}
   }
   const results = [...profiles.values()].map(records=>assessProfile(condition,records,day))
   const best = results.find(s=>s.state==='done') || results.find(s=>s.state==='short') || results[0]

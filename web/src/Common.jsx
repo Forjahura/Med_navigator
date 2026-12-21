@@ -2,7 +2,7 @@ import {useId, useLayoutEffect, useRef, useState} from 'react'
 import {Bookmark, Apple, Droplets, Plane, HeartPulse, Stethoscope, Brain, Flower2, Activity, Pill, PillBottle, Hospital,
   PersonStanding, ClipboardPlus, Dna, ArrowUpRight, ChevronDown, CircleCheck,
   CircleHelp, Clock3, GraduationCap, ListChecks, BookOpen, Search, Check, X} from 'lucide-react'
-import {rules, status} from './routes'
+import {otherSpecialty, rules, status} from './routes'
 import './goal-select.css'
 import {findGoals,normalize} from './search.js'
 
@@ -56,7 +56,9 @@ export function FactSelect({options,placeholder='Найти специально
     const q=normalize(text)
     if(!q && text.trim()) return []
     const words=q.split(' ')
-    return options.filter(n=>words.every(word=>normalize(n).includes(word)))
+    const matches=options.filter(n=>words.every(word=>normalize(n).includes(word)))
+    if (!matches.length && options.includes(otherSpecialty)) matches.push(otherSpecialty)
+    return matches
       .map(name=>({id:name,name,rank:normalize(name)===q?2:normalize(name).startsWith(q)?1:0}))
       .sort((a,b)=>b.rank-a.rank)
   }

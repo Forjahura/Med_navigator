@@ -9,6 +9,7 @@ import {factText, nextStep, pathSummary, routeView, variant} from './journey'
 import {residencyNote} from './residencyNote'
 import {durationLabel} from './catalog'
 import {Opportunities} from './Opportunities'
+import {clarificationFor} from './clarification'
 
 function Step({item, n, general}) {
   const note = {
@@ -27,7 +28,7 @@ function Step({item, n, general}) {
     </div>
     <strong>{item.type==='training' && !general && item.state==='missing' ? types.residency : [item.type,...(item.also || [])].map(t=>types[t]).join(' или ')}</strong>
     {(item.fact || shortList) && <p>{item.fact ? item.fact.name : choices.join(' или ')}</p>}
-    {item.fact?.date && item.type!=='experience' && <p>{item.state==='pending'?'Ожидаемая дата':'Дата документа'} · {shortDate(item.fact.date)}</p>}
+    {item.fact?.date && item.fact.type!=='experience' && <p>{item.state==='pending'?'Ожидаемая дата':'Дата документа'} · {shortDate(item.fact.date)}</p>}
     {item.fact?.hours && <p>В анкете · {item.fact.hours} акад. ч</p>}
     {item.groupLabel && <p>{item.groupLabel}</p>}
     {item.reason && <p>{item.reason}</p>}
@@ -105,7 +106,7 @@ function ResidencyExplanation({note}) {
   </aside>
 }
 
-function GoalGraph({rule, facts, edit, saved, toggle, initialJob, onJob}) {
+function GoalGraph({rule, facts, edit, clarify, saved, toggle, initialJob, onJob}) {
   const [weekly, setWeekly]=useState(defaultLoad)
   const job=initialJob || ''
   const [selection, choose]=useState(null)
@@ -116,7 +117,8 @@ function GoalGraph({rule, facts, edit, saved, toggle, initialJob, onJob}) {
   const general=!facts.length
   const sources=options.map(p=>p.id).join(' ')
   const hasRestrictions=Object.values(rule.restrictions).some(Boolean)
-  const act=nextStep(path)
+  const request=clarificationFor(path,rule,facts)
+  const act=request?.text || nextStep(path)
   const prior=facts.some(f=>f.type==='residency' && !f.inProgress)
   return <>
     {rule.closed && <div className="callout"><Info size={17}/>{rule.note}</div>}
@@ -150,7 +152,9 @@ function GoalGraph({rule, facts, edit, saved, toggle, initialJob, onJob}) {
       {!rule.closed && (!general || path.reason) && <div className={'next-action '+path.verdict}>
         <Badge code={path.verdict==='ask'?'check':path.code}>
           {{done:'Выполнено',plan:'Следующий шаг',ask:'Уточнить',blocked:'Ограничение',catalog:'Особые условия'}[path.verdict]}
-        </Badge><span>{act}</span>
+        </Badge><span>{act}
+          {request && <button className="text-button clarify-link" onClick={()=>clarify(rule.id,job?'/'+(rule.jobs.indexOf(job)+1):'',request)}>
+            <Pencil size={14}/>Уточнить в анкете</button>}</span>
       </div>}
       <ol className="steps">{path.steps.map((item,i)=><Step key={path.id+'-'+i} item={item} n={i+1} general={general}/>)}</ol>
       <Duration {...{path,rule,weekly,prior,setWeekly,showDuration}}/>
@@ -184,14 +188,14 @@ export function Saved({routes,saved,toggle,open,home}) {
 }
 
 const backLabel = {map:'К направлениям','saved-map':'К сохранённым'}
-export function Results({facts, saved, toggle, screen, navigate, edit, view, setView, incomplete}) {
+export function Results({facts, saved, toggle, screen, navigate, edit, clarify, view, setView, incomplete}) {
   const routes=useMemo(()=>routesFor(facts),[facts])
   const {id,origin}=screen
   const rule=routes.find(r=>r.id===id)
   const back=id && (origin==='map' && !facts.length ? 'К каталогу' : backLabel[origin])
   const previous = origin==='map'?'map':'saved'
   if (!rule) return <section className="map-page">
-    <Opportunities {...{routes,facts,view,setView,edit,saved,toggle,incomplete}}
+    <Opportunities {...{routes,facts,view,setView,edit,clarify,saved,toggle,incomplete}}
       open={(id,role='')=>navigate('map/'+id+role)}/>
   </section>
   return <section className="map-page">
@@ -210,7 +214,7 @@ export function Results({facts, saved, toggle, screen, navigate, edit, view, set
         <GoalSelect label="Выбрать другую цель" value={id} onChange={(next,role)=>navigate(origin+'/'+next+role)}/>
       </div>}
     </div>
-    <GoalGraph key={rule.id+screen.job} initialJob={screen.job} {...{rule,facts,edit,saved,toggle}}
+    <GoalGraph key={rule.id+screen.job} initialJob={screen.job} {...{rule,facts,edit,clarify,saved,toggle}}
       onJob={job=>navigate(origin+'/'+rule.id+(job?'/'+(rule.jobs.indexOf(job)+1):''))}/>
   </section>
 }

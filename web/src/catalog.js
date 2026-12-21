@@ -39,7 +39,8 @@ export function catalog(routes, {query='', detail=false, sort='time'}={}) {
     if(!searching && target.personal && (!target.related || target.closed)) continue
     const path=target.paths[0]
     if(!path) continue
-    const advanced=path.steps.some(s=>s.state==='done' && ['residency','internship'].includes(s.fact?.type))
+    const advanced=path.steps.some(s=>s.state==='done' &&
+      (['residency','internship'].includes(s.fact?.type) || s.fact?.priorTraining))
     if(!searching && detail && !advanced) continue
     const group=category(path)
     const job=role?entry.job:path.jobs[0]

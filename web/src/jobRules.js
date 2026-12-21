@@ -1,5 +1,7 @@
 // The atlas qualifies individual jobs, even when all rows have the same list
 // of jobs. Keep those checks separate from the educational conditions.
+export const requiresTechnologistDiploma = job => job==='Медицинский технолог' || job==='Старший медицинский технолог'
+
 export function jobRestriction(rule, job, facts = []) {
   if (rule.closed) return rule.note || 'Приём на должности прекращён.'
   if (!job) return ''
@@ -13,7 +15,7 @@ export function jobRestriction(rule, job, facts = []) {
   }
   // II.3, II.6, II.9, II.10, II.14 and II.32. A matching specialty does
   // not confirm the qualification awarded on the diploma.
-  if (job === 'Медицинский технолог' || job === 'Старший медицинский технолог') {
+  if (requiresTechnologistDiploma(job)) {
     const diploma = facts.some(f => f.type === 'college' && f.name === 'Лабораторная диагностика' && !f.inProgress)
     return diploma
       ? 'Проверьте, указана ли в дипломе СПО по лабораторной диагностике квалификация «Медицинский технолог».'

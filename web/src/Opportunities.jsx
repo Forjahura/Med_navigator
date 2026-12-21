@@ -3,6 +3,7 @@ import {BookOpen, CalendarClock, ChevronDown, ChevronRight, CircleHelp, Clock3,
 import {defaultLoad} from './duration'
 import {catalog, categories, durationLabel} from './catalog'
 import {nextStep} from './journey'
+import {clarificationFor} from './clarification'
 import {Save} from './Common'
 import './catalog.css'
 
@@ -32,27 +33,32 @@ function Categories({active, select, groups, counts, total}) {
   </>
 }
 
-function ResultRow({entry, open, saved, toggle, showGroup}) {
+function ResultRow({entry, facts, open, clarify, saved, toggle, showGroup}) {
   const {rule,path,group,job,role}=entry
   const duration=durationLabel(path)
   const warning=rule.closed || ['blocked','ask'].includes(group)
   const outcome=rule.closed?'Приём закрыт':group==='done'?'Условия выполнены':categories[group]
+  const request=clarificationFor(path,rule,facts)
+  const route=()=>open(rule.id,role)
   return <li className={'catalog-row '+group}>
-    <button className="result-link" onClick={()=>open(rule.id,role)}>
+    <button className="result-link" onClick={request?()=>clarify(rule.id,role,request):route}>
       <span className="result-name"><strong>{rule.name}</strong>
         <small>{rule.level==='spo'?'СПО':'ВО'} · {job}</small>
-        {warning && <span className="catalog-hint">{rule.closed?rule.note:nextStep(path)}</span>}
+        {warning && <span className="catalog-hint">{rule.closed?rule.note:request?.text || nextStep(path)}</span>}
+        {request && <span className="edit-hint"><Pencil size={13}/>Уточнить в анкете</span>}
       </span>
-      <span className="result-due">
+      {!request && <span className="result-due">
         {duration ? <b>{duration}</b> : path.verdict==='plan' && <small>Срок уточняется</small>}
         {showGroup && outcome && <small>{outcome}</small>}
-      </span><ChevronRight size={17}/>
+      </span>}{!request && <ChevronRight size={17}/>}
     </button>
     <Save {...{rule,role,job,saved,toggle}}/>
+    {request && <button className="text-button route-link" aria-label={'Маршрут · '+rule.name} onClick={route}>
+      Маршрут<ChevronRight size={16}/></button>}
   </li>
 }
 
-export function Opportunities({routes,facts,view,setView,edit,open,saved,toggle,incomplete}) {
+export function Opportunities({routes,facts,view,setView,edit,clarify,open,saved,toggle,incomplete}) {
   const {query,detail,limit,category,sort}=view
   const {rows,counts,groups,preferred,searching}=catalog(routes,view)
   const active=searching?'all':(counts[category]||category==='all'?category:preferred || 'all')
@@ -107,7 +113,7 @@ export function Opportunities({routes,facts,view,setView,edit,open,saved,toggle,
             {searching?'Сбросить поиск':detail?'Все направления':'Изменить анкету'}
           </button>
         </div> : <ul>
-          {list.slice(0,limit).map(entry=><ResultRow key={entry.rule.id} showGroup={active==='all'} {...{entry,open,saved,toggle}}/>)}
+          {list.slice(0,limit).map(entry=><ResultRow key={entry.rule.id} showGroup={active==='all'} {...{entry,facts,open,clarify,saved,toggle}}/>)}
         </ul>}
         {list.length>portion && <button className="load-more" onClick={()=>change({limit:limit<list.length?limit+portion:portion})}>
           {limit<list.length?'Показать ещё '+Math.min(list.length-limit,portion):'Свернуть список'}<ChevronDown size={16}/>

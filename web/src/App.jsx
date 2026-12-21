@@ -66,12 +66,13 @@ export default function App() {
   const [hash, setHash]=useState(location.hash)
   const [saved, setSaved]=useState(readSaved)
   const main=useRef(null)
+  const [request,setRequest]=useState(null)
   const screen=screenFor(hash)
   const facts=useMemo(()=>navigatorFacts(model.facts),[model.facts])
   const page=screen.page
   const current=page==='graph'?'map':page
   function change(next) {
-    if(next.facts!==model.facts) setView(initialView)
+    if(next.facts!==model.facts && (!request || !next.facts.some(f=>f.name))) setView(initialView)
     setModel(next)
   }
   function navigate(next) {
@@ -80,7 +81,10 @@ export default function App() {
     location.hash='/'+next
   }
   useEffect(()=>{
-    const sync=()=>setHash(location.hash)
+    const sync=()=>{
+      if (screenFor(location.hash).page!=='find') setRequest(null)
+      setHash(location.hash)
+    }
     window.addEventListener('hashchange',sync)
     return ()=>window.removeEventListener('hashchange',sync)
   },[])
@@ -89,9 +93,15 @@ export default function App() {
   },[model])
   useEffect(()=>{
     document.title='МедНавигатор · '+(pages[page]?.[2] || (page==='saved'?'Сохранённые':screen.id?'Пути к цели':facts.length?'Направления по анкете':'Каталог направлений'))
+    if (page==='find' && request) return
     main.current.focus({preventScroll:true})
     window.scrollTo(0,0)
   },[hash,page,screen.id])
+  function clarify(goal,role,field) {
+    setRequest({...field,origin:screen.origin,goal})
+    change({...model,mode:'target',goal,role})
+    navigate('find')
+  }
   function edit() {
     if(screen.id) change({...model,mode:'target',goal:screen.id,role:screen.job?hash.slice(hash.lastIndexOf('/')):''})
     else if(screen.origin==='map') change({...model,mode:'education'})
@@ -136,8 +146,8 @@ export default function App() {
         {page==='library' && <Library/>}
         {page==='saved' && <Saved routes={routesFor(facts)} {...{saved,toggle}} open={id=>navigate('saved-map/'+id)}
           home={()=>navigate('find')}/>}
-        {page==='find' && <Profile {...{model,change}} build={navigate}/>}
-        {page==='graph' && <Results {...{facts,saved,toggle,screen,navigate,edit,view,setView}}
+        {page==='find' && <Profile {...{model,change,request}} build={navigate}/>}
+        {page==='graph' && <Results {...{facts,saved,toggle,screen,navigate,edit,clarify,view,setView}}
           incomplete={!facts.length && model.facts.some(f=>f.name)}/>}
       </>}
     </main>
