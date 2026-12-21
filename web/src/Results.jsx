@@ -5,9 +5,10 @@ import {Badge, GoalSelect, Mark, Source, Save} from './Common'
 import {Network} from './Network'
 import {Duration} from './TrainingTime'
 import {defaultLoad} from './duration'
-import {factText, nextStep, pathSummary, variant} from './journey'
+import {factText, nextStep, pathSummary, routeView, variant} from './journey'
+import {residencyNote} from './residencyNote'
 import {durationLabel} from './catalog'
-import {Opportunities, initialView} from './Opportunities'
+import {Opportunities} from './Opportunities'
 
 function Step({item, n, general}) {
   const note = {
@@ -67,7 +68,7 @@ function RuleButton({rule, open, role, job, ...props}) {
   </article>
 }
 
-function PathOption({path, index, active, id, general, select, prior}) {
+function PathOption({path, index, active, title, general, select, prior}) {
   const duration=durationLabel(path)
   const needsResidency=path.steps.some(s=>['training','residency'].includes(s.type) && s.state==='missing')
   let label=variant(path)
@@ -80,11 +81,25 @@ function PathOption({path, index, active, id, general, select, prior}) {
   }
   const content=<>
     <span className="path-index" aria-hidden="true">{index+1}</span>
-    <span><strong>{label}{duration && ' · '+duration}</strong><small>{pathSummary(path,general)}</small></span>
+    <span>{title && <span className="path-title">{title}</span>}
+      <strong>{label}{duration && ' · '+duration}</strong><small>{pathSummary(path,general)}</small></span>
   </>
-  const props={className:'node pathway', 'data-node':id,'data-from':'start','data-chosen':active}
+  const props={className:'node pathway', 'data-node':path.id,'data-from':'start','data-chosen':active}
   return select ? <button {...props} aria-pressed={active} aria-controls="requirements" onClick={select}>{content}</button>
     : <div {...props}>{content}</div>
+}
+
+function ResidencyExplanation({note}) {
+  if (!note) return null
+  return <aside className="residency-note">
+    <Info size={18} aria-hidden="true"/>
+    <div><p>{note.message}</p>
+      {note.names.length>0 && <details>
+        <summary>{note.label} ({note.names.length})</summary>
+        <ul>{note.names.map(name=><li key={name}>{name}</li>)}</ul>
+      </details>}
+    </div>
+  </aside>
 }
 
 function GoalGraph({rule, facts, edit, saved, toggle, initialJob, onJob}) {
@@ -92,17 +107,13 @@ function GoalGraph({rule, facts, edit, saved, toggle, initialJob, onJob}) {
   const job=initialJob || ''
   const [selection, choose]=useState(null)
   const [expanded, expand]=useState(false)
-  const {paths}=forJob(rule,job,Number(weekly))
-  const showDuration=p=>['plan','catalog'].includes(p.verdict) ||
-    (weekly!==defaultLoad && forJob(rule,job).paths.some(base=>base.id===p.id && base.verdict==='plan'))
+  const target=forJob(rule,job,Number(weekly))
+  const {paths}=target
+  const {best,path,alternatives,title}=routeView(paths,expanded,selection)
+  const showDuration=['plan','catalog'].includes(path.verdict) ||
+    (weekly!==defaultLoad && forJob(rule,job).paths.some(base=>base.id===path.id && base.verdict==='plan'))
   const general=!facts.length
-  const primary=paths.filter(p=>p.verdict==='plan'||p.verdict==='done')
-  const defaultCount=general?3:Math.max(1,Math.min(3,primary.length))
-  const path=paths.find(p=>p.id===selection) || paths[0]
-  const visible=expanded ? paths : paths.slice(0,defaultCount)
-  if(!visible.includes(path)) visible.push(path)
-  const selected=visible.indexOf(path)
-  const ids=visible.map((_,i)=>'path-'+i)
+  const sources=[best,...alternatives].map(p=>p.id).join(' ')
   const hasRestrictions=Object.values(rule.restrictions).some(Boolean)
   const act=nextStep(path)
   const prior=facts.some(f=>f.type==='residency' && !f.inProgress)
@@ -120,18 +131,25 @@ function GoalGraph({rule, facts, edit, saved, toggle, initialJob, onJob}) {
     <Network variant="paths">
       <Start facts={facts} edit={edit}/>
       <div className="path-options" role="group" aria-label="Пути к цели">
-        {visible.map((p,i)=><PathOption key={p.id} id={ids[i]} path={p} index={i} prior={prior}
-          active={p===path} general={general} select={paths.length>1?()=>choose(p.id):null}/>)}
-        {(expanded || paths.length>visible.length) && <button className="show-paths" aria-expanded={expanded}
-          onClick={()=>{if(expanded) choose(null); expand(!expanded)}}>
-          {expanded?'Свернуть варианты':'Другие варианты и условия ('+(paths.length-visible.length)+')'}<ChevronDown size={15}/>
-        </button>}
+        <PathOption path={best} index={0} title={title} prior={prior} active={path===best}
+          general={general} select={expanded?()=>choose(null):null}/>
+        {paths.length>1 && <>
+          <button className="show-paths" aria-expanded={expanded} aria-controls="other-paths"
+            onClick={()=>{choose(null); expand(!expanded)}}>
+            Другие варианты по приказу <span className="count">{paths.length-1}</span><ChevronDown size={16}/>
+          </button>
+          <div className="other-paths" id="other-paths" hidden={!expanded}>
+            {alternatives.map((p,i)=><PathOption key={p.id} path={p} index={i+1} prior={prior}
+              active={p===path} general={general} select={()=>choose(p.id)}/>)}
+          </div>
+        </>}
       </div>
-      <article className="node goal-node" data-node="goal" data-from={ids.join(' ')} data-active={ids[selected]}>
+      <article className="node goal-node" data-node="goal" data-from={sources} data-active={path.id}>
         <div className="row"><Mark id={rule.id}/><Save job={job || path.jobs[0]} role={job?'/'+(rule.jobs.indexOf(job)+1):''} {...{rule,saved,toggle}}/></div>
         <strong>{rule.name}</strong><small>{rule.level==='spo'?'СПО':'ВО'} · {job || path.jobs[0]}</small>
       </article>
     </Network>
+    <ResidencyExplanation note={residencyNote(target,facts)}/>
     <section id="requirements" className="panel requirements" aria-live="polite">
       <div className="row">
         <h2>Этапы подготовки</h2>
@@ -143,9 +161,8 @@ function GoalGraph({rule, facts, edit, saved, toggle, initialJob, onJob}) {
         </Badge><span>{act}</span>
       </div>}
       <ol className="steps">{path.steps.map((item,i)=><Step key={path.id+'-'+i} item={item} n={i+1} general={general}/>)}</ol>
-      {showDuration(path) && <Duration key={path.id} {...{path,rule,weekly,prior}}
-        setWeekly={value=>{choose(path.id); setWeekly(value)}}/>}
-      {path.jobs.length>1 && <details className="roles" key={job+selected+'-jobs'}>
+      <Duration {...{path,rule,weekly,prior,setWeekly,showDuration}}/>
+      {path.jobs.length>1 && <details className="roles" key={path.id+'-jobs'}>
         <summary>Должности для этого пути ({path.jobs.length})</summary>
         <ul>{path.jobs.map(j=><li key={j}>{j}
           {rule.restrictions[j] && <small> · {rule.restrictions[j]}</small>}</li>)}</ul>
@@ -175,15 +192,14 @@ export function Saved({routes,saved,toggle,open,home}) {
 }
 
 const backLabel = {map:'К направлениям','saved-map':'К сохранённым'}
-export function Results({facts, saved, toggle, screen, navigate, edit}) {
-  const [view,setView]=useState(initialView)
+export function Results({facts, saved, toggle, screen, navigate, edit, view, setView, incomplete}) {
   const routes=useMemo(()=>routesFor(facts),[facts])
   const {id,origin}=screen
   const rule=routes.find(r=>r.id===id)
-  const back=id && (origin!=='map' || facts.length>0) && backLabel[origin]
+  const back=id && (origin==='map' && !facts.length ? 'К каталогу' : backLabel[origin])
   const previous = origin==='map'?'map':'saved'
   if (!rule) return <section className="map-page">
-    <Opportunities {...{routes,facts,view,setView,edit,saved,toggle}}
+    <Opportunities {...{routes,facts,view,setView,edit,saved,toggle,incomplete}}
       open={(id,role='')=>navigate('map/'+id+role)}/>
   </section>
   return <section className="map-page">
@@ -196,7 +212,7 @@ export function Results({facts, saved, toggle, screen, navigate, edit}) {
     <div className="row map-heading">
       <div>
         <h1>{rule.name}</h1>
-        <p>{rule.level==='spo'?'СПО':'Высшее образование'} · {rule.paths.length>1?'Сравните варианты подготовки':'Этапы подготовки к выбранной цели'}</p>
+        <p>{rule.level==='spo'?'Среднее профессиональное образование':'Высшее образование'} · {rule.reference.split(' · ')[0]}</p>
       </div>
       {id && <div className="field switch-goal">
         <GoalSelect label="Выбрать другую цель" value={id} onChange={(next,role)=>navigate(origin+'/'+next+role)}/>

@@ -90,6 +90,12 @@ export function validate(model) {
   return issues
 }
 
+// The header can open the navigator without submitting the form. A draft with
+// validation errors must not silently produce a partial personal recommendation.
+export function navigatorFacts(facts) {
+  return Object.keys(validate({mode:'education',facts})).length ? [] : entered(facts)
+}
+
 export function factText(f) {
   if(f.type==='experience') return experienceLabel(f)
   return types[f.type] + (f.inProgress?' · учусь'+(f.date?' до '+shortDate(f.date):''):f.date?' · '+shortDate(f.date):'') + (f.hours?' · '+f.hours+' ч':'')
@@ -106,8 +112,27 @@ export function variant(path) {
   return types[path.steps[1].type]
 }
 
+// An alternative may be inspected while the list is open. Closing it always
+// returns to the current first row, including after a workload change.
+export function routeView(paths, expanded=false, selection=null) {
+  const best=paths[0]
+  const selected=expanded && paths.find(p=>p.id===selection)
+  const alternatives=expanded ? paths.slice(1) : []
+  const comparable=paths.every(p=>p.verdict!=='plan' || Number.isFinite(p.months))
+  const title=best.verdict==='plan' ? (comparable?'Оптимальный маршрут':'Основной маршрут') : ''
+  return {best, path:selected || best, alternatives, title}
+}
+
 export function nextStep(path) {
   if (path.reason) return path.reason
+  const first=path.steps[0]
+  if(first?.type==='equivalent' && first.state==='missing') {
+    const work=path.steps.find(s=>s.type==='experience')
+    const training='Нужны высшее образование и ДПО по одному из указанных профилей'
+    if(work?.minYearsExclusive && work.state!=='done')
+      return training+' и стаж более '+work.minYearsExclusive+' лет по специальности из перечня.'
+    return training+'.'
+  }
   const issue=path.verdict==='ask' && path.steps.find(item=>
     ['unknown','manual','insufficient','mismatch','short'].includes(item.state) ||
     (['experience','advanced'].includes(item.type) && item.state!=='done'))

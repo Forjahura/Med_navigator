@@ -1,18 +1,20 @@
-import {useState, useEffect, useRef} from 'react'
-import {ArrowUpRight, Bookmark, BookOpenText, Compass, FileText} from 'lucide-react'
+import {useState, useEffect, useRef, useMemo} from 'react'
+import {ArrowUpRight, Bookmark, BookOpenText, ClipboardList, Compass, FileText} from 'lucide-react'
 import {routesFor, rules, total, today} from './routes'
 import {activeCourses, hasClassroomRule, order266} from './duration'
 import {CourseLookup} from './TrainingTime'
 import Profile from './Profile'
-import {blank, entered, readModel, readBookmarks, screenFor} from './journey'
+import {blank, navigatorFacts, readModel, readBookmarks, screenFor} from './journey'
 import {Results, Saved} from './Results'
+import {initialView} from './Opportunities'
 import hero from './map.webp'
 import './styles.css'
 import './journey.css'
 import './network.css'
 
 const pages = {
-  find: ['Навигатор', Compass, 'Карьерный маршрут', 'Начните со своего образования или выберите желаемую должность.'],
+  find: ['Анкета', ClipboardList, 'Карьерный маршрут', 'Начните со своего образования или выберите желаемую должность.'],
+  map: ['Навигатор', Compass],
   library: ['Приказы', BookOpenText, 'Приказы и стандарты', 'Документы, по которым навигатор проверяет образование и рассчитывает сроки.'],
 }
 
@@ -59,15 +61,19 @@ function readSession() {
 }
 
 export default function App() {
-  const [model, change]=useState(readSession)
+  const [model, setModel]=useState(readSession)
+  const [view,setView]=useState(initialView)
   const [hash, setHash]=useState(location.hash)
   const [saved, setSaved]=useState(readSaved)
   const main=useRef(null)
   const screen=screenFor(hash)
-  const facts=entered(model.facts)
-  // Opening the map directly in a new tab must not invent an education.
-  const page=screen.page==='graph' && !screen.id && !facts.length ? 'find' : screen.page
-  const current=page==='graph'?'find':page
+  const facts=useMemo(()=>navigatorFacts(model.facts),[model.facts])
+  const page=screen.page
+  const current=page==='graph'?'map':page
+  function change(next) {
+    if(next.facts!==model.facts) setView(initialView)
+    setModel(next)
+  }
   function navigate(next) {
     const target=screenFor(next)
     if(target.origin==='goal' && target.id) change({...model,mode:'target',goal:target.id,role:target.job?next.slice(next.lastIndexOf('/')):''})
@@ -79,13 +85,10 @@ export default function App() {
     return ()=>window.removeEventListener('hashchange',sync)
   },[])
   useEffect(()=>{
-    if(page==='find' && screen.page==='graph') location.replace('#/find')
-  },[page,screen.page])
-  useEffect(()=>{
     try { sessionStorage.setItem('med-nav-form',JSON.stringify(model)) } catch { /* In-memory mode. */ }
   },[model])
   useEffect(()=>{
-    document.title='МедНавигатор · '+(pages[page]?.[2] || (page==='saved'?'Сохранённые':screen.id?'Пути к цели':'Направления по анкете'))
+    document.title='МедНавигатор · '+(pages[page]?.[2] || (page==='saved'?'Сохранённые':screen.id?'Пути к цели':facts.length?'Направления по анкете':'Каталог направлений'))
     main.current.focus({preventScroll:true})
     window.scrollTo(0,0)
   },[hash,page,screen.id])
@@ -103,7 +106,7 @@ export default function App() {
     <header>
       <div className="wrap header-inner">
         <button className="brand" onClick={()=>navigate('find')}><Logo/><span>Мед<span>Навигатор</span></span></button>
-        <nav>{Object.entries(pages).map(([id,[label,Icon]])=>
+        <nav aria-label="Основные разделы">{Object.entries(pages).map(([id,[label,Icon]])=>
           <button key={id} aria-current={current===id?'page':undefined} onClick={()=>navigate(id)}>
             <Icon size={18}/>{label}</button>)}</nav>
         <button className="saved" aria-label={"Сохранённые, "+saved.length} aria-pressed={page==='saved'}
@@ -134,7 +137,8 @@ export default function App() {
         {page==='saved' && <Saved routes={routesFor(facts)} {...{saved,toggle}} open={id=>navigate('saved-map/'+id)}
           home={()=>navigate('find')}/>}
         {page==='find' && <Profile {...{model,change}} build={navigate}/>}
-        {page==='graph' && <Results {...{facts,saved,toggle,screen,navigate,edit}}/>}
+        {page==='graph' && <Results {...{facts,saved,toggle,screen,navigate,edit,view,setView}}
+          incomplete={!facts.length && model.facts.some(f=>f.name)}/>}
       </>}
     </main>
     <footer className="wrap"><span>МедНавигатор · Демоверсия</span><span>Действует {rules.length} из {total} направлений</span></footer>

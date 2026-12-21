@@ -114,17 +114,24 @@ function continuity(path) {
   return 2
 }
 function compare(paths) {
-  // Decide once for the entire set, not pairwise: mixed known/unknown durations
-  // otherwise make sorting non-transitive. Keep all equally good alternatives.
+  // When any duration is missing, compare the number of new programmes first.
+  // Known durations still break ties within that group, even with a third,
+  // unmeasured alternative. Keep the same ordering keys for every comparison.
   const plans=paths.filter(p=>p.verdict==='plan' && p.inScope)
   const comparable=plans.every(p=>p.months!==null)
+  // Remaining time for an ongoing programme is not a full new study period.
+  const ongoing=new Set(plans.filter(p=>p.code==='pending').map(programs))
   return (a,b)=>{
     const group=b.inScope-a.inScope || b.related-a.related || priority(a)-priority(b)
     if (group) return group
     if (a.verdict==='plan') {
-      if (comparable && a.inScope && a.months!==b.months) return a.months-b.months
-      const count=programs(a)-programs(b) || continuity(a)-continuity(b) || a.missing-b.missing
-      if (count) return count
+      const count=programs(a)-programs(b)
+      if ((!comparable || !a.inScope) && count) return count
+      if (ongoing.has(programs(a)) && continuity(a)!==continuity(b)) return continuity(a)-continuity(b)
+      const duration=(a.months ?? Infinity)-(b.months ?? Infinity)
+      if (duration) return duration
+      const difference=count || continuity(a)-continuity(b) || a.missing-b.missing
+      if (difference) return difference
     }
     return order.indexOf(a.code)-order.indexOf(b.code) || a.missing-b.missing
   }

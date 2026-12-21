@@ -49,19 +49,23 @@ function PriorTraining() {
   return <p>Для новой ординатуры указан полный срок по ФГОС. Зачёт ранее изученных дисциплин и возможность сокращения срока по индивидуальному плану нужно согласовать с вузом.</p>
 }
 
-export function Duration({path, rule, weekly, setWeekly, prior}) {
+export function Duration({path, rule, weekly, setWeekly, prior, showDuration}) {
   const [choices,setChoices]=useState({})
   if (rule.closed) return null
-  const items=path.steps.filter(s=>['degree','bachelor','master','college','residency','training','retraining','advanced'].includes(s.type)
-    && s.state!=='done' && s.state!=='ineligible' && (!s.before || s.before>today()))
+  const items=showDuration ? path.steps.filter(s=>['degree','bachelor','master','college','residency','training','retraining','advanced'].includes(s.type)
+    && s.state!=='done' && s.state!=='ineligible' && (!s.before || s.before>today())) : []
   const rows=items.map(item=>studyOptions(rule,item))
-  const indices=rows.map((row,i)=>choices[i] ?? row.initial)
+  const indices=rows.map((row,i)=>choices[path.id]?.[i] ?? row.initial)
   const showHours=rows.some(row=>row.options.some(o=>o.info?.hours))
+  // A change of load can move a different path into first place. Keep the
+  // same input mounted and editable even when that path has no course hours.
+  const adjust=showHours || (showDuration && weekly!==defaultLoad)
   const total=items.some(s=>s.state==='pending') ? null : totalMonths(rows.map((row,i)=>row.options[indices[i]]?.info),Number(weekly))
-  if (!items.length) return null
-  return <TimePanel title="Сроки обучения" weekly={showHours?weekly:null} setWeekly={setWeekly} total={total}>
+  if (!items.length && !adjust) return null
+  return <TimePanel title="Сроки обучения" weekly={adjust?weekly:null} setWeekly={setWeekly} total={total}>
+    {adjust && !showHours && <p>Нагрузка влияет на сравнение вариантов с переподготовкой.</p>}
     {rows.map((row,i)=><PeriodRow key={i} row={row} weekly={weekly} value={indices[i]}
-      select={value=>setChoices({...choices,[i]:value})}/>)}
+      select={value=>setChoices({...choices,[path.id]:{...choices[path.id],[i]:value}})}/>)}
     {prior && items.some(s=>['residency','training'].includes(s.type)) && <PriorTraining/>}
   </TimePanel>
 }

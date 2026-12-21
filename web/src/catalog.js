@@ -3,7 +3,7 @@ import {formatMonths} from './duration.js'
 import {findGoals} from './search.js'
 
 export const categories = {
-  done:'Обучение пройдено', pending:'Завершить обучение', retrain:'Переподготовка',
+  pending:'Завершить обучение', retrain:'Переподготовка',
   residency:'Ординатура', multiple:'Несколько этапов', other:'Другая подготовка',
   ask:'Нужно уточнить', blocked:'Есть ограничения',
 }
@@ -36,15 +36,17 @@ export function catalog(routes, {query='', detail=false, sort='time'}={}) {
     // Search includes every active target. A filter must never replace the
     // applicant's records or hide a valid alternative for a requested job.
     const target=role?forJob(rule,entry.job):rule
-    if(!searching && (!target.related || target.closed)) continue
+    if(!searching && target.personal && (!target.related || target.closed)) continue
     const path=target.paths[0]
-    if(!path || path.verdict==='catalog') continue
+    if(!path) continue
     const advanced=path.steps.some(s=>s.state==='done' && ['residency','internship'].includes(s.fact?.type))
     if(!searching && detail && !advanced) continue
     const group=category(path)
     const job=role?entry.job:path.jobs[0]
     rows.push({rule,path,group,role,rank,job})
-    counts[group]=(counts[group]||0)+1
+    // Completed qualifications remain visible in the full list and in search.
+    // They do not require a separate tab for further training.
+    if(categories[group]) counts[group]=(counts[group]||0)+1
   }
   rows.sort((a,b)=>b.rank-a.rank||(sort==='time'?byDuration(a,b):0)||byTitle(a,b))
   const groups=Object.keys(categories).filter(id=>counts[id])

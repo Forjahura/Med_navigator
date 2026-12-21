@@ -29,7 +29,8 @@
 .start b{font-weight:600}
 .start p{margin-top:10px;font-size:13px;color:var(--muted)}
 .start button{display:flex;width:100%;margin-top:14px;border-top:1px solid var(--line);padding:12px 0 0;justify-content:flex-start}
-.path-options{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.path-options,.other-paths:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.path-title{display:block;font-size:12px;line-height:1.4;font-weight:600;margin-bottom:4px}
 .path-index,.dot{display:inline-grid;flex:none;place-items:center}
 .node:is(button.pathway,.destination):hover{border-color:var(--primary);box-shadow:0 4px 12px #116bb312}
 .destination{position:relative}
@@ -139,8 +140,16 @@
   .network{padding-block:18px}
   .destination-link{padding-block:7px}
 }
-.show-paths{font-size:13px;color:var(--primary);padding:9px 4px;min-height:40px}
+.show-paths{font-size:13px;color:var(--primary);padding:6px 4px;min-height:40px;border-radius:10px;line-height:1.35}
+.show-paths:hover{background:#ffffffb3}
+.show-paths .count{background:#fff;border:1px solid var(--light);font-size:12px;height:23px;min-width:23px}
+.show-paths svg{flex:none}
 .show-paths[aria-expanded=true] svg{transform:rotate(180deg)}
+.residency-note{display:flex;align-items:flex-start;gap:10px;margin:16px 4px 0;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.residency-note>svg{flex:none;color:var(--primary);margin-top:2px}
+.residency-note summary{cursor:pointer;font-weight:580;color:var(--primary);font-size:13px;margin-top:5px;width:fit-content}
+.residency-note ul{padding:7px 0 0 18px;color:var(--muted);font-size:13px;columns:2 260px;column-gap:32px}
+.residency-note li{break-inside:avoid;padding-block:2px}
 .step-source{font-size:12px;display:inline-flex;align-items:center;gap:5px;margin-top:8px}
 .selected-job{margin:-10px 0 17px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
 .next-action{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:14px;font-weight:540}
@@ -149,6 +158,8 @@
 .manual .dot,.insufficient .dot{color:#9a5c15;background:#ffefd6}
 .roles li small{font-size:12px}
 @media(max-width:760px){
+ .residency-note{font-size:13px;gap:8px;margin-top:13px}
+ .show-paths{font-size:12.5px;gap:6px}
  .next-action{align-items:flex-start;flex-direction:column;gap:7px}
  .map-heading>div{min-width:0}
  .map-heading h1{overflow-wrap:anywhere;font-size:24px}
