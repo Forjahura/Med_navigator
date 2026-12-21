@@ -1,139 +1,159 @@
 import entries from './rules.json' with {type: 'json'}
 
-const moscow = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Moscow'})
-export const today = () => moscow.format(new Date())
-export const shortDate = date => date.split('-').reverse().join('.')
-export function isDate(date) {
-  return typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) &&
-    Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date
-}
+import {activeRules, today} from './plannerDates.js'
+import {accepts} from './plannerFacts.js'
+import {additionalExperienceNames} from './experience.js'
+import {jobRestriction} from './jobRules.js'
+import {createPlanner, schedule} from './planner.js'
+import {defaultLoad} from './duration.js'
 
-// Only published rules in force today can supply goals, form choices or routes.
-export function activeRules(data, day) {
-  return isDate(day) ? data.filter(r => r.from <= day && day < r.until) : []
-}
+export {activeRules, today, isDate, shortDate} from './plannerDates.js'
+export {diplomaName} from './plannerFacts.js'
+
 export const rules = activeRules(entries, today())
+export const total = entries.length
 
 export const types = {
   degree: 'Специалитет', college: 'СПО', bachelor: 'Бакалавриат',
+  master: 'Магистратура', higher: 'Любое высшее образование',
+  advanced: 'Повышение квалификации', review: 'Сверка по приказу',
   residency: 'Ординатура', internship: 'Интернатура',
   training: 'Интернатура или ординатура', retraining: 'Профпереподготовка',
   equivalent: 'Профильное высшее образование и ДПО', experience: 'Стаж работы',
 }
-export const basic = ['degree', 'bachelor', 'college']
+export const basic = ['degree', 'college', 'bachelor', 'master', 'higher']
 export const status = {
   ready: 'Обучение пройдено', retrain: 'Переподготовка', study: 'Ординатура',
   pending: 'Завершить обучение', check: 'Уточнить данные', other: 'Другой диплом',
   short: 'Недостаточно стажа',
 }
-const order = ['ready', 'pending', 'retrain', 'moreStudy', 'check', 'short', 'study', 'other']
+const order = ['ready','pending','retrain','study','check','short','other']
 const choices = new Map()
+const dated = new Set()
+const measured = new Set()
 for (const step of rules.flatMap(r => r.paths.flat())) {
-  const fields = step.type === 'training' ? ['internship', 'residency'] : [step.type]
-  for (const type of fields) {
+  if (step.type === 'review') continue
+  for (const type of accepts(step)) {
     if (!choices.has(type)) choices.set(type, new Set())
-    for (const name of step.names) choices.get(type).add(name)
+    for (const name of step.names) {
+      choices.get(type).add(name)
+      if (step.before || step.after) dated.add(type + ':' + name)
+      if (step.minHours) measured.add(type + ':' + name)
+    }
   }
 }
+for (const name of additionalExperienceNames) choices.get('experience')?.add(name)
 const options = Object.fromEntries([...choices].map(([type, names]) =>
   [type, [...names].sort((a, b) => a.localeCompare(b, 'ru'))]))
 export const optionsFor = type => options[type] ?? []
+export const needsDate = f => !f.inProgress && dated.has(f.type + ':' + f.name)
+export const needsHours = f => measured.has(f.type + ':' + f.name)
 
-function checkFact(condition, fact, date) {
-  if (fact.date && !isDate(fact.date)) return 'unknown'
-  if (fact.inProgress || fact.date > date) return 'pending'
-  if (condition.after) {
-    if (!fact.date) return 'unknown'
-    if (fact.date <= condition.after) return 'ineligible'
-  }
-  if (condition.type === 'experience') {
-    if (!Number.isInteger(fact.months) || fact.months < 0 || fact.months > 1200) return 'unknown'
-    if (fact.months <= condition.minYearsExclusive * 12) return 'short'
-  }
-  return 'done'
+function matches(fact,basis) {
+  return fact?.type===basis.type && fact.name===basis.name
 }
 
-// Within a step a single matching qualification suffices. Never join evidence across alternatives.
-function assess(condition, facts, date) {
-  const allowed = condition.type === 'training' ? ['residency', 'internship'] : [condition.type]
-  const matches = facts.filter(f => allowed.includes(f.type) && condition.names.includes(f.name))
-    .map(fact => ({fact, state: checkFact(condition, fact, date)}))
-  for (const state of ['done', 'short', 'unknown', 'pending', 'ineligible']) {
-    const matched = matches.find(m => m.state === state)
-    if (matched) return {...condition, ...matched}
-  }
-  return {...condition, state: 'missing'}
-}
-
-function assessSteps(path, facts, date) {
-  const steps = path.map(condition => assess(condition, facts, date))
-  const education = steps.find(step => step.type === 'equivalent')
-  const index = path.findIndex(step => step.type === 'experience')
-  if (education?.state !== 'done' || index < 0) return steps
-
-  // Look for a common profile across all qualifications before flagging a mismatch.
-  const profiles = new Map(facts.filter(f => f.type === 'equivalent' &&
-    education.names.includes(f.name) && checkFact(education, f, date) === 'done')
-    .map(f => [f.name, f]))
-  const paired = assess(path[index], facts.filter(f => profiles.has(f.name)), date)
-  if (paired.fact) {
-    education.fact = profiles.get(paired.fact.name)
-    steps[index] = paired
-  } else {
-    const other = steps[index].fact ?? facts.find(f => f.type === 'experience' && f.name && !profiles.has(f.name))
-    if (other) steps[index] = {...path[index], fact: other, state: 'mismatch'}
-  }
-  return steps
-}
-
-function assessPath(path, facts, date) {
-  const steps = assessSteps(path, facts, date)
-  const lacks = steps.filter(s => s.state !== 'done')
-  const next = lacks[0]
-  const related = steps[0].state !== 'missing' && !lacks.some(s => s.state === 'ineligible')
-  let code
-  if (!next) code = 'ready'
-  else if (!related) code = 'other'
-  else if (next.state === 'short') code = 'short'
-  else if (next.state === 'unknown' || next.type === 'experience') code = 'check'
-  else if (next.state === 'pending') code = 'pending'
-  else if (['training', 'residency', 'internship'].includes(next.type)) code = 'study'
-  else code = 'retrain'
-  return {steps, related, code, missing: lacks.length}
-}
-
-
-// A selected diploma highlights direct routes. A residency highlights only paths
-// that use it. Both views check every mandatory step against the full profile.
-function matches(fact, basis) {
-  return fact?.type === basis.type && fact.name === basis.name
-}
-
-function usesBasis(path, basis) {
-  if (!path.related || !basis) return path.related
+// The optional basis changes which plans to highlight, never the available evidence.
+function usesBasis(steps,basis) {
+  if (!basis) return true
   if (basic.includes(basis.type)) {
-    if (!matches(path.steps[0].fact, basis)) return false
-    const needsPriorTraining = path.steps.slice(1, -1).some(s => s.type === 'training')
-    return !needsPriorTraining || path.code === 'ready'
+    if (!matches(steps[0].fact,basis)) return false
+    return !steps.slice(1,-1).some(s=>s.type==='training') || steps.every(s=>s.state==='done')
   }
-  return path.steps.some(step => matches(step.fact, basis) && step.state === 'done')
+  return steps.some(step=>matches(step.fact,basis) && step.state==='done')
 }
 
-function rank(path) {
-  // Finish the last course first, but prefer immediate retraining to several future steps.
-  return order.indexOf(path.code === 'pending' && path.missing > 1 ? 'moreStudy' : path.code)
+function assessPath(rule, path, job, weekly) {
+  const {steps,jobs}=path
+  const first=steps[0]
+  const remaining=steps.filter(s=>s.state!=='done')
+  const next=remaining[0]
+  const excluded=remaining.find(s=>s.state==='ineligible')
+  // A transition for experienced staff with any university degree isn't a new career option.
+  const specific=first.type!=='higher' || first.fact?.type==='higher'
+  const related=!rule.closed && specific && !!first.fact && !excluded
+  const restricted=rule.restrictions[job || jobs[0]]
+  const common={...path,related,missing:remaining.length,months:null}
+  const result=(code,verdict,reason='')=>({...common,code,verdict,reason})
+  if (!rule.personal) return result('other','catalog',restricted)
+  if (rule.closed || excluded) return result('other','blocked',rule.closed ? rule.note : 'Дата документа не соответствует условию.')
+  if (!first.fact) {
+    const missing=first.type==='equivalent' || !rule.hasDiploma
+    return result('other',missing?'ask':'blocked',first.reason)
+  }
+  if (restricted) return result('check','ask',restricted)
+  if (!next) return {...result('ready','done'),months:0}
+  if (!specific) return result('check','ask')
+
+  // A later uncertainty or a certificate obtained before its prerequisite
+  // cannot be hidden by a plausible-looking first step.
+  const issue=remaining.find(s=>['unknown','manual','insufficient','mismatch','short'].includes(s.state) ||
+    s.type==='experience' || s.type==='advanced')
+  if (issue) {
+    const reason=issue.reason || (issue!==next ? 'Сверьте условие «'+types[issue.type]+'».' : '')
+    return result(issue.state==='short'?'short':'check','ask',reason)
+  }
+  const timing=schedule(rule,steps,rule.day,weekly)
+  if (timing.reason) return result('check','ask',timing.reason)
+  const code=next.state==='pending' ? 'pending' : next.type==='retraining' ? 'retrain' : 'study'
+  return {...result(code,'plan'),months:timing.months}
 }
 
-export function routesFor(facts, basis = null) {
-  const day = today()
-  // A condition may accept several of the person's qualifications.
-  const evidence = basis
-    ? [...facts].sort((a, b) => matches(b, basis) - matches(a, basis))
-    : facts
-  return rules.map(rule => {
-    const paths = rule.paths.map(path => assessPath(path, evidence, day))
-    paths.sort((a, b) => usesBasis(b, basis) - usesBasis(a, basis) ||
-      rank(a) - rank(b) || a.missing - b.missing)
-    return {...rule, paths, code: paths[0].code, related: usesBasis(paths[0], basis)}
-  }).sort((a, b) => order.indexOf(a.code) - order.indexOf(b.code) || a.name.localeCompare(b.name, 'ru'))
+const rank={done:0,plan:1,ask:2,blocked:3}
+const programs=path=>path.steps.filter(s=>s.state==='missing').length
+function priority(path) {
+  // Check a potentially sufficient retraining certificate before sending the
+  // user through another programme just because the certificate lacks a date.
+  if (path.verdict==='ask' && path.missing===1 && path.steps.at(-1).type==='retraining' &&
+    path.steps.at(-1).before && path.steps.at(-1).state==='unknown') return 0.5
+  return rank[path.verdict]
+}
+function continuity(path) {
+  if (path.code==='retrain' && path.missing===1) return 0
+  if (path.code==='pending') return 1
+  return 2
+}
+function compare(paths) {
+  // Decide once for the entire set, not pairwise: mixed known/unknown durations
+  // otherwise make sorting non-transitive. Keep all equally good alternatives.
+  const plans=paths.filter(p=>p.verdict==='plan' && p.inScope)
+  const comparable=plans.every(p=>p.months!==null)
+  return (a,b)=>{
+    const group=b.inScope-a.inScope || b.related-a.related || priority(a)-priority(b)
+    if (group) return group
+    if (a.verdict==='plan') {
+      if (comparable && a.inScope && a.months!==b.months) return a.months-b.months
+      const count=programs(a)-programs(b) || continuity(a)-continuity(b) || a.missing-b.missing
+      if (count) return count
+    }
+    return order.indexOf(a.code)-order.indexOf(b.code) || a.missing-b.missing
+  }
+}
+
+// Derive each job view afresh, so a new job or workload can replace the
+// previous winner without losing alternatives or changing shared rule data.
+export function forJob(rule, job='', weekly=Number(defaultLoad)) {
+  const paths=rule.candidates.filter(path=>!job || path.jobs.includes(job))
+    .map(path=>assessPath(rule,path,job,Number(weekly)))
+  if (rule.personal) paths.sort(compare(paths))
+  const best=paths[0]
+  return {...rule,paths,code:best?.code ?? 'other',verdict:best?.verdict ?? 'blocked',
+    related:!!best?.related && best.inScope}
+}
+
+export function routesFor(facts,basis=null,{day=today(),weekly=Number(defaultLoad)}={}) {
+  const active=activeRules(entries,day)
+  const evidence=basis ? [...facts].sort((a,b)=>matches(b,basis)-matches(a,basis)) : facts
+  const plan=createPlanner(active,evidence,day)
+  const hasDiploma=facts.some(f=>basic.includes(f.type) && f.name)
+  return active.map(rule=>{
+    const restrictions=Object.fromEntries(rule.jobs.map(j=>[j,jobRestriction(rule,j,facts)]))
+    const candidates=rule.paths.map((path,i)=>{
+      const steps=plan(rule,path)
+      const jobs=[...(rule.pathJobs?.[i] ?? rule.jobs)].sort((a,b)=>!!restrictions[a]-!!restrictions[b])
+      const id=(rule.level==='spo'?'II.':'I.')+rule.pos+'·'+(i+1)
+      return {steps,jobs,id,inScope:usesBasis(steps,basis)}
+    })
+    return forJob({...rule,candidates,restrictions,day,hasDiploma,personal:facts.length>0},'',weekly)
+  }).sort((a,b)=>order.indexOf(a.code)-order.indexOf(b.code) || a.name.localeCompare(b.name,'ru'))
 }

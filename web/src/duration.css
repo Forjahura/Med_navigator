@@ -1,0 +1,39 @@
+.durations{margin:22px 0 16px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.durations .row,.period-row,.durations>p{padding:14px 18px}
+.durations .row{background:var(--pale);gap:12px;flex-wrap:wrap}
+.durations h3,.durations label,.durations a,.documents{display:flex;align-items:center;gap:8px}
+.durations h3{font-size:17px;color:var(--navy)}
+.durations label,.period-row small,.durations>p,.durations a{font-size:12px;line-height:1.55}
+.durations label input[type=number]{width:74px;min-height:34px;padding:5px 8px;border:1px solid var(--control);border-radius:8px;background:white}
+.period-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;align-items:center}
+.period-row>div{display:grid;gap:4px;min-width:0}
+.period-row select,.job-filter select{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis;border:1px solid var(--control);background:white;padding:9px 10px;border-radius:8px}
+.period-row+.period-row,.durations>p{border-top:1px solid var(--line)}
+.period-row strong{color:var(--navy);font:800 19px/1.4 Manrope,Inter,sans-serif}
+.period-value{justify-items:end;text-align:right}
+.documents{flex-wrap:wrap;justify-content:flex-end}
+.durations a{gap:3px;font-weight:600}
+.durations a:hover{text-decoration:underline}
+.durations>p a{display:inline}
+.period-row small,.durations>p{color:var(--muted)}
+.job-filter{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin-bottom:20px;font-weight:600}
+.job-filter select{font-weight:400}
+.roles{margin:14px 0}
+.roles summary{font-weight:600;color:var(--primary);cursor:pointer}
+.roles ul{padding:8px 0 0 19px}
+.steps>li,.node,.period-row{overflow-wrap:anywhere}
+@media(max-width:680px){
+  .durations .row,.period-row,.durations>p{padding:12px}
+  .period-row,.job-filter{grid-template-columns:minmax(0,1fr);gap:8px}
+  .period-value{text-align:left;justify-items:start}
+  .documents{justify-content:flex-start}
+}
+.library .durations{margin:0;background:white;overflow:visible}
+.library .durations>.row{border-radius:14px 14px 0 0}
+.library .fact-select .goal-popup{min-width:100%}
+.period-row select,.job-filter select{appearance:auto}
+.lookup{min-width:0}
+.time-tabs{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap}
+.time-tabs button{padding:10px 16px;border-radius:10px;color:var(--navy)}
+.time-tabs button[aria-pressed=true]{background:var(--primary);color:white}
+@media(max-width:450px){.time-tabs button{padding:10px 7px;font-size:13px;flex:1}}

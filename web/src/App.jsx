@@ -1,8 +1,10 @@
 import {useState, useEffect, useRef} from 'react'
 import {ArrowUpRight, Bookmark, BookOpenText, Compass, FileText} from 'lucide-react'
-import {routesFor, rules, shortDate} from './routes'
+import {routesFor, rules, total, today} from './routes'
+import {activeCourses, hasClassroomRule, order266} from './duration'
+import {CourseLookup} from './TrainingTime'
 import Profile from './Profile'
-import {blank, entered, readModel, screenFor} from './journey'
+import {blank, entered, readModel, readBookmarks, screenFor} from './journey'
 import {Results, Saved} from './Results'
 import hero from './map.webp'
 import './styles.css'
@@ -11,19 +13,26 @@ import './network.css'
 
 const pages = {
   find: ['Навигатор', Compass, 'Карьерный маршрут', 'Начните со своего образования или выберите желаемую должность.'],
-  library: ['Приказы', BookOpenText, 'Приказы Минздрава', 'Здесь собраны действующие документы, на которых основаны маршруты.'],
+  library: ['Приказы', BookOpenText, 'Приказы и стандарты', 'Документы, по которым навигатор проверяет образование и рассчитывает сроки.'],
 }
 
 function Library() {
-  const orders = new Map(rules.map(rule => [rule.order, rule]))
+  const orders = [
+    ['Приказ Минздрава № 435н от 14.05.2026','Номенклатура специальностей. Высшее и среднее профессиональное образование.',
+      'https://edu.rosminzdrav.ru/fileadmin/user_upload/documents/mz/2026/435n_14.05.2026_nomenklatura_specialnostei__1___1_.pdf'],
+    ['Приказ Минздрава № 436н от 14.05.2026','Должности, варианты подготовки и требования к стажу.',rules[0].url.split('#')[0]],
+    ['Программы переподготовки Минздрава',activeCourses.length+' вариантов программ. В каждом маршруте есть ссылка на приказ, если срок подтверждён.',
+      'https://fgou-vunmc.ru/nauchno-metodicheskoe-obespechenie-sistemy-obrazovaniya/'],
+    ['ФГОС по направлениям ординатуры','Срок обучения по конкретной специальности и условия индивидуального учебного плана.', 'https://fgosvo.ru/fgosvo/index/30'],
+    ['Образовательные стандарты','Сроки очного обучения. Ссылки на конкретные ФГОС приведены в маршрутах.', 'https://fgos.ru/'],
+  ]
+  if (hasClassroomRule(today())) orders.push(['Приказ Минобрнауки № 266 от 24.03.2025','Организация ДПО. Академический час аудиторных занятий равен 45 минутам.',order266])
   return <div className="library">
-    {Array.from(orders.values(), rule =>
-      <a className="panel" key={rule.order} href={rule.url.split('#')[0]} target="_blank" rel="noopener noreferrer">
+    <CourseLookup/>
+    {orders.map(([name,note,url])=>
+      <a className="panel" key={url} href={url} target="_blank" rel="noopener noreferrer">
         <span className="specialty mint"><FileText/></span>
-        <span>
-          <strong>Приказ № {rule.order}{rule.order==='436н' && ' от 14.05.2026'}</strong>
-          <small>Квалификационные требования с {shortDate(rule.from)}</small>
-        </span>
+        <span><strong>{name}</strong><small>{note}</small></span>
         <ArrowUpRight size={21}/>
       </a>)}
   </div>
@@ -31,17 +40,16 @@ function Library() {
 
 function Logo() {
   return <svg viewBox="0 0 42 42" width="38" height="38" role="presentation">
-    <rect width="42" height="42" rx="13" fill="#00867d"/>
+    <rect width="42" height="42" rx="13" fill="var(--primary)"/>
     <path d="M17 7h8v9l9 1v8h-9v9h-8v-9H8v-8h9z" fill="#fff" stroke="#fff" strokeWidth="2" strokeLinejoin="round"/>
-    <path d="M14 28l5.3-9.3L29 13l-5.7 9.7Z" stroke="#00867d" strokeWidth="1.7" fill="#00867d" strokeLinejoin="round"/>
+    <path d="M14 28l5.3-9.3L29 13l-5.7 9.7Z" stroke="var(--primary)" strokeWidth="1.7" fill="var(--primary)" strokeLinejoin="round"/>
     <circle cx="21.5" cy="20.7" r="1.6" fill="white"/>
   </svg>
 }
 
 function readSaved() {
   try {
-    const ids = JSON.parse(localStorage.getItem('med-nav-saved') || '[]')
-    return Array.isArray(ids) ? [...new Set(ids.filter(id=>rules.some(r=>r.id===id)))] : []
+    return readBookmarks(localStorage.getItem('med-nav-saved'))
   } catch { return [] }
 }
 
@@ -62,7 +70,7 @@ export default function App() {
   const current=page==='graph'?'find':page
   function navigate(next) {
     const target=screenFor(next)
-    if(target.origin==='goal' && target.id) change({...model,mode:'target',goal:target.id})
+    if(target.origin==='goal' && target.id) change({...model,mode:'target',goal:target.id,role:target.job?next.slice(next.lastIndexOf('/')):''})
     location.hash='/'+next
   }
   useEffect(()=>{
@@ -77,12 +85,12 @@ export default function App() {
     try { sessionStorage.setItem('med-nav-form',JSON.stringify(model)) } catch { /* In-memory mode. */ }
   },[model])
   useEffect(()=>{
-    document.title='МедНавигатор · '+(pages[page]?.[2] || (page==='saved'?'Сохранённые':screen.id?'Пути к цели':'Карта маршрутов'))
+    document.title='МедНавигатор · '+(pages[page]?.[2] || (page==='saved'?'Сохранённые':screen.id?'Пути к цели':'Направления по анкете'))
     main.current.focus({preventScroll:true})
     window.scrollTo(0,0)
   },[hash,page,screen.id])
   function edit() {
-    if(screen.id) change({...model,mode:'target',goal:screen.id})
+    if(screen.id) change({...model,mode:'target',goal:screen.id,role:screen.job?hash.slice(hash.lastIndexOf('/')):''})
     else if(screen.origin==='map') change({...model,mode:'education'})
     navigate('find')
   }
@@ -115,7 +123,8 @@ export default function App() {
           <img src={hero} alt=""/>
           <div className="intro">
             {page==='find' && <div className="progress">
-              <span aria-current="step"><b>1</b>Анкета</span><i/><span><b>2</b>Карта маршрутов</span>
+              <span aria-current="step"><b>1</b>Анкета</span><i/><span><b>2</b>{model.mode==='target'?'Маршрут':'Направления'}</span>
+              {model.mode!=='target' && <><i/><span><b>3</b>Маршрут</span></>}
             </div>}
             <h1>{pages[page][2]}</h1>
             <p>{pages[page][3]}</p>
@@ -128,6 +137,6 @@ export default function App() {
         {page==='graph' && <Results {...{facts,saved,toggle,screen,navigate,edit}}/>}
       </>}
     </main>
-    <footer className="wrap"><span>МедНавигатор · Демоверсия</span><span>Направлений в базе — {rules.length}</span></footer>
+    <footer className="wrap"><span>МедНавигатор · Демоверсия</span><span>Действует {rules.length} из {total} направлений</span></footer>
   </>
 }

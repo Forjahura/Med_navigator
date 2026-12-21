@@ -11,12 +11,11 @@ const sources = {
   nursing: [85, 115], 'nursing-spo': [25, 170],
 }
 const byId = Object.fromEntries(rules.map(r => [r.id, r]))
-const doctors = rules.filter(r => r.job.startsWith('Врач'))
+const doctors = rules.filter(r => sources[r.id] && r.job.startsWith('Врач'))
 
 test('Для каждой цели опубликована только действующая редакция с точной ссылкой на приказ', () => {
-  assert.equal(rules.length, Object.keys(sources).length)
-  assert.deepEqual(Object.keys(byId).sort(), Object.keys(sources).sort())
-  for (const r of rules) {
+  for (const id of Object.keys(sources)) {
+    const r = byId[id]
     const [position, page] = sources[r.id]
     const section = r.id.endsWith('-spo') ? 'II' : 'I'
     assert.deepEqual([r.order, r.from, r.until], ['436н', '2026-09-01', '2032-09-01'], r.id)
@@ -39,13 +38,13 @@ test('Условия заполнены и не повторяются', () => {
     for (const path of r.paths) {
       assert.ok(path.length, r.id)
       for (const c of path) {
-        const keys = ['type', 'names']
-        if (c.type === 'experience') keys.push('minYearsExclusive')
-        if (r.id === 'pharmacy' && c.type === 'degree') keys.push('after')
-        assert.deepEqual(Object.keys(c).sort(), keys.sort(), r.id)
+        const keys = ['type', 'names', 'also', 'residencyGroups', 'after', 'before', 'minHours', 'minYearsExclusive', 'minYears', 'minMonths']
+        assert.ok(Object.keys(c).every(k=>keys.includes(k)),r.id)
+        if (c.type==='experience') assert.equal(['minYears','minMonths','minYearsExclusive'].filter(k=>k in c).length,1)
+        if (c.minHours) assert.equal(c.type,'retraining')
         assert.ok(c.names.length && c.names.every(n => n && n.trim() === n), r.id)
         assert.equal(new Set(c.names).size, c.names.length, r.id)
-        if (c.type === 'retraining') assert.deepEqual(c.names, [r.name], r.id)
+        if (c.type === 'retraining' && !['s1-21','s1-46','s2-6'].includes(r.id)) assert.deepEqual(c.names, [r.name], r.id)
       }
     }
   }
@@ -78,9 +77,9 @@ test('Гастроэнтерология открывает дополнител
 test('У фармацевтов и сестринских специальностей СПО и высшее образование разделены', () => {
   assert.deepEqual(shape(byId.pharmacy), [['degree']])
   assert.equal(byId.pharmacy.paths[0][0].after, '2016-01-01')
-  assert.deepEqual(shape(byId['pharmacy-spo']), [['college']])
+  assert.deepEqual(shape(byId['pharmacy-spo']), [['college'],['college','experience']])
   assert.deepEqual(shape(byId.nursing), [['bachelor'], ['degree']])
   assert.deepEqual(shape(byId['nursing-spo']), [['college'], ['college', 'retraining']])
   assert.deepEqual(byId['nursing-spo'].paths[1][0].names, ['Лечебное дело', 'Акушерское дело'])
-  for (const r of rules.filter(r => !doctors.includes(r))) assert.deepEqual(r.paths[0][0].names, [r.name])
+  for (const r of rules.filter(r => sources[r.id] && !doctors.includes(r))) assert.deepEqual(r.paths[0][0].names, [r.name])
 })

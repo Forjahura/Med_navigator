@@ -1,9 +1,10 @@
 import {useState} from 'react'
 import {ArrowRight, Check, ChevronDown, GraduationCap, Info, Plus, RotateCcw, Signpost,
   Sparkles, Target, Trash2} from 'lucide-react'
-import {GoalSelect, Select} from './Common'
-import {optionsFor, rules, types, today} from './routes'
+import {FactSelect, GoalSelect, Select} from './Common'
+import {needsHours, optionsFor, rules, total, types, today} from './routes'
 import {baseTypes, blank, changeType, clinicalDegree, entered, exampleFor, hasDate, recordTypes, validate} from './journey'
+import './experience.css'
 
 const modes = [
   ['education',Signpost,'Подобрать направления','Узнать, куда я могу пойти с моим образованием.'],
@@ -15,6 +16,7 @@ function ErrorText({message}) {
 }
 
 function ModeChoice({model, update, error}) {
+  const selected=rules.find(r=>r.id===model.goal)
   return <section className="choices" aria-labelledby="question">
     <h2 id="question">С чего начнём?</h2>
     <div role="radiogroup" aria-labelledby="question" className="mode-options">
@@ -29,17 +31,67 @@ function ModeChoice({model, update, error}) {
     </div>
     {model.mode==='target' && <div className="field goal-field" data-field="goal">
       Моя цель
-      <GoalSelect allowEmpty label="Моя цель" value={model.goal} onChange={goal=>update({goal})} invalid={!!error}/>
-      {model.goal && <small>{rules.find(r=>r.id===model.goal)?.job}</small>}
+      <GoalSelect allowEmpty label="Моя цель" value={model.goal} onChange={(goal,role)=>update({goal,role})} invalid={!!error}/>
+      {model.goal && <small>{selected?.closed ? 'Приём на должности прекращён. Доступна справка.' : selected?.jobs[Number(model.role?.slice(1))-1] || selected?.job}</small>}
       <ErrorText message={error}/>
     </div>}
   </section>
 }
 
+function Experience({fact:f,index:i,edit,errors}) {
+  const byDate = f.start!==undefined
+  const change = dates => {
+    if (dates!==byDate) edit({type:f.type,name:f.name,...(dates?{start:''}:{})})
+  }
+  return <div className="work-period">
+    <div role="group" aria-label={'Как указать стаж '+i} className="period-mode">
+      <button type="button" aria-pressed={!byDate} onClick={()=>change(false)}>В месяцах</button>
+      <button type="button" aria-pressed={byDate} onClick={()=>change(true)}>По датам</button>
+    </div>
+    {byDate ? <>
+      <div className="work-dates">
+        <label className="field" data-field={'start'+i}>Начало работы
+          <input type="date" max={today()} value={f.start} aria-invalid={!!errors['start'+i]}
+            onChange={e=>edit({...f,start:e.target.value})}/>
+          <ErrorText message={errors['start'+i]}/>
+        </label>
+        <label className="field" data-field={'date'+i}>Окончание работы
+          <input type="date" max={today()} min={f.start || undefined} value={f.date || ''} aria-invalid={!!errors['date'+i]}
+            onChange={e=>edit({...f,date:e.target.value})}/>
+          <ErrorText message={errors['date'+i]}/>
+        </label>
+      </div>
+      <small>Если продолжаете работать, оставьте окончание пустым. Для другого периода добавьте ещё одну запись о стаже.</small>
+    </> : <label className="field" data-field={'months'+i}>Полных месяцев работы
+      <input type="number" min="0" max="1200" step="1" placeholder="Например, 48" value={f.months ?? ''}
+        aria-invalid={!!errors['months'+i]}
+        onChange={e=>edit({...f,months:e.target.value===''?undefined:Number(e.target.value)})}/>
+      <ErrorText message={errors['months'+i]}/>
+      <small>Укажите общий стаж по этому профилю. Если важны отдельные дни, выберите «По датам».</small>
+    </label>}
+  </div>
+}
+
+function StudyDate({fact:f,index:i,edit,errors}) {
+  const dated = hasDate(f)
+  const field = <label className="field extra-input" data-field={'date'+i}>
+    {f.inProgress?'Ожидаемая дата окончания':'Дата окончания программы'}
+    <input type="date" max={f.inProgress?undefined:today()} min={f.inProgress?today():undefined}
+      value={f.date || ''} aria-invalid={!!errors['date'+i]} onChange={e=>edit({...f,date:e.target.value})}/>
+    <ErrorText message={errors['date'+i]}/>
+    {dated && !f.date && <small>Без даты мы покажем, какое условие нужно проверить.</small>}
+  </label>
+  if (dated) return field
+  return <details className="optional-date" open={!!(f.date || errors['date'+i])}>
+    <summary>{f.inProgress?'Планируемое окончание':'Дата окончания'} · необязательно</summary>
+    {field}
+  </details>
+}
+
 function Fact({fact:f, index:i, choices, edit, remove, errors}) {
   const study = !['equivalent','experience'].includes(f.type)
   const typeLabel = i ? 'Вид подготовки' : 'Уровень образования'
-  const nameLabel = f.type==='experience'?'Специальность по стажу':'Специальность'
+  const nameLabel = f.type==='experience'?'Специальность или должность':'Специальность'
   return <div className={'record'+(i?' extra':'')}>
     <div className="record-fields">
       <div className="field">{typeLabel}
@@ -52,27 +104,23 @@ function Fact({fact:f, index:i, choices, edit, remove, errors}) {
           {study && f.name && <label className="checkbox"><input type="checkbox" checked={!!f.inProgress}
             onChange={e=>edit({...f, inProgress:e.target.checked, date:undefined})}/>Ещё учусь</label>}
         </div>
-        <Select label={nameLabel+(i?' '+i:'')} value={f.name} invalid={!!errors['name'+i]}
-          onChange={name=>edit({type:f.type,name,inProgress:!!name && f.inProgress})}>
-          <option value="">Выберите специальность</option>
-          {optionsFor(f.type).map(n=><option key={n}>{n}</option>)}
-        </Select>
+        <FactSelect label={nameLabel+(i?' '+i:'')} value={f.name} invalid={!!errors['name'+i]}
+          placeholder={f.type==='experience'?'Профиль или должность':undefined}
+          options={optionsFor(f.type)}
+          onChange={name=>{if (name!==f.name) edit(f.type==='experience'?{...f,name}:{type:f.type,name,inProgress:!!name && f.inProgress})}}/>
         <ErrorText message={errors['name'+i]}/>
       </div>
       {i>0 && <button className="icon trash" aria-label={'Удалить запись '+i} onClick={remove}><Trash2 size={17}/></button>}
     </div>
     {f.type==='equivalent' && <small>Укажите профиль, по которому высшее и дополнительное профессиональное образование соответствуют требованиям.</small>}
-    {hasDate(f) &&
-      <label className="field extra-input" data-field={'date'+i}>Дата окончания специалитета
-        <input type="date" max={today()} value={f.date || ''} onChange={e=>edit({...f,date:e.target.value})}/>
-        <ErrorText message={errors['date'+i]}/>
-        {!f.date && <small>Без даты мы покажем, какое условие нужно проверить.</small>}
-      </label>}
-    {f.type==='experience' && <label className="field extra-input" data-field={'months'+i}>Стаж по специальности, месяцев
-      <input type="number" min="0" max="1200" placeholder="Например, 48" value={f.months ?? ''}
-        onChange={e=>edit({...f,months:e.target.value===''?undefined:Number(e.target.value)})}/>
-      <ErrorText message={errors['months'+i]}/>
+    {study && f.name && <StudyDate fact={f} index={i} edit={edit} errors={errors}/>}
+    {needsHours(f) && <label className="field extra-input" data-field={'hours'+i}>Объём программы, акад. ч
+      <input type="number" min="1" step="1" placeholder={f.inProgress?'Полный объём курса':'По документу об обучении'} value={f.hours ?? ''}
+        aria-invalid={!!errors['hours'+i]} onChange={e=>edit({...f,hours:e.target.value===''?undefined:Number(e.target.value)})}/>
+      <ErrorText message={errors['hours'+i]}/>
+      {!f.hours && <small>Для некоторых маршрутов приказ устанавливает минимум часов.</small>}
     </label>}
+    {f.type==='experience' && <Experience fact={f} index={i} edit={edit} errors={errors}/>}
   </div>
 }
 
@@ -100,8 +148,6 @@ export default function Profile({model, change, build}) {
   const update = patch=>change({...model,...patch})
   const hasFacts = !!entered(facts).length || facts.length>1
   const errors = tried ? validate(model) : {}
-  const clinical = facts.some(clinicalDegree) || (!facts[0].name && facts[0].type==='degree')
-  const choices = recordTypes.filter(t=>clinical || !['residency','internship'].includes(t))
   function submit() {
     const first = Object.keys(validate(model))[0]
     if (first) {
@@ -110,7 +156,7 @@ export default function Profile({model, change, build}) {
       return
     }
     setTried(false)
-    build(mode==='target'?'goal/'+goal:'map')
+    build(mode==='target'?'goal/'+goal+(model.role || ''):'map')
   }
   function toggleExample() {
     setTried(false)
@@ -128,18 +174,14 @@ export default function Profile({model, change, build}) {
       </div>
       {mode==='target' && !hasFacts && <p className="optional">Можно оставить анкету пустой и посмотреть все требования к цели.</p>}
       {facts.map((fact,i)=><Fact key={i} index={i} {...{fact,errors}}
-        choices={!i?baseTypes:choices.includes(fact.type)?choices:[...choices,fact.type]}
+        choices={!i?baseTypes:recordTypes}
         edit={next=>update({facts:facts.map((old,j)=>j===i?next:old)})}
         remove={()=>update({facts:facts.filter((_,j)=>j!==i)})}/>)}
-      {!clinical && facts.some(f=>['residency','internship'].includes(f.type)) &&
-        <p className="optional">Для врачебных маршрутов добавьте специалитет по лечебному делу или педиатрии.</p>}
-      {facts.some(f=>f.type==='experience') && !facts.some(f=>f.type==='equivalent') &&
-        <p className="optional">Чтобы учесть стаж, в разделе «Ещё» добавьте профильное высшее образование и ДПО.</p>}
-      <AddRecord {...{facts,choices}} add={type=>update({facts:[...facts,{type,name:''}]})}/>
+      <AddRecord facts={facts} choices={recordTypes} add={type=>update({facts:[...facts,{type,name:''}]})}/>
       <div className="form-bottom">
-        <button className="primary build" onClick={submit}>{mode==='target'?'Показать маршрут':'Построить карту'}<ArrowRight size={19}/></button>
+        <button className="primary build" onClick={submit}>{mode==='target'?'Показать маршрут':'Показать направления'}<ArrowRight size={19}/></button>
       </div>
     </section>
-    <p className="scope"><Info size={16}/>Показана часть специальностей. Условия допуска к работе проверяются отдельно.</p>
+    <p className="scope"><Info size={16}/>В базе {total} направлений по приказу № 436н. Допуск к работе проверяется отдельно.</p>
   </div>
 }

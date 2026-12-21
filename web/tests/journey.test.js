@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
   blank, branches, changeType, clinicalDegree, entered, example, exampleFor, hasDate, pathSummary,
-  nextStep, readModel, screenFor, validate, variant,
+  nextStep, readBookmarks, readModel, screenFor, validate, variant,
 } from '../src/journey.js'
 import {routesFor} from '../src/routes.js'
 
@@ -100,7 +100,7 @@ test('Повреждённая или устаревшая сессия безо
 test('При смене вида подготовки сохраняется только допустимая специальность', () => {
   const resident = {...example[1], inProgress: true}
   assert.deepEqual(changeType(resident, 'internship'), {...resident, type: 'internship'})
-  assert.deepEqual(changeType({...resident, name: 'Авиационная и космическая медицина'}, 'internship'),
+  assert.deepEqual(changeType({...resident, name: 'Ортодонтия'}, 'internship'),
     {type: 'internship', name: ''})
   assert.deepEqual(changeType({...pharmacy, date: '2018-05-01'}, 'college'), {type: 'college', name: ''})
   assert.ok(clinicalDegree(neuro[0]))
@@ -113,7 +113,7 @@ test('Диплом открывает все прямые пути, ордина
   const gastro = {type:'residency', name:'Гастроэнтерология'}
   const ids = groups => groups.flatMap(g=>g.rules.map(r=>r.id)).sort()
   const fromDegree = graph([degree])
-  assert.equal(ids(fromDegree).length, 10)
+  assert.equal(ids(fromDegree).length, 78)
   for (const facts of [[degree, gastro], [gastro, degree]]) {
     const all = graph(facts)
     assert.deepEqual(ids(all), ids(fromDegree))
@@ -121,8 +121,9 @@ test('Диплом открывает все прямые пути, ордина
     assert.equal(onlyRule(all, 'cardiology').code, 'study')
     const diploma = branches(routesFor(facts, degree))
     const advanced = branches(routesFor(facts, gastro))
-    assert.deepEqual(ids(diploma), ids(fromDegree))
-    assert.deepEqual(ids(advanced), ['allergy','dietetics','gastro','nephrology'])
+    assert.deepEqual(ids(diploma), ids(fromDegree).filter(id=>id!=='s1-33')) // Для косметологии нужна предшествующая подготовка.
+    assert.deepEqual(ids(advanced), ['gastro','allergy','s1-11','dietetics','s1-29','s1-46','s1-60','s1-62','s1-35','s1-39','nephrology','s1-67',
+      's1-71','s1-72','s1-76','s1-79','s1-81','s1-101','s1-102','s1-109','s1-110','s1-112','s1-116'].sort())
     for (const id of ['allergy','dietetics','nephrology']) {
       assert.equal(onlyRule(all, id).code, 'retrain')
       assert.equal(onlyRule(advanced, id).paths[0].steps[1].fact, gastro)
@@ -155,13 +156,13 @@ test('Поиск по должности учитывает регистр и п
 test('Для одноимённых дипломов СПО и бакалавриата карта показывает разные должности', () => {
   const course = {type: 'retraining', name: 'Сестринское дело'}
   const spo = graph([medicine])
-  assert.deepEqual(spo.flatMap(g => g.rules.map(r => r.id)), ['nursing-spo'])
-  assert.equal(spo[0].code, 'retrain')
+  assert.equal(onlyRule(spo, 'nursing-spo').code, 'retrain')
+  assert.ok(spo.flatMap(g=>g.rules).every(r=>r.level==='spo'))
   assert.equal(onlyRule(graph([medicine, course]), 'nursing-spo').code, 'ready')
   for (const [type, id] of [['college', 'nursing-spo'], ['bachelor', 'nursing']]) {
     const group = graph([{type, name: course.name}])
-    assert.deepEqual(group.flatMap(g => g.rules.map(r => r.id)), [id])
-    assert.equal(group[0].code, 'ready')
+    assert.equal(onlyRule(group,id).code, 'ready')
+    assert.deepEqual(group.flatMap(g => g.rules.filter(r=>r.name===course.name).map(r=>r.id)), [id])
   }
 })
 
@@ -173,7 +174,7 @@ test('Карта отличает дату диплома провизора о�
   assert.equal(onlyRule(graph([pharmacy]), 'pharmacy').code, 'check')
   assert.equal(onlyRule(graph([{...pharmacy, inProgress: true}]), 'pharmacy').code, 'pending')
   const excluded = {...pharmacy, date: '2016-01-01'}
-  assert.deepEqual(graph([excluded]), [])
+  assert.ok(!graph([excluded]).flatMap(g=>g.rules).some(r=>r.id==='pharmacy'))
   const qualified = {...pharmacy, date: '2016-01-02'}
   assert.equal(onlyRule(graph([qualified]), 'pharmacy').code, 'ready')
   assert.deepEqual(graph([college]).flatMap(g => g.rules.map(r => r.id)), ['pharmacy-spo'])
@@ -202,7 +203,7 @@ test('Подпись узла отличает условия, которые в
 })
 
 test('Демонстрационная анкета соответствует каждой действующей цели', () => {
-  for (const {id:goal} of routesFor([])) {
+  for (const {id:goal} of routesFor([]).filter(r=>!r.closed)) {
     const fields = form({mode:'target', goal})
     const facts = exampleFor(fields)
     assert.deepEqual(validate({...fields, facts}), {})
@@ -221,4 +222,10 @@ test('Фильтр по диплому сохраняет уже пройден�
     assert.equal(result.code, 'ready')
     assert.equal(result.paths[0].steps[0].fact, newer)
   }
+})
+
+test('Закладки поддерживают прежние цели и выбранные должности, отбрасывают неверные номера',()=>{
+  assert.deepEqual(readBookmarks('["pharmacy-spo","pharmacy-spo/2","pharmacy-spo/2","pharmacy-spo/0","pharmacy-spo/999","old",null]'),
+    ['pharmacy-spo','pharmacy-spo/2'])
+  assert.deepEqual(readBookmarks('invalid'),[])
 })

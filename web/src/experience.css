@@ -1,0 +1,14 @@
+.work-period{margin-top:14px;display:grid;gap:10px}
+.work-period>.field input{max-width:230px}
+.work-period small,.optional-date{font-size:12px}
+.period-mode{display:flex;gap:4px;padding:3px;border-radius:11px;justify-self:start;background:var(--pale)}
+.period-mode button{padding:8px 13px;border-radius:8px;font-size:13px;color:var(--muted)}
+.period-mode button[aria-pressed=true]{color:var(--primary);background:white;box-shadow:0 0 0 1px var(--light)}
+.work-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}
+.optional-date{margin-top:10px}
+.optional-date .extra-input{margin-top:8px}
+.record input[aria-invalid=true]{border-color:var(--red)}
+@media(max-width:460px){
+  .work-dates{grid-template-columns:minmax(0,1fr)}
+  .work-period>.field input{max-width:none}
+}
