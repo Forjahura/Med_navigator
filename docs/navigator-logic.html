@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МедНавигатор · Как выбирать образовательные маршруты по № 436н</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#060e20;--paper:#0c172b;--panel:#111f36;--ink:#f4f8ff;--sub:#b6c7df;--line:#30435e;--cyan:#5addfb;--green:#57e4b7;--violet:#c3afff;--yellow:#ffd47c;--red:#ffa0af;--wire:#8299b6}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Golos Text",Arial,sans-serif}
+h1,h2,h3,p,figure,fieldset{margin:0}
+h1,h2{font-size:2.06em;letter-spacing:-.036em;line-height:1.13;text-wrap:balance}
+h3{font-size:1.2em;line-height:1.25;letter-spacing:-.015em}
+p,td{color:var(--sub)}
+strong,b{color:var(--ink);font-weight:650}
+a{color:var(--cyan);text-underline-offset:3px}
+.mono,header,footer,.tag,nav,.step,label{font:600 .79em/1.4 "JetBrains Mono","DejaVu Sans Mono",monospace}
+nav,section{max-width:950px;margin:1.5em auto}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:0 12px}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+section{padding:2.45em;background:var(--paper);border:1px solid var(--line);border-radius:1.15em;display:flex;flex-direction:column;gap:1.25em;scroll-margin-top:1em}
+header,footer{display:flex;justify-content:space-between;align-items:center;color:var(--sub);gap:1em}
+header{color:var(--cyan);letter-spacing:.06em;text-transform:uppercase}
+header span:first-child:before{content:"";display:inline-block;background:var(--green);width:.7em;height:.7em;border-radius:50%;margin-right:.7em;animation:pulse 3s infinite}
+@keyframes pulse{50%{opacity:.52}}
+@media(prefers-reduced-motion:reduce){header span:first-child:before{animation:none}}
+footer{border-top:1px solid var(--line);padding-top:1em;margin-top:auto;font-size:.73em;font-weight:400}
+.lead{font-size:1.07em;margin-top:.62em;max-width:54em}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em}
+.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.box,.note,fieldset{border:1px solid var(--line);padding:1em 1.15em;border-radius:.72em;background:var(--panel);min-width:0}
+.box p,.note p,fieldset p{font-size:.94em;margin-top:.37em}
+.tag,.step{letter-spacing:.055em;text-transform:uppercase;color:var(--accent,var(--cyan));display:block;margin-bottom:.6em}
+.g{--accent:var(--green)}.v{--accent:var(--violet)}.y{--accent:var(--yellow)}.r{--accent:var(--red)}.c{--accent:var(--cyan)}
+.note{border-left:3px solid var(--accent,var(--cyan))}
+.note b:first-child,.box em{font-style:normal;color:var(--accent,var(--cyan))}
+.grid{background:linear-gradient(90deg,color-mix(in srgb,var(--line) 32%,transparent) 1px,transparent 1px),linear-gradient(color-mix(in srgb,var(--line) 32%,transparent) 1px,transparent 1px);background-size:32px 32px;border:1px solid var(--line);border-radius:.85em;padding:1.15em}
+.node{background:var(--paper);border:1.5px solid var(--accent,var(--cyan));border-radius:.65em;box-shadow:inset 0 0 0 100vmax color-mix(in srgb,var(--accent,var(--cyan)) 6%,transparent);padding:.87em;text-align:center}
+.node b{color:var(--accent,var(--cyan));font-size:1.06em}
+.node p{font-size:.91em;margin-top:.25em}
+.narrow{width:75%;margin:auto}
+.wire{display:block;width:100%;height:2.9em;color:var(--wire);fill:none;stroke:currentColor;stroke-width:1.6}
+.wire path{vector-effect:non-scaling-stroke}
+.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:.66em}
+.four .node{padding:.86em .4em;font-size:.92em}
+.down{text-align:center;color:var(--wire);line-height:1.6;font-size:1.4em}
+.row.trio .box{font-size:.93em}
+.seq{display:grid;grid-template-columns:1fr 2em 1.18fr 2em 1fr;align-items:stretch}
+.arr{align-self:center;text-align:center;font-size:1.35em;color:var(--wire)}
+fieldset{padding:1.05em 1.15em}
+legend{font-weight:650;padding:0 .4em}
+.tabs{display:flex;gap:.45em;flex-wrap:wrap}
+label{cursor:pointer;display:flex;align-items:center;gap:.45em;color:var(--sub);padding:.65em .8em;border:1px solid var(--line);border-radius:.55em;font-size:.8em}
+input{margin:0;accent-color:var(--green)}
+label:has(:checked){border-color:var(--green);color:var(--green)}
+label:focus-within{outline:2px solid var(--cyan);outline-offset:3px}
+.answer{margin-top:1em;border-left:2px solid var(--green);padding-left:1em}
+.answer strong{color:var(--green)}
+.answer small{font-size:1em;font-weight:650}
+@supports selector(:has(*)){
+ .answer,.answer small{display:none}
+ fieldset:has(.s1:checked) .a1,fieldset:has(.s2:checked) .a2,fieldset:has(.s3:checked) .a3,fieldset:has(.s4:checked) .a4{display:block}
+}
+@supports not selector(:has(*)){.tabs{display:none}}
+.topic{border-top:1px solid var(--line);padding-top:1.15em}
+.topic p{margin-top:.55em}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:.93em;text-align:left}
+td,th{padding:.7em .8em;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--ink);font-weight:600}
+th{color:var(--cyan);font-size:.9em;background:var(--panel)}
+.route{display:grid;grid-template-columns:2.3em 1fr 2em 1fr 2em 1fr;align-items:center}
+.route .node{font-size:.91em;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.route .name{color:var(--accent);font-weight:700;font-size:1.2em}
+.or{font:bold .73em monospace;color:var(--sub);padding:.75em 0;letter-spacing:.12em}
+.stretch{grid-column:4/7}
+.fine{font-size:.86em}
+.stack{display:grid;gap:.75em}
+.rule{display:grid;grid-template-columns:12em 1fr;gap:1em;align-items:baseline}
+.rule b{color:var(--accent);font-size:.97em}
+.rule p{font-size:.92em}
+.rule+.rule{border-top:1px solid var(--line);padding-top:.7em}
+.onlyprint{display:none}
+@media screen and (max-width:740px){
+ body{font-size:15px} section{border-radius:0;padding:1.1em;margin:1em 0} header,footer{font-size:.7em}
+ .row,.seq,.route,.rule{grid-template-columns:1fr}.row,.rule{gap:.65em}.arr{transform:rotate(90deg)}
+ .wire{display:none}
+ .wire+.row:before,.wire+.narrow:before{content:"↓";display:block;color:var(--wire);text-align:center;margin-bottom:.4em}
+ .wire+.narrow{margin-top:.7em}.wire+.row{margin-top:.55em}.narrow{width:100%}.stretch{grid-column:auto}
+ .route .name{margin-bottom:.4em}.or{text-align:center}h1,h2{font-size:1.7em}.grid{padding:.8em}
+ table,tbody,tr,td{display:block}th,thead{display:none}td{border:0;padding:.24em 0}tr{padding:.6em 0;border-bottom:1px solid var(--line)}
+ td:not(:first-child):before{content:attr(data-key);color:var(--cyan)}
+}
+@page{size:A4;margin:13mm}
+@media print{
+ :root{color-scheme:light;--bg:#fff;--paper:#fff;--panel:#f3f6fa;--ink:#10233f;--sub:#30465f;--line:#ccd7e4;--green:#00694f;--cyan:#005d84;--yellow:#8a5100;--violet:#6041a4;--red:#ac2547;--wire:#526785}
+ body{print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:12.4px;line-height:1.35;font-variant-ligatures:none}
+ nav,.tabs,.screen{display:none} section{padding:0;margin:0;min-height:268mm;border:0;break-before:page;gap:1.03em}
+ section:first-of-type{break-before:auto}header span:first-child:before{animation:none}
+ .answer,.onlyprint{display:block}.answer{margin-top:.48em;padding-left:.8em;font-size:.93em}.answer small{display:inline;font-size:1em;font-weight:650}
+ fieldset{padding:.55em 1em .9em}.answer p{display:inline;font-size:1em}
+ .wire{height:2.52em}.grid{padding:1em}.node{padding:.77em}.box,.note{padding:.86em 1em}
+}
+</style>
+<nav aria-label="Разделы"><a href="#logic">01 / Схема</a><a href="#chain">02 / Промежуточный шаг</a><a href="#choice">03 / Варианты</a><a href="#data">04 / Реализация</a></nav>
+<main>
+<section id="logic">
+<header><span>МедНавигатор / Принцип подбора</span><span>01 / 04</span></header>
+<div><h1>Как навигатор выбирает путь</h1>
+<p class="lead">От цели идём назад: что требуется и чего не хватает? Человеку показываем путь вперёд: что уже зачтено, что делать дальше и какие есть варианты.</p></div>
+<figure class="grid" aria-label="Два входа, проверка каждой ветви, четыре исхода, одна карточка цели">
+<div class="row">
+ <div class="node"><b>«Кем я могу стать?»</b><p>Берём все цели из базы. Ищем пути от указанного образования.</p></div>
+ <div class="node"><b>«Как стать врачом-косметологом?»</b><p>Берём все пути к выбранной цели.<br>Без анкеты показываем требования.</p></div>
+</div>
+<svg class="wire" viewBox="0 0 800 44" preserveAspectRatio="none" aria-hidden="true"><path d="M196 0V17H604V0M400 17V41m-6-7 6 7 6-7"/></svg>
+<div class="node v narrow"><b>1. Отобрать пути по № 436н</b><p>Проверить дату, специальность, конкретную должность и оговорки каждой строки. Не выбирать самый короткий путь заранее.</p></div>
+<div class="down">↓</div>
+<div class="node narrow"><b>2. Сравнить каждую ветвь с анкетой</b><p>Все обязательные условия нужны вместе. Из разрешённых альтернатив достаточно одной. Если шага нет, проверить, как его получить.</p></div>
+<svg class="wire" viewBox="0 0 800 44" preserveAspectRatio="none" aria-hidden="true"><path d="M400 0V16M96 16H704M96 16V41m-6-7 6 7 6-7M299 16V41m-6-7 6 7 6-7M501 16V41m-6-7 6 7 6-7M704 16V41m-6-7 6 7 6-7"/></svg>
+<div class="row four">
+ <div class="node g"><b>Выполнено</b><p>Все условия пути подтверждены по анкете.</p></div>
+ <div class="node c"><b>Есть план</b><p>Можно продолжить учёбу или начать следующий этап.</p></div>
+ <div class="node y"><b>Уточнить</b><p>Ответ зависит от даты, стажа или документа.</p></div>
+ <div class="node r"><b>Не подходит</b><p>Есть противоречие. Объяснить, какое условие не прошло.</p></div>
+</div>
+<svg class="wire" viewBox="0 0 800 44" preserveAspectRatio="none" aria-hidden="true"><path d="M96 0V17H704V0M299 0V17M501 0V17M400 17V41m-6-7 6 7 6-7"/></svg>
+<div class="node g narrow"><b>3. Собрать одну карточку цели</b><p>Основной путь и ближайшее действие. Отдельно — другие пути, вопросы, причины исключения и ссылка на строку приказа.</p></div>
+</figure>
+<div class="row trio">
+ <div class="box g"><span class="tag">Уже есть</span><b>Не учить повторно</b><p>Если одна ветвь пройдена, показать результат. Остальные свернуть, а не удалять цель.</p></div>
+ <div class="box c"><span class="tag">Есть выбор</span><b>Сравнивать остаток</b><p>Считать только будущие шаги. Равноценные варианты оставить рядом.</p></div>
+ <div class="box y"><span class="tag">Нет совпадения</span><b>Различать причины</b><p>«Нет правила в базе», «не хватает данных» и «не подходит диплом» — разные ответы.</p></div>
+</div>
+<div class="note"><b>Главное правило:</b> отрицательный ответ относится к конкретному пути, а не ко всей специальности. Нехватка стажа для переподготовки не отменяет ординатуру.</div>
+<footer><span>Проект логики · Не решение о допуске к работе</span><a href="https://www.garant.ru/products/ipo/prime/doc/414209224/">№ 436н · п. 3 и приложение [1]</a></footer>
+</section>
+<section id="chain">
+<header><span>МедНавигатор / Построение цепочки</span><span>02 / 04</span></header>
+<div><h2>Если не хватает целой ступени</h2><p class="lead">У человека есть специалитет «Лечебное дело». Он хочет стать врачом-косметологом. Старый прототип не показывает цель, пока в анкете нет подходящей подготовки. Навигатор должен показать, как её получить.</p></div>
+<figure class="grid">
+<span class="tag v">От цели к требованиям · раздел I, позиции 33 и 18 [1]</span>
+<div class="seq">
+ <div class="node v"><b>Врач-косметолог</b><p>Какое образование требуется?</p></div><div class="arr">→</div>
+ <div class="node v"><b>Переподготовка</b><p>Косметология. Какая нужна база?</p></div><div class="arr">→</div>
+ <div class="node v"><b>Дерматовенерология</b><p>Интернатура или ординатура + нужный диплом</p></div>
+</div>
+<div class="down">↓</div>
+<span class="tag g">Ответ человеку · один план от его диплома</span>
+<div class="seq">
+ <div class="node g"><b>Уже есть</b><p>Специалитет<br>«Лечебное дело»</p></div><div class="arr">→</div>
+ <div class="node"><b>Следующий шаг</b><p>Ординатура по дерматовенерологии</p></div><div class="arr">→</div>
+ <div class="node"><b>Затем</b><p>Профпереподготовка по косметологии</p></div>
+</div>
+</figure>
+<fieldset>
+<legend>Как изменится ответ, если добавить образование?</legend>
+<div class="tabs">
+<label><input class="s1" type="radio" name="cos" checked>Только диплом</label>
+<label><input class="s2" type="radio" name="cos">Учусь в ординатуре</label>
+<label><input class="s3" type="radio" name="cos">Окончил ординатуру</label>
+<label><input class="s4" type="radio" name="cos">Окончил и ПП</label>
+</div>
+<div class="answer a1"><small>Только диплом. </small><strong>Два этапа.</strong> Сначала ординатура по дерматовенерологии. Сразу предлагать переподготовку по косметологии нельзя.</div>
+<div class="answer a2"><small>Ординатура начата. </small><strong>Завершить текущую ординатуру</strong> по дерматовенерологии. Переподготовка — после её окончания. Не считать обучение завершённым.</div>
+<div class="answer a3"><small>Ординатура окончена. </small><strong>Осталась переподготовка</strong> по косметологии. Повторно проходить дерматовенерологию не нужно.</div>
+<div class="answer a4"><small>Пройдена и переподготовка. </small><strong>Образовательный путь пройден.</strong> Показать зачтённые документы. Проверка допуска к работе — отдельно.</div>
+</fieldset>
+<p class="fine">ПП — профессиональная переподготовка. Для позиции 33 подходит также специалитет «Педиатрия». Учитывать уже полученную интернатуру и рекомендовать новое поступление — разные операции. Наличие программы и условия приёма проверяются отдельно.</p>
+<div class="topic"><h3>Если меняется должность, меняется и набор путей</h3>
+<p>Анестезиология-реаниматология, раздел I, позиция 5 [1]. Для того же диплома сравним две строки. В старом HTML короткий вариант мог скрыть всю специальность при выборе руководящей должности.</p></div>
+<table>
+<thead><tr><th>Вариант подготовки</th><th>Врач-анестезиолог-реаниматолог</th><th>Заведующий подразделением по этому профилю</th></tr></thead>
+<tbody>
+<tr><td>Прямая ПП от 1 296 часов</td><td data-key="Врач: ">Есть в этой строке</td><td data-key="Заведующий: ">Нет в этой строке</td></tr>
+<tr><td>Профильная ординатура</td><td data-key="Врач: ">Есть в этой строке</td><td data-key="Заведующий: ">Сохранить для проверки остальных условий</td></tr>
+</tbody></table>
+<div class="note y"><b>Следствие для базы:</b> список должностей хранится у конкретного варианта подготовки. Нельзя взять короткий путь из одной строки, а должность — из соседней.</div>
+<footer><span>Примеры образовательных требований, а не гарантия зачисления</span><a href="https://www.garant.ru/products/ipo/prime/doc/414209224/">№ 436н · I, 5, 18, 33 [1]</a></footer>
+</section>
+<section id="choice">
+<header><span>МедНавигатор / Альтернативы</span><span>03 / 04</span></header>
+<div><h2>Три пути к диетологии</h2><p class="lead">Цель — врач-диетолог. Каждая строка ниже — самостоятельный вариант. Условия внутри строки соединены через <b>И</b>, строки между собой — через <b>ИЛИ</b>. Стаж нужен только в варианте В.</p></div>
+<figure class="grid">
+<div class="route c"><span class="name">А</span><div class="node"><b>Специалитет</b><p>Лечебное дело или Педиатрия</p></div><div class="arr">+</div><div class="node stretch"><b>Ординатура по диетологии</b><p>Подготовка по самой целевой специальности</p></div></div>
+<div class="or">ИЛИ</div>
+<div class="route g"><span class="name">Б</span><div class="node"><b>Специалитет</b><p>Лечебное дело или Педиатрия</p></div><div class="arr">+</div><div class="node"><b>Интернатура или ординатура</b><p>По профилю из списка</p></div><div class="arr">+</div><div class="node"><b>Переподготовка</b><p>Диетология</p></div></div>
+<div class="or">ИЛИ</div>
+<div class="route v"><span class="name">В</span><div class="node"><b>Высшее + ДПО</b><p>Соответствие требованиям по профилю из списка</p></div><div class="arr">+</div><div class="node"><b>Стаж более 3 лет</b><p>По специальности из списка</p></div><div class="arr">+</div><div class="node"><b>Переподготовка</b><p>Диетология</p></div></div>
+</figure>
+<p class="fine"><b>Список для Б и В в позиции 25 [1]:</b> гастроэнтерология, детская эндокринология, кардиология, нефрология, общая врачебная практика (семейная медицина), педиатрия, ревматология, терапия, эндокринология. ВО — высшее образование, ДПО — дополнительное профессиональное образование.</p>
+<fieldset>
+<legend>Что увидит человек с дипломом «Лечебное дело»?</legend>
+<div class="tabs">
+<label><input class="s1" type="radio" name="diet">Только диплом</label>
+<label><input class="s2" type="radio" name="diet" checked>+ Ординатура по гастроэнтерологии</label>
+<label><input class="s3" type="radio" name="diet">+ ВО и ДПО, стаж неизвестен</label>
+<label><input class="s4" type="radio" name="diet">+ ВО и ДПО, стаж ровно 3 года</label>
+</div>
+<div class="answer a1"><small>Только диплом. </small><strong>А · Ординатура по диетологии.</strong> Б — более сложный план через другую подготовку. Не показывать ПП как доступный первый шаг.</div>
+<div class="answer a2"><small>Есть ординатура по гастроэнтерологии. </small><strong>Б · Осталась ПП по диетологии.</strong> Вариант А оставить рядом. Не спрашивать стаж для Б и не называть ПП самой быстрой без данных о сроках.</div>
+<div class="answer a3"><small>Подтверждены ВО и ДПО по терапии, стаж неизвестен. </small><strong>А остаётся.</strong> Для В спросить: «Какой у вас стаж по терапии?» Ответ может открыть путь через ПП.</div>
+<div class="answer a4"><small>Те же ВО и ДПО, ровно 3 года по терапии. </small><strong>А остаётся.</strong> Для В строгий порог ещё не пройден. При подтверждённом стаже свыше трёх лет останется ПП.</div>
+</fieldset>
+<div class="row">
+<div class="box g"><span class="tag">Что поставить первым</span><b>Сначала выполненное, затем планы</b><p>Если сроки сопоставимы, показать все минимальные по оставшемуся времени. Иначе — меньше новых программ, затем меньше оставшихся шагов. Не выдавать это за скорость.</p></div>
+<div class="box y"><span class="tag">Что вынести отдельно</span><b>Вопросы и ограничения</b><p>Если стаж и образование относятся к разным профилям, а связь не определена однозначно, запросить проверку. Не засчитывать автоматически и не отклонять всю цель.</p></div>
+</div>
+<div class="note"><b>Не смешивать варианты.</b> Подтверждение стажа само по себе не заменяет профильные ВО и ДПО. Совпадение названия специальности не заменяет нужный вид подготовки.</div>
+<footer><span>Примеры анкет независимы друг от друга</span><a href="https://edu.rosminzdrav.ru/fileadmin/user_upload/documents/mz/2026/436n_14.05.2026_kvalifikacionnye_trebovanija__2_.pdf#page=34">№ 436н · I, 25 · PDF, с. 34–35</a></footer>
+</section>
+<section id="data">
+<header><span>МедНавигатор / Для реализации</span><span>04 / 04</span></header>
+<div><h2>Что хранить и как считать</h2><p class="lead">Единица базы — вариант требований к конкретной цели. Число шагов произвольное. Граф на экране строится из проверенных вариантов, а не из совпадений названий.</p></div>
+<div class="stack box">
+<div class="rule v"><b>Правило</b><p>Идентификатор, версия, период действия, раздел, позиция, строка и сноски. Для № 436н: с 01.09.2026 включительно до 01.09.2032 исключительно [1].</p></div>
+<div class="rule v"><b>Вариант</b><p>Целевая специальность, разрешённые должности и ограничения приёма, обязательные условия, альтернативы внутри условий, порядок и зависимости шагов.</p></div>
+<div class="rule c"><b>Условие</b><p>Тип подготовки, допустимые профили, даты, часы, стаж, перерывы, связь с другими условиями. Оператор хранить явно: «более» ≠ «не менее». Для каждого условия — источник.</p></div>
+<div class="rule c"><b>Факт анкеты</b><p>Отдельные записи о каждом документе и периоде работы: вид, профиль, даты, статус, объём. Различать «не указал», «нет», «учусь» и «завершил».</p></div>
+<div class="rule g"><b>Результат по пути</b><p>Для каждого условия — зачтённый факт или причина, почему не зачли. Для пути — статус, ближайшие действия, остаток, вопросы, доступные должности и источник.</p></div>
+</div>
+<h3>Как принимать решение по одной ветви</h3>
+<table>
+<thead><tr><th>Ситуация</th><th>Что делает расчёт</th></tr></thead>
+<tbody>
+<tr><td>Нашлось несколько записей</td><td>Проверить все допустимые сочетания. Достаточно одного полного. Не смешивать несовместимые профили, не суммировать пересекающиеся периоды дважды.</td></tr>
+<tr><td>Нет подтверждения</td><td>Если неизвестно, выполнено ли условие, задать точный вопрос. Если обучения нет, проверить путь к нему. Незавершённое обучение — шаг «закончить», не повторный курс.</td></tr>
+<tr><td>Нужен промежуточный шаг</td><td>Искать способ получить именно требуемый вид документа. Если правила получения нет, отметить пробел. При повторе той же задачи в цепочке прекратить эту ветвь. Не строить план, опирающийся сам на себя.</td></tr>
+<tr><td>Есть ограничение</td><td>Проверить дату документа отдельно от срока нормы. Документ прошлых лет можно зачесть по действующей оговорке, но нельзя запланировать получение задним числом.</td></tr>
+<tr><td>Собраны все условия</td><td>Если есть неустранимое противоречие — исключить вариант. Иначе: неизвестное условие → уточнение; есть будущие шаги → план; всё зачтено → выполнено. Сохранить все причины.</td></tr>
+</tbody></table>
+<div class="row">
+<div class="box c"><span class="tag">Срок и фильтры</span><p>Сначала отобрать пути по должности и другим фильтрам. Для последовательных шагов сложить остатки, для разрешённых параллельных — взять максимум. Если срок неизвестен, не считать его нулём и не обещать уложиться в лимит.</p></div>
+<div class="box g"><span class="tag">Показ результата</span><p>В подборе — одна карточка на специальность, внутри только должности соответствующего пути. В поиске по должности — все ведущие к ней специальности. При смене фильтра пересобрать результат, а не скрывать прежнего победителя.</p></div>
+</div>
+<p class="fine"><b>Что оставить из прежних материалов.</b> Из схемы — зачёт пройденного и «Показать другие». Из HTML — два входа. Из JSON — структуру справочников. № 206н не участвует в подборе. Здесь разобраны примеры, а не весь приказ № 436н.</p>
+<footer><a href="https://www.garant.ru/products/ipo/prime/doc/414209224/">[1] Минздрав России · 14.05.2026 № 436н · текст</a><a href="https://edu.rosminzdrav.ru/fileadmin/user_upload/documents/mz/2026/436n_14.05.2026_kvalifikacionnye_trebovanija__2_.pdf">PDF Минздрава</a></footer>
+</section>
+</main>
+</html>
