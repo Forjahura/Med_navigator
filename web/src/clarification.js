@@ -53,16 +53,11 @@ export function clarificationFor(path, rule, facts) {
       (work?.minYearsExclusive?' Нужен стаж более '+work.minYearsExclusive+' лет по профилю.':'')})
   }
   if (timing) {
-    const {end,step}=timing
-    const s=steps.find(s=>s.state==='pending' && !s.fact?.date) ?? step
-    const names=s.planNames ?? s.names
-    const name=s.fact?.name ?? (names.length===1?names[0]:'')
-    const label=program[s.fact?.type ?? s.type]
-    const profile=name && name!==rule.name?' по специальности «'+name+'»':''
+    const {end,step:{fact}}=timing
+    const profile=fact.name!==rule.name?' по специальности «'+fact.name+'»':''
     const limit=end?' Срок по приказу — до '+shortDate(end)+'.':''
-    const text=s.fact ? (s.fact.date?'Проверьте':'Укажите')+' ожидаемую дату окончания '+label+profile+'.'
-      : 'Если уже поступили, укажите дату окончания '+label+profile+'.'
-    return target({text:text+limit,field:'date',fact:s.fact,type:s.type==='training'?'residency':s.type,name,choices:names})
+    const text=(fact.date?'Проверьте':'Укажите')+' ожидаемую дату окончания '+program[fact.type]+profile+'.'
+    return target({text:text+limit,field:'date',fact})
   }
 
   const s=issue ?? steps.find(s=>s.state!=='done')
@@ -87,7 +82,9 @@ export function clarificationFor(path, rule, facts) {
   const label=program[fact?.type ?? s.type]
   const name=fact?.name ?? (s.names.length===1?s.names[0]:'')
   const title=name?' «'+name+'»':''
+  const limit=s.after?' Для этой должности нужно окончить обучение после '+shortDate(s.after)+'.':
+    s.before?' Нужен документ до '+shortDate(s.before)+'.':''
   const text=s.reason && fact ? s.reason+' Проверьте дату окончания '+label+title+'.' :
-    'Укажите дату окончания '+label+title+'.'+(s.before?' Нужен документ до '+shortDate(s.before)+'.':'')
+    'Укажите дату окончания '+label+title+'.'+limit
   return target({text,field:'date',fact,name,type:s.type==='training'?'residency':s.type,choices:s.names})
 }

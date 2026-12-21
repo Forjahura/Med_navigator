@@ -3,7 +3,7 @@ import {basic, isDate, needsDate, needsHours, optionsFor, rules, shortDate, stat
 
 export const blank = () => ({mode:'education', goal:'', facts:[{type:'degree', name:''}]})
 export const example = [
-  {type:'degree', name:'Лечебное дело'},
+  {type:'degree', name:'Лечебное дело', date:'2020-06-30'},
   {type:'residency', name:'Терапия'},
 ]
 export function exampleFor({mode,goal}) {
@@ -166,7 +166,7 @@ export function nextStep(path) {
 export function pathSummary(path, general) {
   const count=path.steps.length
   if(general) return count===1?'Один этап подготовки':count+(count<5?' этапа подготовки':' этапов подготовки')
-  if(path.verdict==='blocked') return 'Не подходит по анкете'
+  if(path.verdict==='blocked') return path.timing?.limited?'Ограничение по сроку':'Не подходит по анкете'
   if(path.verdict==='ask') return 'Нужно уточнение'
   if(path.code==='ready') return 'Все условия обучения выполнены'
   if(['check','short','other'].includes(path.code)) return nextStep(path)

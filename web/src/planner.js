@@ -102,29 +102,39 @@ function lengthOf(rule,step,weekly) {
 
 export function schedule(rule, steps, day, weekly) {
   let months=0, start=day, uncertain=false
+  let undated, check
   for (const step of steps) {
     if (completed(step)) continue
     const end=[step.before,step.source?.until,rule.until].filter(Boolean).sort()[0]
     if (step.state==='pending') {
       const date=step.fact?.inProgress && step.fact?.date
-      if (date && start && date<start) {
+      if (date && date<start) {
         return {months:null,step,reason:'Проверьте порядок планируемых дат окончания обучения.'}
       }
-      start=date || null
+      // Even if an ongoing programme has no finish date, the following
+      // programme cannot start earlier than today. Keep that lower bound.
+      undated=date ? undefined : step
+      start=date || start
       uncertain=!date
       months=null
     } else {
       const {earliest,exact}=lengthOf(rule,step,weekly)
       if (!exact) uncertain=true
       months=months!==null && exact ? months+earliest : null
-      start=start && earliest ? finishDate(start,earliest) : null
+      if (earliest) start=finishDate(start,earliest)
     }
-    if (end && start && start>=end) {
-      return {months:null,step,end,reason:'Окончание обучения выходит за срок действия условия. Проверьте требования на '+shortDate(end)+'.'}
+    if (end && start>=end) {
+      const finish=step.state==='pending' && step.fact?.date ? 'Указанная дата окончания' : 'Расчётная дата окончания'
+      const date=(uncertain?'не раньше ':'')+shortDate(start)
+      return {months:null,step,end,limited:true,reason:finish+' — '+date+'. Срок по приказу — до '+shortDate(end)+'.'}
     }
-    if (uncertain && end && (end<rule.until || rule.until<'2032-09-01')) {
-      return {months:null,step,end,reason:'Уточните, завершится ли обучение до '+shortDate(end)+'.'}
+    if (!check && uncertain && end && (end<rule.until || rule.until<'2032-09-01')) {
+      // A later stage can still rule out the whole path even if the missing
+      // date is as early as possible. Ask only after checking the whole path.
+      check=undated
+        ? {months:null,step:undated,end,reason:'Уточните, завершится ли обучение до '+shortDate(end)+'.'}
+        : {months:null,step,end,limited:true,reason:'Обучение нужно завершить до '+shortDate(end)+'. Уточните срок программы в учебной организации.'}
     }
   }
-  return {months}
+  return check ?? {months}
 }

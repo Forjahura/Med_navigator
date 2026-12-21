@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {routesFor, forJob, optionsFor, needsHours} from '../src/routes.js'
 import {catalog} from '../src/catalog.js'
 import {clarificationFor} from '../src/clarification.js'
-import {baseTypes, readModel, recordTypes, navigatorFacts} from '../src/journey.js'
+import {baseTypes, exampleFor, pathSummary, readModel, recordTypes, navigatorFacts} from '../src/journey.js'
 
 const day='2026-12-21'
 const doctor={type:'degree',name:'Лечебное дело'}
@@ -14,30 +14,60 @@ const ask=(facts,id,pathId)=>{
   return clarificationFor(path,rule,facts)
 }
 
-test('Для лечебного дела у трёх строк разные поля. Просмотр подсказки ничего не добавляет',()=>{
+test('Без даты специалитета уточняем только его. Новые ординатуры остаются в ограничениях',()=>{
   const facts=[doctor]
-  const rows=catalog(routes(facts)).rows.filter(r=>r.group==='ask')
-  assert.deepEqual(rows.map(r=>r.rule.name),['Бактериология','Вирусология','Лечебное дело'])
-  const [b,v,d]=rows.map(r=>clarificationFor(r.path,r.rule,facts))
+  const {rows,counts}=catalog(routes(facts))
+  assert.equal(counts.ask,1)
+  const [row]=rows.filter(r=>r.group==='ask')
+  assert.equal(row.rule.name,'Лечебное дело')
+  const d=clarificationFor(row.path,row.rule,facts)
   assert.equal(d.field,'date')
   assert.equal(d.index,0)
-  assert.match(d.text,/дату окончания специалитета/)
+  assert.match(d.text,/дату окончания специалитета.*01\.01\.2017/)
   assert.equal(d.draft,undefined)
-  for (const [hint,name] of [[b,'Бактериология'],[v,'Вирусология']]) {
-    assert.deepEqual(hint.draft,{type:'residency',name})
-    assert.match(hint.text,/дату окончания ординатуры.*01\.09\.2028/)
-    assert.equal(hint.index,1)
-    assert.equal(hint.field,'date')
+  const limited=rows.filter(r=>r.group==='blocked')
+  assert.deepEqual(limited.map(r=>r.rule.name),['Бактериология','Вирусология'])
+  for(const {path,rule} of limited) {
+    assert.equal(clarificationFor(path,rule,facts),null)
+    assert.match(path.reason,/21\.12\.2028.*01\.09\.2028/)
+    assert.match(pathSummary(path,false),/сроку/)
+    assert.equal(rule.paths.length,rule.candidates.length)
   }
   assert.deepEqual(facts,[doctor])
-  const training={...b.draft,inProgress:true}
+})
+
+test('При смене анкеты исчезают лишние уточнения, включая демонстрационный пример',()=>{
+  const dated={...doctor,date:'2022-10-22'}
+  for (const facts of [[dated],[dated,{type:'residency',name:'Терапия'}],
+    [{...doctor,inProgress:true}],[{type:'degree',name:'Стоматология'}],
+    [{type:'degree',name:'Педиатрия'}],exampleFor({mode:'education'})]) {
+    const {counts,groups}=catalog(routes(facts))
+    assert.equal(groups.includes('ask'),false)
+    assert.equal(counts.blocked,2)
+  }
+  const lab={type:'residency',name:'Клиническая лабораторная диагностика'}
+  const linked=catalog(routes([dated,lab])).rows.filter(r=>['s1-6','s1-7'].includes(r.rule.id))
+  assert.equal(linked.length,2)
+  for (const {rule,group} of linked) assert.equal(group,'retrain',rule.name)
+})
+
+test('Начатое обучение без даты открывает его реальное поле, в том числе на альтернативном пути',()=>{
+  const training={type:'residency',name:'Бактериология',inProgress:true}
   const current=ask([doctor,training],'s1-6')
   assert.equal(current.index,1)
+  assert.equal(current.field,'date')
   assert.equal(current.draft,undefined)
   assert.match(current.text,/ожидаемую дату/)
   assert.equal(ask([doctor,{...training,date:'2028-08-31'}],'s1-6'),null)
-  const dentist=ask([{type:'degree',name:'Стоматология'}],'s1-6')
-  assert.equal(dentist.draft.name,'Клиническая лабораторная диагностика')
+  assert.equal(ask([doctor,{...training,date:'2028-09-01'}],'s1-6'),null)
+  const lab={...training,name:'Клиническая лабораторная диагностика'}
+  for (const id of ['s1-6','s1-7']) {
+    const hint=ask([doctor,lab],id)
+    assert.equal(hint.index,1)
+    assert.equal(hint.field,'date')
+    assert.equal(hint.draft,undefined)
+    assert.match(hint.text,/Клиническая лабораторная диагностика/)
+  }
 })
 
 test('Объём программы, профиль диплома и ошибочная дата ведут к своей записи',()=>{

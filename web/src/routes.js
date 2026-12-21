@@ -110,6 +110,9 @@ function assessPath(rule, path, job, weekly) {
     return {...result(issue.state==='short'?'short':'check','ask',reason),issue}
   }
   const timing=schedule(rule,steps,rule.day,weekly)
+  // Keep the path in the catalogue, but never ask for a hypothetical
+  // enrolment date when the estimated programme already misses its deadline.
+  if (timing.limited) return {...result('other','blocked',timing.reason),timing}
   if (timing.reason) return {...result('check','ask',timing.reason),timing}
   const code=next.state==='pending' ? 'pending' : next.type==='retraining' ? 'retrain' : 'study'
   return {...result(code,'plan'),months:timing.months}

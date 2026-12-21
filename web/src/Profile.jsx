@@ -77,11 +77,11 @@ function Experience({fact:f,index:i,edit,errors}) {
 function StudyDate({fact:f,index:i,edit,errors,requested}) {
   const dated = hasDate(f)
   const field = <label className="field extra-input" data-field={'date'+i}>
-    {f.inProgress?'Ожидаемая дата окончания':requested?completionLabel(f):'Дата окончания программы'}
+    {f.inProgress?'Ожидаемая дата окончания':completionLabel(f)}
     <input type="date" max={f.inProgress?undefined:today()} min={f.inProgress?today():undefined}
       value={f.date || ''} aria-invalid={!!errors['date'+i]} onChange={e=>edit({...f,date:e.target.value})}/>
     <ErrorText message={errors['date'+i]}/>
-    {requested && !f.inProgress && !f.date && <small>Для будущей даты отметьте «Ещё учусь».</small>}
+    {requested && !f.inProgress && !f.date && <small>Укажите дату из документа об образовании.</small>}
     {!requested && dated && !f.date && <small>Без даты мы покажем, какое условие нужно проверить.</small>}
   </label>
   if (dated || requested) return field
