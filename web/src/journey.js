@@ -112,15 +112,15 @@ export function variant(path) {
   return types[path.steps[1].type]
 }
 
-// An alternative may be inspected while the list is open. Closing it always
-// returns to the current first row, including after a workload change.
-export function routeView(paths, expanded=false, selection=null) {
+// The planner ranks all job-specific options. Inspecting one of them changes
+// the details without changing which path is recommended.
+export function routeView(paths, selection=null) {
   const best=paths[0]
-  const selected=expanded && paths.find(p=>p.id===selection)
-  const alternatives=expanded ? paths.slice(1) : []
+  const path=paths.find(p=>p.id===selection) ?? best
   const comparable=paths.every(p=>p.verdict!=='plan' || Number.isFinite(p.months))
-  const title=best.verdict==='plan' ? (comparable?'Оптимальный маршрут':'Основной маршрут') : ''
-  return {best, path:selected || best, alternatives, title}
+  const title=best.verdict==='plan' ? (comparable?'Оптимальный маршрут':'Основной маршрут')
+    : best.verdict==='done' ? 'Требования выполнены' : ''
+  return {best,path,options:paths,title}
 }
 
 export function nextStep(path) {

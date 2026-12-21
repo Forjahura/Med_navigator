@@ -4,7 +4,7 @@ const training = step => step.type==='residency' || step.type==='training'
 const list = new Intl.ListFormat('ru')
 const quote = name => '«'+name+'»'
 
-// Read the job-filtered rows, including alternatives hidden in the graph.
+// Check every alternative for the selected job, including unselected paths.
 // A matching document can need a date check or a different prerequisite.
 // In those cases the profile itself is not the reason the route is incomplete.
 export function residencyNote(rule, facts) {

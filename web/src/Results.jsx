@@ -1,5 +1,5 @@
 import {useMemo, useState} from 'react'
-import {ArrowLeft, Bookmark, Check, ChevronDown, ChevronRight, CircleAlert, GraduationCap, Info, Pencil, ArrowUpRight} from 'lucide-react'
+import {ArrowLeft, Bookmark, Check, ChevronRight, CircleAlert, GraduationCap, Info, Pencil, ArrowUpRight, Star} from 'lucide-react'
 import {routesFor, forJob, types, shortDate} from './routes'
 import {Badge, GoalSelect, Mark, Source, Save} from './Common'
 import {Network} from './Network'
@@ -81,10 +81,13 @@ function PathOption({path, index, active, title, general, select, prior}) {
   }
   const content=<>
     <span className="path-index" aria-hidden="true">{index+1}</span>
-    <span>{title && <span className="path-title">{title}</span>}
-      <strong>{label}{duration && ' · '+duration}</strong><small>{pathSummary(path,general)}</small></span>
+    <span>{title && <span className="path-title">
+      {path.verdict==='done'?<Check size={14} aria-hidden="true"/>:<Star size={13} fill="currentColor" aria-hidden="true"/>}
+      {title}</span>}
+      <strong>{label}{duration && ' · '+duration}</strong>
+      {(!title || path.verdict!=='done') && <small>{pathSummary(path,general)}</small>}</span>
   </>
-  const props={className:'node pathway', 'data-node':path.id,'data-from':'start','data-chosen':active}
+  const props={className:'node pathway', 'data-node':path.id,'data-from':'start','data-chosen':active,'data-recommended':!!title}
   return select ? <button {...props} aria-pressed={active} aria-controls="requirements" onClick={select}>{content}</button>
     : <div {...props}>{content}</div>
 }
@@ -106,14 +109,12 @@ function GoalGraph({rule, facts, edit, saved, toggle, initialJob, onJob}) {
   const [weekly, setWeekly]=useState(defaultLoad)
   const job=initialJob || ''
   const [selection, choose]=useState(null)
-  const [expanded, expand]=useState(false)
   const target=forJob(rule,job,Number(weekly))
-  const {paths}=target
-  const {best,path,alternatives,title}=routeView(paths,expanded,selection)
+  const {best,path,options,title}=routeView(target.paths,selection)
   const showDuration=['plan','catalog'].includes(path.verdict) ||
     (weekly!==defaultLoad && forJob(rule,job).paths.some(base=>base.id===path.id && base.verdict==='plan'))
   const general=!facts.length
-  const sources=[best,...alternatives].map(p=>p.id).join(' ')
+  const sources=options.map(p=>p.id).join(' ')
   const hasRestrictions=Object.values(rule.restrictions).some(Boolean)
   const act=nextStep(path)
   const prior=facts.some(f=>f.type==='residency' && !f.inProgress)
@@ -131,18 +132,9 @@ function GoalGraph({rule, facts, edit, saved, toggle, initialJob, onJob}) {
     <Network variant="paths">
       <Start facts={facts} edit={edit}/>
       <div className="path-options" role="group" aria-label="Пути к цели">
-        <PathOption path={best} index={0} title={title} prior={prior} active={path===best}
-          general={general} select={expanded?()=>choose(null):null}/>
-        {paths.length>1 && <>
-          <button className="show-paths" aria-expanded={expanded} aria-controls="other-paths"
-            onClick={()=>{choose(null); expand(!expanded)}}>
-            Другие варианты по приказу <span className="count">{paths.length-1}</span><ChevronDown size={16}/>
-          </button>
-          <div className="other-paths" id="other-paths" hidden={!expanded}>
-            {alternatives.map((p,i)=><PathOption key={p.id} path={p} index={i+1} prior={prior}
-              active={p===path} general={general} select={()=>choose(p.id)}/>)}
-          </div>
-        </>}
+        {options.map((p,i)=><PathOption key={p.id} path={p} index={i} title={p===best?title:''}
+          prior={prior} active={p===path} general={general}
+          select={options.length>1?()=>choose(p===best?null:p.id):null}/>)}
       </div>
       <article className="node goal-node" data-node="goal" data-from={sources} data-active={path.id}>
         <div className="row"><Mark id={rule.id}/><Save job={job || path.jobs[0]} role={job?'/'+(rule.jobs.indexOf(job)+1):''} {...{rule,saved,toggle}}/></div>
